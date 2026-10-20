@@ -29,13 +29,19 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
         {/* Dark Overlay for Hero only to maintain text legibility */}
         <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/30 z-0" />
 
+        {/* Fades the hero scrim into the teal floor so the next section starts seamlessly */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-40 bg-gradient-to-b from-transparent to-brand-teal"
+        />
+
         {/* Content Container */}
         <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20">
           <div className="max-w-2xl text-left flex flex-col items-start gap-6">
             <Badge variant="glass" size="md" className="gap-2.5">
               <span className="font-extrabold text-white">{siteConfig.brandShort}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="font-bold text-white/90">Reinigung Rottweil     x</span>
+              <span className="font-bold text-white/90">Reinigung Rottweil</span>
             </Badge>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] drop-shadow-sm">
@@ -53,7 +59,7 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
             </p>
 
             <div className="pt-2">
-              <Button href="#kontakt" variant="glass" size="lg" withArrow>
+              <Button href="/kontakt" variant="glass" size="lg" withArrow>
                 Kostenloses Angebot anfordern
               </Button>
             </div>

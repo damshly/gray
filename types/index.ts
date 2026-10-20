@@ -59,6 +59,38 @@ export interface StatItem {
   label: string;
 }
 
+export interface ValueItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export interface WorkPrinciple {
+  id: string;
+  title: string;
+  description: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export interface AudienceItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface SiteContact {
   phone: string;
   phoneDisplay: string;

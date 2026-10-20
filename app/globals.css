@@ -31,3 +31,10 @@ body {
   background-color: var(--charcoal);
   color: var(--pure-white);
 }
+
+/* 2px white ring + 2px teal offset — the system's only focus treatment */
+:focus-visible {
+  outline: 2px solid var(--pure-white);
+  outline-offset: 2px;
+}
+
