@@ -3,6 +3,7 @@ import Services from "@/components/services";
 import Values from "@/components/values";
 import About from "@/components/about";
 import HowWeWork from "@/components/how-we-work";
+import Audiences from "@/components/audiences";
 
 export default function Home() {
   return (
@@ -12,6 +13,7 @@ export default function Home() {
       <Values />
       <About />
       <HowWeWork />
+      <Audiences />
     </main>
   );
 }
