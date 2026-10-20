@@ -1,0 +1,1360 @@
+{
+  "site": "MK Reinigung (Rottweil)",
+  "locale": [
+    "de",
+    "ar"
+  ],
+  "source": {
+    "type": "google-drive-export",
+    "format": "text/markdown",
+    "folder": {
+      "id": "1CI2QHBJW7CLxN--45vsJgIssQesLxwME",
+      "name": "MK reinigung",
+      "url": "https://drive.google.com/drive/folders/1CI2QHBJW7CLxN--45vsJgIssQesLxwME"
+    }
+  },
+  "documents": [
+    {
+      "file": "docs/01-unterhalts-gebaeudereinigung.md",
+      "title": "Seite 1: Unterhalts- & Gebäudereinigung",
+      "url": "/unterhalts-gebaeudereinigung",
+      "drive": {
+        "id": "1N-LdD0A5NrIefL_iQVQb52oSqdEUyb9CkpPAIzD0FQM",
+        "name": "New Service/1",
+        "modified": "2026-10-19T22:04:12.020Z"
+      },
+      "stats": {
+        "lines": 255,
+        "bytes": 13102,
+        "headings": 48
+      },
+      "urls": [
+        "/unterhalts-gebaeudereinigung",
+        "/buero-praxisreinigung",
+        "/treppenhausreinigung",
+        "/gewerbe-objektreinigung"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Seite 1: Unterhalts- & Gebäudereinigung",
+          "line": 3
+        },
+        {
+          "level": 1,
+          "text": "Unterhalts- & Gebäudereinigung in Rottweil",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "text": "Was bedeutet Unterhalts- und Gebäudereinigung?",
+          "line": 27
+        },
+        {
+          "level": 2,
+          "text": "Unsere Leistungen im Überblick",
+          "line": 35
+        },
+        {
+          "level": 3,
+          "text": "Büro- & Praxisreinigung",
+          "line": 37
+        },
+        {
+          "level": 3,
+          "text": "Treppenhaus- & Gemeinschaftsreinigung",
+          "line": 41
+        },
+        {
+          "level": 3,
+          "text": "Gewerbe- & Objektpflege",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "text": "Was kann die regelmäßige Reinigung umfassen?",
+          "line": 49
+        },
+        {
+          "level": 2,
+          "text": "Für wen eignet sich die Unterhaltsreinigung?",
+          "line": 62
+        },
+        {
+          "level": 2,
+          "text": "Ihre Vorteile mit MK Reinigung",
+          "line": 68
+        },
+        {
+          "level": 3,
+          "text": "Individuelle Reinigungsintervalle",
+          "line": 70
+        },
+        {
+          "level": 3,
+          "text": "Klare Leistungsvereinbarung",
+          "line": 74
+        },
+        {
+          "level": 3,
+          "text": "Sorgfältige Ausführung",
+          "line": 78
+        },
+        {
+          "level": 3,
+          "text": "Flexible Abstimmung",
+          "line": 82
+        },
+        {
+          "level": 2,
+          "text": "So läuft die Zusammenarbeit ab",
+          "line": 86
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen zur Unterhaltsreinigung",
+          "line": 92
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Unterhaltsreinigung in Rottweil anfragen",
+          "line": 110
+        },
+        {
+          "level": 3,
+          "text": "Die drei Unterseiten dieser Hauptleistung",
+          "line": 118
+        },
+        {
+          "level": 3,
+          "text": "1.1 Büro- & Praxisreinigung",
+          "line": 122
+        },
+        {
+          "level": 1,
+          "text": "Büro- & Praxisreinigung in Rottweil",
+          "line": 126
+        },
+        {
+          "level": 2,
+          "text": "Saubere Arbeitsräume für einen professionellen Eindruck",
+          "line": 128
+        },
+        {
+          "level": 2,
+          "text": "Unsere Reinigungsleistungen",
+          "line": 132
+        },
+        {
+          "level": 2,
+          "text": "Reinigung passend zu Ihrem Arbeitsalltag",
+          "line": 138
+        },
+        {
+          "level": 2,
+          "text": "Sorgfalt bei unterschiedlichen Oberflächen",
+          "line": 142
+        },
+        {
+          "level": 2,
+          "text": "Für wen ist die Leistung geeignet?",
+          "line": 146
+        },
+        {
+          "level": 2,
+          "text": "So erhalten Sie Ihr Angebot",
+          "line": 150
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 154
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Büroreinigung anfragen",
+          "line": 162
+        },
+        {
+          "level": 3,
+          "text": "1.2 Treppenhaus- & Gemeinschaftsreinigung",
+          "line": 166
+        },
+        {
+          "level": 1,
+          "text": "Treppenhaus- & Gemeinschaftsreinigung in Rottweil",
+          "line": 170
+        },
+        {
+          "level": 2,
+          "text": "Gepflegte Eingänge und saubere Gemeinschaftsflächen",
+          "line": 172
+        },
+        {
+          "level": 2,
+          "text": "Welche Bereiche können gereinigt werden?",
+          "line": 178
+        },
+        {
+          "level": 2,
+          "text": "Regelmäßigkeit nach Bedarf",
+          "line": 184
+        },
+        {
+          "level": 2,
+          "text": "Für Eigentümer und Hausverwaltungen",
+          "line": 188
+        },
+        {
+          "level": 2,
+          "text": "Sorgfalt für Böden und Materialien",
+          "line": 192
+        },
+        {
+          "level": 2,
+          "text": "So funktioniert die Beauftragung",
+          "line": 196
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 200
+        },
+        {
+          "level": 2,
+          "text": "Treppenhausreinigung in Rottweil anfragen",
+          "line": 208
+        },
+        {
+          "level": 3,
+          "text": "1.3 Gewerbe- & Objektpflege",
+          "line": 212
+        },
+        {
+          "level": 1,
+          "text": "Gewerbe- & Objektpflege in Rottweil",
+          "line": 216
+        },
+        {
+          "level": 2,
+          "text": "Professionelle Reinigung für gewerblich genutzte Flächen",
+          "line": 218
+        },
+        {
+          "level": 2,
+          "text": "Reinigung nach Nutzung und Objektart",
+          "line": 222
+        },
+        {
+          "level": 2,
+          "text": "Unser möglicher Leistungsumfang",
+          "line": 226
+        },
+        {
+          "level": 2,
+          "text": "Ein abgestimmter Reinigungsplan",
+          "line": 232
+        },
+        {
+          "level": 2,
+          "text": "Reinigung, die sich in Abläufe einfügt",
+          "line": 236
+        },
+        {
+          "level": 2,
+          "text": "Für wen eignet sich die Objektpflege?",
+          "line": 240
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 244
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Objektpflege anfragen",
+          "line": 252
+        }
+      ]
+    },
+    {
+      "file": "docs/02-glas-fassadenreinigung.md",
+      "title": "Glas- & Fassadenreinigung in Rottweil",
+      "url": "/glas-fassadenreinigung",
+      "drive": {
+        "id": "1_z_WGIfi7-66e9nfQ1cHhNIS1CqihPG9VXBma67BtTM",
+        "name": "New Service-2",
+        "modified": "2026-10-19T22:07:23.812Z"
+      },
+      "stats": {
+        "lines": 216,
+        "bytes": 10821,
+        "headings": 40
+      },
+      "urls": [
+        "/glas-fassadenreinigung",
+        "/fenster-glasreinigung",
+        "/schaufenster-glasfassadenreinigung",
+        "/wintergarten-rahmenreinigung"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Glas- & Fassadenreinigung in Rottweil",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "text": "Professionelle Reinigung für Glasflächen",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "text": "Unsere Leistungen im Überblick",
+          "line": 31
+        },
+        {
+          "level": 3,
+          "text": "Fenster- & Glasreinigung",
+          "line": 33
+        },
+        {
+          "level": 3,
+          "text": "Schaufenster- & Glasfassadenreinigung",
+          "line": 37
+        },
+        {
+          "level": 3,
+          "text": "Wintergarten- & Rahmenreinigung",
+          "line": 41
+        },
+        {
+          "level": 2,
+          "text": "Was gehört zur Glasreinigung?",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "text": "Für Gewerbe und Privathaushalte",
+          "line": 57
+        },
+        {
+          "level": 2,
+          "text": "Sorgfältiger Umgang mit Glas und Rahmen",
+          "line": 61
+        },
+        {
+          "level": 2,
+          "text": "So erhalten Sie ein Angebot",
+          "line": 65
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen zur Glasreinigung",
+          "line": 69
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Glasreinigung in Rottweil anfragen",
+          "line": 87
+        },
+        {
+          "level": 3,
+          "text": "Die drei Unterseiten dieser Hauptleistung",
+          "line": 93
+        },
+        {
+          "level": 3,
+          "text": "2.1 Fenster- & Glasreinigung",
+          "line": 97
+        },
+        {
+          "level": 1,
+          "text": "Schaufenster- & Glasfassadenreinigung in Rottweil",
+          "line": 101
+        },
+        {
+          "level": 2,
+          "text": "Ein gepflegter erster Eindruck beginnt mit sauberem Glas",
+          "line": 103
+        },
+        {
+          "level": 2,
+          "text": "Schaufensterreinigung für Unternehmen",
+          "line": 109
+        },
+        {
+          "level": 2,
+          "text": "Glasfassaden nach vorheriger Prüfung",
+          "line": 113
+        },
+        {
+          "level": 2,
+          "text": "Was kann gereinigt werden?",
+          "line": 117
+        },
+        {
+          "level": 2,
+          "text": "Individuelle Reinigungsintervalle",
+          "line": 121
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 125
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Schaufensterreinigung anfragen",
+          "line": 133
+        },
+        {
+          "level": 3,
+          "text": "2.2 Schaufenster- & Glasfassadenreinigung",
+          "line": 137
+        },
+        {
+          "level": 1,
+          "text": "Schaufenster- & Glasfassadenreinigung in Rottweil",
+          "line": 141
+        },
+        {
+          "level": 2,
+          "text": "Ein gepflegter erster Eindruck beginnt mit sauberem Glas",
+          "line": 143
+        },
+        {
+          "level": 2,
+          "text": "Schaufensterreinigung für Unternehmen",
+          "line": 149
+        },
+        {
+          "level": 2,
+          "text": "Glasfassaden nach vorheriger Prüfung",
+          "line": 153
+        },
+        {
+          "level": 2,
+          "text": "Was kann gereinigt werden?",
+          "line": 157
+        },
+        {
+          "level": 2,
+          "text": "Individuelle Reinigungsintervalle",
+          "line": 161
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 165
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Schaufensterreinigung anfragen",
+          "line": 173
+        },
+        {
+          "level": 3,
+          "text": "2.3 Wintergarten- & Rahmenreinigung",
+          "line": 177
+        },
+        {
+          "level": 1,
+          "text": "Wintergarten- & Rahmenreinigung in Rottweil",
+          "line": 181
+        },
+        {
+          "level": 2,
+          "text": "Gepflegte Glasflächen für helle und freundliche Räume",
+          "line": 183
+        },
+        {
+          "level": 2,
+          "text": "Wintergartenreinigung nach Bedarf",
+          "line": 189
+        },
+        {
+          "level": 2,
+          "text": "Rahmen, Fensterbänke und angrenzende Bereiche",
+          "line": 193
+        },
+        {
+          "level": 2,
+          "text": "Materialgerechte Pflege",
+          "line": 197
+        },
+        {
+          "level": 2,
+          "text": "Für Privatkunden und geeignete Gewerbeobjekte",
+          "line": 201
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 205
+        },
+        {
+          "level": 2,
+          "text": "Wintergartenreinigung anfragen",
+          "line": 213
+        }
+      ]
+    },
+    {
+      "file": "docs/03-grund-spezialreinigung.md",
+      "title": "Seite 3: Grund- & Spezialreinigung",
+      "url": "/grund-spezialreinigung",
+      "drive": {
+        "id": "14KpT-NsItqHO-FZzcwL_bVcVS-_qKpD9Ax18Rubyw0M",
+        "name": "New Service-3",
+        "modified": "2026-10-19T22:09:51.867Z"
+      },
+      "stats": {
+        "lines": 226,
+        "bytes": 12275,
+        "headings": 41
+      },
+      "urls": [
+        "/grund-spezialreinigung",
+        "/bauendreinigung",
+        "/grund-bodenreinigung",
+        "/sonder-intensivreinigung"
+      ],
+      "headings": [
+        {
+          "level": 2,
+          "text": "Seite 3: Grund- & Spezialreinigung",
+          "line": 3
+        },
+        {
+          "level": 1,
+          "text": "Grund- & Spezialreinigung in Rottweil",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "text": "Was ist eine Grund- oder Spezialreinigung?",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "text": "Unsere Leistungen im Überblick",
+          "line": 31
+        },
+        {
+          "level": 3,
+          "text": "Bau- & Bauendreinigung",
+          "line": 33
+        },
+        {
+          "level": 3,
+          "text": "Grund- & Bodenreinigung",
+          "line": 37
+        },
+        {
+          "level": 3,
+          "text": "Sonder- & Intensivreinigung",
+          "line": 41
+        },
+        {
+          "level": 2,
+          "text": "Für welche Situationen ist eine intensive Reinigung sinnvoll?",
+          "line": 45
+        },
+        {
+          "level": 2,
+          "text": "Materialgerechte Reinigung statt pauschaler Behandlung",
+          "line": 51
+        },
+        {
+          "level": 2,
+          "text": "So planen wir Ihre Spezialreinigung",
+          "line": 57
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen zur Grund- und Spezialreinigung",
+          "line": 63
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Grund- oder Spezialreinigung anfragen",
+          "line": 81
+        },
+        {
+          "level": 3,
+          "text": "3.1 Bau- & Bauendreinigung",
+          "line": 89
+        },
+        {
+          "level": 1,
+          "text": "Bau- & Bauendreinigung in Rottweil",
+          "line": 93
+        },
+        {
+          "level": 2,
+          "text": "Sauberkeit nach Bauarbeiten und Renovierungen",
+          "line": 95
+        },
+        {
+          "level": 2,
+          "text": "Was umfasst die Bauendreinigung?",
+          "line": 101
+        },
+        {
+          "level": 2,
+          "text": "Baugrob- und Baufeinreinigung unterscheiden",
+          "line": 107
+        },
+        {
+          "level": 2,
+          "text": "Reinigung vor Einzug oder Übergabe",
+          "line": 113
+        },
+        {
+          "level": 2,
+          "text": "Sorgfalt bei Baumaterialien und Rückständen",
+          "line": 117
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 123
+        },
+        {
+          "level": 2,
+          "text": "Bauendreinigung anfragen",
+          "line": 131
+        },
+        {
+          "level": 3,
+          "text": "3.2 Grund- & Bodenreinigung",
+          "line": 135
+        },
+        {
+          "level": 1,
+          "text": "Grund- & Bodenreinigung in Rottweil",
+          "line": 139
+        },
+        {
+          "level": 2,
+          "text": "Intensive Pflege für beanspruchte Bodenflächen",
+          "line": 141
+        },
+        {
+          "level": 2,
+          "text": "Wann ist eine Grundreinigung sinnvoll?",
+          "line": 147
+        },
+        {
+          "level": 2,
+          "text": "Reinigung passend zum Bodenbelag",
+          "line": 151
+        },
+        {
+          "level": 2,
+          "text": "Welche Arbeiten können dazugehören?",
+          "line": 155
+        },
+        {
+          "level": 2,
+          "text": "Für Gewerbe und Privatkunden",
+          "line": 159
+        },
+        {
+          "level": 2,
+          "text": "Sorgfältige Vorbereitung",
+          "line": 163
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 167
+        },
+        {
+          "level": 2,
+          "text": "Jetzt Bodenreinigung anfragen",
+          "line": 175
+        },
+        {
+          "level": 3,
+          "text": "3.3 Sonder- & Intensivreinigung",
+          "line": 179
+        },
+        {
+          "level": 1,
+          "text": "Sonder- & Intensivreinigung in Rottweil",
+          "line": 183
+        },
+        {
+          "level": 2,
+          "text": "Individuelle Reinigung bei besonderen Anforderungen",
+          "line": 185
+        },
+        {
+          "level": 2,
+          "text": "Wann kommt eine Sonderreinigung infrage?",
+          "line": 191
+        },
+        {
+          "level": 2,
+          "text": "Unser möglicher Leistungsumfang",
+          "line": 197
+        },
+        {
+          "level": 2,
+          "text": "Individuelle Planung statt Standardlösung",
+          "line": 203
+        },
+        {
+          "level": 2,
+          "text": "Für geeignete Wohn- und Gewerbeobjekte",
+          "line": 207
+        },
+        {
+          "level": 2,
+          "text": "Grenzen und Materialverträglichkeit",
+          "line": 211
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen",
+          "line": 215
+        },
+        {
+          "level": 2,
+          "text": "Sonderreinigung in Rottweil anfragen",
+          "line": 223
+        }
+      ]
+    },
+    {
+      "file": "docs/04-startseite.md",
+      "title": "MK REINIGUNG – STARTSEITE",
+      "url": "/",
+      "drive": {
+        "id": "1waHqXkYtDBApLbWGLH_4a8AIsVquR2Bw_srDQNKPigE",
+        "name": "STARTSEITE",
+        "modified": "2026-10-06T09:40:03.282Z"
+      },
+      "stats": {
+        "lines": 633,
+        "bytes": 16336,
+        "headings": 72
+      },
+      "urls": [
+        "/"
+      ],
+      "headings": [
+        {
+          "level": 1,
+          "text": "MK REINIGUNG – STARTSEITE",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "0. SEO-Grunddaten",
+          "line": 3
+        },
+        {
+          "level": 1,
+          "text": "1. HEADER / NAVIGATION",
+          "line": 23
+        },
+        {
+          "level": 3,
+          "text": "Untermenü bei „Leistungen“",
+          "line": 36
+        },
+        {
+          "level": 1,
+          "text": "2. HERO – أول شاشة",
+          "line": 43
+        },
+        {
+          "level": 3,
+          "text": "نوع الوسائط المقترح",
+          "line": 45
+        },
+        {
+          "level": 3,
+          "text": "Reinigungsservice in Rottweil",
+          "line": 58
+        },
+        {
+          "level": 1,
+          "text": "Saubere Räume. Gepflegte Objekte. Ein Service, der zu Ihnen passt.",
+          "line": 60
+        },
+        {
+          "level": 1,
+          "text": "3. TRUST BAR تحت الـHero",
+          "line": 72
+        },
+        {
+          "level": 3,
+          "text": "التصميم",
+          "line": 78
+        },
+        {
+          "level": 1,
+          "text": "4. INTRODUCTION – التعريف بالشركة",
+          "line": 87
+        },
+        {
+          "level": 3,
+          "text": "الوسائط",
+          "line": 89
+        },
+        {
+          "level": 3,
+          "text": "لا تستخدم هنا صورة Fenster إذا كانت الصفحة التالية مباشرة للخدمات.",
+          "line": 99
+        },
+        {
+          "level": 2,
+          "text": "Reinigung ist mehr als nur Sauberkeit",
+          "line": 105
+        },
+        {
+          "level": 1,
+          "text": "5. LEISTUNGEN",
+          "line": 123
+        },
+        {
+          "level": 3,
+          "text": "H2",
+          "line": 125
+        },
+        {
+          "level": 2,
+          "text": "CARD 01 – Unterhalts- & Büroreinigung",
+          "line": 144
+        },
+        {
+          "level": 3,
+          "text": "الصورة",
+          "line": 146
+        },
+        {
+          "level": 3,
+          "text": "01",
+          "line": 156
+        },
+        {
+          "level": 2,
+          "text": "Unterhalts- & Büroreinigung",
+          "line": 158
+        },
+        {
+          "level": 1,
+          "text": "CARD 02 – Glas- & Fensterreinigung",
+          "line": 173
+        },
+        {
+          "level": 3,
+          "text": "الصورة",
+          "line": 175
+        },
+        {
+          "level": 3,
+          "text": "02",
+          "line": 185
+        },
+        {
+          "level": 2,
+          "text": "Glas- & Fensterreinigung",
+          "line": 187
+        },
+        {
+          "level": 1,
+          "text": "CARD 03 – Grund-, Bau- & Sonderreinigung",
+          "line": 202
+        },
+        {
+          "level": 3,
+          "text": "الصورة",
+          "line": 204
+        },
+        {
+          "level": 3,
+          "text": "03",
+          "line": 214
+        },
+        {
+          "level": 2,
+          "text": "Grund-, Bau- & Sonderreinigung",
+          "line": 216
+        },
+        {
+          "level": 1,
+          "text": "6. SECTION: FÜR WEN?",
+          "line": 231
+        },
+        {
+          "level": 3,
+          "text": "تصميم مقترح",
+          "line": 237
+        },
+        {
+          "level": 2,
+          "text": "Reinigung für unterschiedliche Räume und Anforderungen",
+          "line": 249
+        },
+        {
+          "level": 3,
+          "text": "Büros & Arbeitsräume",
+          "line": 253
+        },
+        {
+          "level": 3,
+          "text": "Praxen & Kanzleien",
+          "line": 257
+        },
+        {
+          "level": 3,
+          "text": "Gewerbe & Betriebe",
+          "line": 261
+        },
+        {
+          "level": 3,
+          "text": "Private Räume",
+          "line": 265
+        },
+        {
+          "level": 1,
+          "text": "7. SECTION: WARUM MK REINIGUNG?",
+          "line": 273
+        },
+        {
+          "level": 3,
+          "text": "H2",
+          "line": 275
+        },
+        {
+          "level": 3,
+          "text": "الصورة / Media",
+          "line": 279
+        },
+        {
+          "level": 2,
+          "text": "Was Ihnen bei MK Reinigung wichtig sein darf",
+          "line": 290
+        },
+        {
+          "level": 3,
+          "text": "Reinigung mit Blick auf Ihr Objekt",
+          "line": 292
+        },
+        {
+          "level": 3,
+          "text": "Klare Absprachen",
+          "line": 296
+        },
+        {
+          "level": 3,
+          "text": "Gründlich, ohne unnötigen Aufwand",
+          "line": 300
+        },
+        {
+          "level": 3,
+          "text": "Regional für Sie da",
+          "line": 304
+        },
+        {
+          "level": 3,
+          "text": "Persönlicher Ansprechpartner",
+          "line": 308
+        },
+        {
+          "level": 3,
+          "text": "Individuelle Reinigung statt Standardpaket",
+          "line": 312
+        },
+        {
+          "level": 1,
+          "text": "8. SECTION: SO FUNKTIONIERT DIE ZUSAMMENARBEIT",
+          "line": 318
+        },
+        {
+          "level": 3,
+          "text": "التصميم",
+          "line": 322
+        },
+        {
+          "level": 2,
+          "text": "Von der Anfrage bis zur Reinigung",
+          "line": 340
+        },
+        {
+          "level": 3,
+          "text": "01 – Anfrage",
+          "line": 342
+        },
+        {
+          "level": 3,
+          "text": "02 – Bedarf klären",
+          "line": 346
+        },
+        {
+          "level": 3,
+          "text": "03 – Angebot erhalten",
+          "line": 350
+        },
+        {
+          "level": 3,
+          "text": "04 – Reinigung starten",
+          "line": 354
+        },
+        {
+          "level": 1,
+          "text": "9. LOCAL SEO SECTION",
+          "line": 362
+        },
+        {
+          "level": 3,
+          "text": "الصورة",
+          "line": 366
+        },
+        {
+          "level": 2,
+          "text": "Reinigung in Rottweil und Umgebung",
+          "line": 380
+        },
+        {
+          "level": 3,
+          "text": "Sie sind nicht sicher, ob wir für Ihren Standort zuständig sind?",
+          "line": 388
+        },
+        {
+          "level": 3,
+          "text": "مهم",
+          "line": 394
+        },
+        {
+          "level": 1,
+          "text": "10. FAQ – Startseite",
+          "line": 402
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen zur Reinigung",
+          "line": 408
+        },
+        {
+          "level": 3,
+          "text": "Welche Reinigungsleistungen bietet MK Reinigung an?",
+          "line": 410
+        },
+        {
+          "level": 3,
+          "text": "Für welche Objekte bietet MK Reinigung Reinigung an?",
+          "line": 414
+        },
+        {
+          "level": 3,
+          "text": "Bietet MK Reinigung regelmäßige Reinigungen an?",
+          "line": 418
+        },
+        {
+          "level": 3,
+          "text": "Ist auch eine einmalige Grund- oder Sonderreinigung möglich?",
+          "line": 422
+        },
+        {
+          "level": 3,
+          "text": "In welcher Region ist MK Reinigung tätig?",
+          "line": 426
+        },
+        {
+          "level": 3,
+          "text": "Wie kann ich ein Angebot erhalten?",
+          "line": 430
+        },
+        {
+          "level": 1,
+          "text": "11. FINAL CTA",
+          "line": 438
+        },
+        {
+          "level": 3,
+          "text": "Media",
+          "line": 444
+        },
+        {
+          "level": 2,
+          "text": "Ihr Objekt soll wieder richtig gepflegt aussehen?",
+          "line": 456
+        },
+        {
+          "level": 1,
+          "text": "12. FOOTER",
+          "line": 468
+        },
+        {
+          "level": 1,
+          "text": "13. Bildplan für die komplette Startseite",
+          "line": 498
+        },
+        {
+          "level": 1,
+          "text": "14. ترتيب الصفحة النهائي للمبرمج / المصمم",
+          "line": 520
+        },
+        {
+          "level": 2,
+          "text": "نقطة مهمة قبل الصفحات الداخلية",
+          "line": 615
+        }
+      ]
+    },
+    {
+      "file": "docs/05-leistungen.md",
+      "title": "Leistungen/الخدمات",
+      "url": "/leistungen",
+      "drive": {
+        "id": "1b82ps8s7aXtIq2YhHfKQhxNcIbDbQJ3cy9InCg20cdI",
+        "name": "الخدمات",
+        "modified": "2026-10-05T20:39:01.723Z"
+      },
+      "stats": {
+        "lines": 341,
+        "bytes": 13653,
+        "headings": 46
+      },
+      "urls": [],
+      "headings": [
+        {
+          "level": 1,
+          "text": "Leistungen/الخدمات",
+          "line": 1
+        },
+        {
+          "level": 2,
+          "text": "Reinigungsleistungen für Gewerbe und Privatkunden in Rottweil",
+          "line": 3
+        },
+        {
+          "level": 2,
+          "text": "Unsere Reinigungsleistungen",
+          "line": 13
+        },
+        {
+          "level": 1,
+          "text": "Unterhaltsreinigung in Rottweil*",
+          "line": 15
+        },
+        {
+          "level": 2,
+          "text": "Saubere Räume. Klare Abläufe. Eine Reinigung, auf die Sie zählen können.",
+          "line": 17
+        },
+        {
+          "level": 2,
+          "text": "Büroreinigung für einen gepflegten Arbeitsplatz-",
+          "line": 25
+        },
+        {
+          "level": 2,
+          "text": "Praxis- & Kanzleireinigung-",
+          "line": 42
+        },
+        {
+          "level": 2,
+          "text": "Gewerbe- und Industriereinigung-",
+          "line": 50
+        },
+        {
+          "level": 2,
+          "text": "Reinigung außerhalb Ihrer Betriebszeiten-",
+          "line": 58
+        },
+        {
+          "level": 2,
+          "text": "Regelmäßig oder individuell?",
+          "line": 66
+        },
+        {
+          "level": 2,
+          "text": "Was macht eine gute Unterhaltsreinigung aus?",
+          "line": 79
+        },
+        {
+          "level": 2,
+          "text": "Unterhaltsreinigung in Rottweil und Umgebung",
+          "line": 87
+        },
+        {
+          "level": 3,
+          "text": "Glas- & Fensterreinigung",
+          "line": 99
+        },
+        {
+          "level": 2,
+          "text": "Klare Scheiben verändern den ganzen Raum",
+          "line": 101
+        },
+        {
+          "level": 2,
+          "text": "Fensterreinigung für private und gewerbliche Objekte",
+          "line": 109
+        },
+        {
+          "level": 2,
+          "text": "Glasreinigung für Unternehmen",
+          "line": 125
+        },
+        {
+          "level": 2,
+          "text": "Fassaden- und Glasfassadenreinigung",
+          "line": 133
+        },
+        {
+          "level": 2,
+          "text": "Wintergarten- und Lichtbandreinigung",
+          "line": 139
+        },
+        {
+          "level": 2,
+          "text": "Wenn Fenster schwer erreichbar sind",
+          "line": 145
+        },
+        {
+          "level": 2,
+          "text": "Fensterreinigung in Rottweil und Umgebung",
+          "line": 151
+        },
+        {
+          "level": 1,
+          "text": "Grund-, Bau- und Sonderreinigung in Rottweil",
+          "line": 167
+        },
+        {
+          "level": 2,
+          "text": "Wenn normale Reinigung nicht mehr ausreicht",
+          "line": 169
+        },
+        {
+          "level": 2,
+          "text": "Grundreinigung",
+          "line": 177
+        },
+        {
+          "level": 2,
+          "text": "Baugrobreinigung",
+          "line": 192
+        },
+        {
+          "level": 2,
+          "text": "Bauendreinigung",
+          "line": 198
+        },
+        {
+          "level": 2,
+          "text": "Boden-Grundreinigung",
+          "line": 208
+        },
+        {
+          "level": 2,
+          "text": "Sonderreinigung nach Bedarf",
+          "line": 216
+        },
+        {
+          "level": 2,
+          "text": "Reinigung nach Renovierung oder Umbau",
+          "line": 224
+        },
+        {
+          "level": 2,
+          "text": "Grund- und Baureinigung für Gewerbe und Privatkunden",
+          "line": 230
+        },
+        {
+          "level": 2,
+          "text": "Grund- und Baureinigung in Rottweil",
+          "line": 236
+        },
+        {
+          "level": 2,
+          "text": "Für welche Objekte bieten wir Reinigung an",
+          "line": 248
+        },
+        {
+          "level": 2,
+          "text": "ما هي المنشآت التي نقدم لها خدمات التنظيف؟?",
+          "line": 250
+        },
+        {
+          "level": 3,
+          "text": "Büros & Arbeitsräume",
+          "line": 254
+        },
+        {
+          "level": 3,
+          "text": "Praxen & Kanzleien",
+          "line": 258
+        },
+        {
+          "level": 3,
+          "text": "Gewerbe & Betriebe",
+          "line": 262
+        },
+        {
+          "level": 3,
+          "text": "Private Haushalte",
+          "line": 266
+        },
+        {
+          "level": 2,
+          "text": "Regelmäßig oder einmalig – passend zu Ihrem Bedarf",
+          "line": 272
+        },
+        {
+          "level": 2,
+          "text": "Reinigung in Rottweil und Umgebung",
+          "line": 288
+        },
+        {
+          "level": 2,
+          "text": "Häufige Fragen zu unseren Leistungen",
+          "line": 302
+        },
+        {
+          "level": 3,
+          "text": "Welche Reinigungsleistungen bietet MK Reinigung an?",
+          "line": 306
+        },
+        {
+          "level": 3,
+          "text": "Für welche Objekte bietet MK Reinigung Reinigung an?",
+          "line": 310
+        },
+        {
+          "level": 3,
+          "text": "Kann ich eine regelmäßige Reinigung vereinbaren?",
+          "line": 314
+        },
+        {
+          "level": 3,
+          "text": "Sind auch einmalige Reinigungen möglich?",
+          "line": 318
+        },
+        {
+          "level": 3,
+          "text": "Wo ist MK Reinigung tätig?",
+          "line": 322
+        },
+        {
+          "level": 3,
+          "text": "Wie erhalte ich ein Angebot?",
+          "line": 326
+        },
+        {
+          "level": 2,
+          "text": "Sie suchen die passende Reinigung für Ihr Objekt?",
+          "line": 334
+        }
+      ]
+    }
+  ]
+}
