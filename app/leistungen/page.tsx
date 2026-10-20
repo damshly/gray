@@ -225,7 +225,7 @@ export default function LeistungenPage() {
               </p>
             </div>
 
-            <Button href="/#kontakt" variant="solid" size="lg" withArrow>
+            <Button href="/kontakt" variant="solid" size="lg" withArrow>
               Unverbindlich anfragen
             </Button>
           </div>

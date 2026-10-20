@@ -169,7 +169,7 @@ export function ServiceCta({ cta }: ServiceCtaProps) {
           )}
         </div>
 
-        <Button href="/#kontakt" variant="solid" size="lg" withArrow>
+        <Button href="/kontakt" variant="solid" size="lg" withArrow>
           Unverbindlich anfragen
         </Button>
       </div>

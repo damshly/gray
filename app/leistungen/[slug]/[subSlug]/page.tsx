@@ -125,7 +125,7 @@ export default async function SubServicePage({ params }: Props) {
             </div>
 
             <div className="flex flex-wrap gap-3 pt-1">
-              <Button href="/#kontakt" variant="glass" size="lg" withArrow>
+              <Button href="/kontakt" variant="glass" size="lg" withArrow>
                 Unverbindlich anfragen
               </Button>
               <Button

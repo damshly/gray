@@ -345,7 +345,7 @@ export default function UeberUnsPage() {
               </div>
 
               <div className="flex flex-col gap-3 sm:flex-row lg:flex-col">
-                <Button href="/#kontakt" variant="solid" size="lg" withArrow>
+                <Button href="/kontakt" variant="solid" size="lg" withArrow>
                   Unverbindliches Angebot anfragen
                 </Button>
                 <Button href="/leistungen" variant="outline" size="lg">
