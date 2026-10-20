@@ -4,6 +4,7 @@ import Values from "@/components/values";
 import About from "@/components/about";
 import HowWeWork from "@/components/how-we-work";
 import Audiences from "@/components/audiences";
+import Process from "@/components/process";
 
 export default function Home() {
   return (
@@ -14,6 +15,7 @@ export default function Home() {
       <About />
       <HowWeWork />
       <Audiences />
+      <Process />
     </main>
   );
 }
