@@ -1,6 +1,7 @@
 import Hero from "@/components/hero";
 import Services from "@/components/services";
 import Values from "@/components/values";
+import About from "@/components/about";
 
 export default function Home() {
   return (
@@ -8,6 +9,7 @@ export default function Home() {
       <Hero />
       <Services />
       <Values />
+      <About />
     </main>
   );
 }
