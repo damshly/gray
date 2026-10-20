@@ -5,7 +5,7 @@ export const siteConfig: SiteConfig = {
   brandShort: "MK",
   tagline: "Sauberkeit & Werterhalt",
   description:
-    "MK Reinigung in Rottweil: Unterhalts-, Büro-, Fenster-, Glas-, Grund- und Baureinigung für Gewerbe und Privatkunden. Jetzt unverbindlich anfragen.",
+    "MK Reinigung in Rottweil: Unterhalts- & Gebäudereinigung, Glas- & Fassadenreinigung sowie Grund- & Spezialreinigung für Gewerbe und Privatkunden. Jetzt unverbindlich anfragen.",
   contact: {
     phone: "+491234567890",
     phoneDisplay: "+49 (0) 123 4567890",

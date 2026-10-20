@@ -55,9 +55,9 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
                 gepflegtes Umfeld gefragt sind.
               </p>
               <p>
-                Von der regelmäßigen Unterhaltsreinigung über Fenster- und
-                Glasreinigung bis zur Grund- und Bauendreinigung – in Rottweil
-                und Umgebung.
+                Von der regelmäßigen Unterhalts- und Gebäudereinigung über die
+                Glas- und Fassadenreinigung bis zur Grund- und Spezialreinigung
+                – in Rottweil und Umgebung.
               </p>
             </div>
 

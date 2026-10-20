@@ -36,7 +36,7 @@ export default function FinalCta() {
 
               <p className="text-sm font-medium leading-relaxed text-white/90 sm:text-base lg:text-lg">
                 Ob regelmäßige Reinigung, saubere Fenster oder eine intensive
-                Grund- und Baureinigung: Sprechen Sie mit uns über Ihren
+                Grund- und Spezialreinigung: Sprechen Sie mit uns über Ihren
                 konkreten Bedarf.
               </p>
 

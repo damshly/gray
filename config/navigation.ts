@@ -12,7 +12,7 @@ export const mainNavLinks: NavLink[] = [
         {
           name: `Alle: ${service.title}`,
           href: `/leistungen/${service.slug}`,
-          description: service.description.slice(0, 80) + "…",
+          description: service.subtitle,
         },
         ...service.subServices.map((sub) => ({
           name: sub.title,
@@ -32,9 +32,18 @@ export const footerNavLinks: NavLink[] = [
 ];
 
 export const footerServiceLinks: NavLink[] = [
-  { name: "Unterhaltsreinigung", href: "/leistungen/unterhaltsreinigung" },
-  { name: "Glas- & Fensterreinigung", href: "/leistungen/glasreinigung" },
-  { name: "Bau- & Grundreinigung", href: "/leistungen/grundreinigung" },
+  {
+    name: "Unterhalts- & Gebäudereinigung",
+    href: "/leistungen/unterhalts-gebaeudereinigung",
+  },
+  {
+    name: "Glas- & Fassadenreinigung",
+    href: "/leistungen/glas-fassadenreinigung",
+  },
+  {
+    name: "Grund- & Spezialreinigung",
+    href: "/leistungen/grund-spezialreinigung",
+  },
 ];
 
 export const legalLinks: NavLink[] = [

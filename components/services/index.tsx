@@ -30,7 +30,7 @@ export default function Services() {
         <SectionHeader
           badgeText="Unsere Leistungen"
           title="Unsere Reinigungsleistungen"
-          description="Von der regelmäßigen Büro- und Unterhaltsreinigung über die Fenster- und Glasreinigung bis hin zur gründlichen Reinigung nach Bau- und Renovierungsarbeiten – MK Reinigung bietet zuverlässige Reinigung für unterschiedlichste Objekte in Rottweil und Umgebung."
+          description="Von der regelmäßigen Unterhalts- und Gebäudereinigung über die Glas- und Fassadenreinigung bis hin zur Grund- und Spezialreinigung – MK Reinigung bietet zuverlässige Reinigung für unterschiedlichste Objekte in Rottweil und Umgebung."
           className="mb-14 sm:mb-16"
         />
 

@@ -75,11 +75,11 @@ export function NavDropdown({ groups, isOpen, onClose }: NavDropdownProps) {
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-white/40 group-hover/item:text-white mt-0.5 shrink-0 transition-colors duration-200" />
                   <div className="flex flex-col gap-0.5 min-w-0">
-                    <span className="text-sm font-semibold text-white/95 group-hover/item:text-white leading-snug truncate">
+                    <span className="text-sm font-semibold leading-snug text-white/95 group-hover/item:text-white">
                       {item.name}
                     </span>
                     {item.description && (
-                      <span className="text-xs text-white/60 group-hover/item:text-white/80 leading-relaxed line-clamp-1">
+                      <span className="line-clamp-2 text-xs leading-relaxed text-white/60 group-hover/item:text-white/80">
                         {item.description}
                       </span>
                     )}

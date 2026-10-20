@@ -19,13 +19,37 @@ export interface NavLink {
   dropdown?: NavSubGroup[];
 }
 
+export interface ServiceBenefit {
+  title: string;
+  description: string;
+}
+
+export interface ServiceSection {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+  benefits?: ServiceBenefit[];
+  note?: string;
+}
+
+export interface ServiceCta {
+  title: string;
+  paragraphs: string[];
+  note?: string;
+}
+
 export interface SubService {
   id: string;
   slug: string;
   title: string;
   shortDesc: string;
-  description: string;
-  features: string[];
+  heroTitle: string;
+  subtitle: string;
+  intro: string[];
+  sections: ServiceSection[];
+  faqs: FaqItem[];
+  cta: ServiceCta;
   metaTitle: string;
   metaDescription: string;
 }
@@ -36,8 +60,12 @@ export interface ServiceItem {
   number: string;
   category: string;
   title: string;
-  description: string;
-  features: string[];
+  subtitle: string;
+  heroTitle: string;
+  intro: string[];
+  sections: ServiceSection[];
+  faqs: FaqItem[];
+  cta: ServiceCta;
   imageSrc: string;
   imageAlt: string;
   imagePosition: "left" | "right";
