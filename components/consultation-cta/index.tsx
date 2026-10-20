@@ -20,7 +20,7 @@ interface ConsultationCtaProps {
  */
 export default function ConsultationCta({
   id = "beratung",
-  badgeText = "Kostenlose & unverbindliche Beratung",
+  badgeText = "Unverbindliche Beratung",
   title = "Ihr Objekt soll wieder richtig gepflegt aussehen?",
   description = "Ob regelmäßige Reinigung, saubere Fenster oder eine intensive Grund- und Baureinigung: Sprechen Sie mit uns über Ihren konkreten Bedarf. MK Reinigung in Rottweil – persönlich abgestimmt und passend zu Ihrem Objekt.",
 }: ConsultationCtaProps) {
@@ -54,7 +54,7 @@ export default function ConsultationCta({
 
             <div className="flex flex-col gap-3 sm:flex-row lg:col-span-5 lg:flex-col lg:items-stretch">
               <Button href="/kontakt" variant="solid" size="lg" withArrow>
-                Angebot anfragen
+                Unverbindlich anfragen
               </Button>
               <Button
                 href={`tel:${siteConfig.contact.phone}`}

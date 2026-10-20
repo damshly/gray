@@ -66,13 +66,6 @@ export interface ValueItem {
   icon: ComponentType<SVGProps<SVGSVGElement>>;
 }
 
-export interface WorkPrinciple {
-  id: string;
-  title: string;
-  description: string;
-  icon: ComponentType<SVGProps<SVGSVGElement>>;
-}
-
 export interface AudienceItem {
   id: string;
   title: string;

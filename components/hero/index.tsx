@@ -41,26 +41,38 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
             <Badge variant="glass" size="md" className="gap-2.5">
               <span className="font-extrabold text-white">{siteConfig.brandShort}</span>
               <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="font-bold text-white/90">Reinigung Rottweil</span>
+              <span className="font-bold text-white/90">Reinigungsservice in Rottweil</span>
             </Badge>
 
             <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] drop-shadow-sm">
-              <span className="text-white border-b-4 border-white/40 pb-1">
-                {siteConfig.tagline}
-              </span>
+              Reinigung in Rottweil, die zu Ihrem Objekt passt
             </h1>
 
-            <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed drop-shadow-sm">
-              Professionelle Reinigungslösungen für Gewerbe- und Privatkunden in Rottweil und Umgebung. Mit{" "}
-              <strong className="font-black text-white underline decoration-white/50 underline-offset-4">
-                {siteConfig.brandShort}
-              </strong>{" "}
-              garantieren wir makellose Reinheit, Zuverlässigkeit und maßgeschneiderten Service auf höchstem Niveau.
+            <p className="text-xl font-extrabold leading-snug text-white sm:text-2xl drop-shadow-sm">
+              Saubere Räume. Gepflegte Objekte. Ein Service, der zu Ihnen passt.
             </p>
 
-            <div className="pt-2">
+            <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed drop-shadow-sm">
+              Ob Büro, Praxis, Gewerbeobjekt oder private Räume: MK Reinigung
+              übernimmt die Reinigung dort, wo im Alltag Sauberkeit und ein
+              gepflegtes Umfeld gefragt sind.
+            </p>
+
+            <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed drop-shadow-sm">
+              Von der regelmäßigen Unterhaltsreinigung über Fenster- und
+              Glasreinigung bis zur Grund- und Bauendreinigung –{" "}
+              <strong className="font-black text-white underline decoration-white/50 underline-offset-4">
+                in Rottweil und Umgebung
+              </strong>
+              .
+            </p>
+
+            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
               <Button href="/kontakt" variant="glass" size="lg" withArrow>
-                Kostenloses Angebot anfordern
+                Unverbindliches Angebot anfragen
+              </Button>
+              <Button href="/leistungen" variant="glass" size="lg">
+                Leistungen ansehen
               </Button>
             </div>
           </div>

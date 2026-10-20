@@ -1,6 +1,6 @@
 # Handoff — MK Reinigung website
 
-**Status:** start page rebuilt and committed. Core pages still to build.
+**Status:** start page rebuilt, audited and corrected. Core pages still to build.
 **Last update:** 2026-10-20
 **Branch:** `cline/eeee1` (worktree `/home/damshly/.cline/worktrees/eeee1/gray`)
 
@@ -13,6 +13,8 @@
 | `e7d6c38` | `DESIGN.md` + `.impeccable/design.json` — the normative Klarheitsglas design system record |
 | `0eaeb22` | `mk/` — Drive content snapshot (5 documents) + index tooling |
 | `4c1c239` | `feat(home)` — rebuilt start page |
+| `313890b` | `docs` — handoff for the remaining core pages |
+| *(this commit)* | `fix(home)` — content-reconciliation corrections to the start page |
 
 ### Start page (`/`)
 
@@ -21,9 +23,47 @@ Rebuilt from `mk/docs/04-startseite.md` (Drive doc `STARTSEITE`, modified
 of the source):
 
 ```
-Hero -> Services preview -> Unsere Werte -> About teaser -> So arbeiten wir
-     -> Zielgruppen -> Ablauf (3 steps) -> FAQ -> Final CTA
+Hero -> Trust bar -> Intro (About teaser) -> Leistungen (3 cards)
+     -> Für wen? (Zielgruppen) -> Warum MK Reinigung? (6 values)
+     -> Ablauf (4 steps) -> Local SEO (Rottweil) -> FAQ -> Final CTA
 ```
+
+A follow-up commit applied the corrections from
+`docs/content-reconciliation-audit.md` (critical items C-01…C-04, M-01, M-03,
+M-04 and the `kostenlos` wording fix):
+
+- **Hero.** H1 is now `Reinigung in Rottweil, die zu Ihrem Objekt passt`
+  (source section 2), the sub-headline and intro paragraph are the source
+  sentences, and the CTAs are `Unverbindliches Angebot anfragen` +
+  `Leistungen ansehen` (source section 2).
+- **Trust bar** (`components/home/trust-bar.tsx`) — the four short points from
+  source section 3, directly below the hero.
+- **Intro** (`components/home/about-teaser.tsx`) — source section 4, including
+  the `Eine Reinigung muss im Alltag funktionieren` line.
+- **Leistungen cards** — now carry the source's `Unter anderem` item lists
+  (source section 5) instead of the invented feature lists, and the source
+  card titles/links.
+- **Warum MK Reinigung?** — all six source points (source section 7), replacing
+  the four invented reasons and the invented stats.
+- **Ablauf** — four steps exactly as in source section 8
+  (`Anfrage` → `Bedarf klären` → `Angebot erhalten` → `Reinigung starten`).
+  The source explicitly allows `Abstimmung` instead of `Besichtigung` when the
+  company does not always inspect the site on site (audit Q-04 still open).
+- **Local SEO section** (`components/home/local-area.tsx`) — source section 9.
+  The town list (Rottweil, Zimmern ob Rottweil, Niedereschach, Wellendingen,
+  Dietingen, Deißlingen) is **not** rendered, because the source says to list
+  only the places the company actually serves and that is unconfirmed
+  (open question 3 below).
+- **`So arbeiten wir` removed.** It duplicated the `Warum MK` points verbatim
+  and is not part of the source page order. The now-unused
+  `workPrinciplesData` and the `WorkPrinciple` type were deleted with it.
+- **`kostenlos` → `unverbindlich`** in the hero and the consultation CTA.
+  The source never promises a free service.
+- **`metadataBase`** added in `app/layout.tsx`, reading
+  `NEXT_PUBLIC_SITE_URL` with a fallback. This removes the build warning and
+  fixes absolute OG URLs. The fallback domain `https://www.mk-reinigung.de` is
+  a **placeholder** — it is not confirmed in any Drive document and must be
+  replaced with the real domain.
 
 Notable decisions:
 
@@ -53,19 +93,21 @@ Notable decisions:
 | --- | --- | --- |
 | Production build | `pnpm build` | **PASS** — exit 0, 19 routes generated |
 | Lint | `pnpm lint` | **PASS** — 0 errors, 3 warnings (pre-existing, in `app/leistungen/*`, untouched by this work) |
-| Horizontal overflow | headless Chrome, 390px + 768px | **PASS** — `scrollWidth === clientWidth`, no overflowing elements |
+| Horizontal overflow | headless Chrome, 390px + 768px | **PASS** — `scrollWidth === clientWidth`, no overflowing elements (verified on the earlier homepage build) |
 | Desktop layout | headless screenshot, 1440px | Reviewed section by section |
 | Mobile layout | headless screenshot, 390px | Reviewed; the sparse-decoration change fixed the FAQ/CTA overlap |
 
 Screenshots were produced in `/tmp` (`mk-home-*.png`, `mob*.jpg`) and are not
 tracked in the repository. They are throwaway artefacts.
 
-The build emits one warning worth noting:
+**Re-verification after the corrections in this commit:** `pnpm build` and
+`pnpm lint` were re-run and both pass (see the commands and outcomes above).
+The `metadataBase` build warning is now gone.
 
-> `metadataBase property in metadata export is not set ... using "http://localhost:3000"`
-
-This is pre-existing (site-wide metadata, not homepage-specific) but it should
-be fixed before the site goes live, because it breaks absolute OG image URLs.
+> **Not re-verified in this commit:** the responsive overflow checks and the
+> visual screenshot review were performed on the earlier homepage build
+> (`4c1c239`). The new trust bar and local-SEO section were not re-checked at
+> 390px / 768px after the correction commit. Re-run them before shipping.
 
 ---
 
@@ -141,7 +183,13 @@ certifications.
   and `/#kontakt`, but the homepage no longer defines those anchors. Update to
   `/ueber-uns` and `/kontakt` once those routes exist.
 - `app/leistungen/*` still uses `/#kontakt` for its CTA buttons — same change.
-- Add `metadataBase` to `app/layout.tsx`.
+- **Replace the `metadataBase` fallback domain.** `app/layout.tsx` uses
+  `https://www.mk-reinigung.de` as a placeholder; no Drive document confirms a
+  domain. Set `NEXT_PUBLIC_SITE_URL` in the deployment environment.
+- **Add the missing service-card images.** Source section 5 and the image plan
+  (section 13) require a photo per Leistung card (Büro / Fenster /
+  Bau-Grundreinigung). The homepage cards currently render without an image.
+  Real MK photos are not available yet (see open question 6).
 - `components/why-us/`, `components/services/`, `config/why-us.tsx` are now
   unused leftovers from the old homepage. Check and remove if truly dead.
 
@@ -167,6 +215,11 @@ These are **unverified** and must not be presented as facts on the site:
    services are actually offered by MK**." That condition is unconfirmed.
 5. **Form delivery.** Where should contact-form submissions go, and is there a
    mailbox that is actually monitored?
+6. **Real photography.** The source image plan (section 13) asks for genuine
+   photos of the MK team at work, of a modern office, of window cleaning and of
+   the Rottweil area. The repository only has generic stock images
+   (`hero.jpg`, `services-1..3.jpg`). Until real photos are supplied, the
+   placeholders in use may misrepresent the service.
 
 ---
 

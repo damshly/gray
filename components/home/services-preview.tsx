@@ -61,6 +61,28 @@ export default function ServicesPreview() {
                     {preview?.description ?? service.description}
                   </p>
 
+                  {preview?.items && (
+                    <>
+                      <p className="text-xs font-extrabold uppercase tracking-widest text-white/60">
+                        Unter anderem
+                      </p>
+                      <ul className="flex flex-col gap-1.5">
+                        {preview.items.map((item) => (
+                          <li
+                            key={item}
+                            className="flex items-start gap-2 text-sm font-medium text-white/80"
+                          >
+                            <span
+                              className="mt-2 h-1 w-1 shrink-0 rounded-full bg-white/60"
+                              aria-hidden="true"
+                            />
+                            {item}
+                          </li>
+                        ))}
+                      </ul>
+                    </>
+                  )}
+
                   <span className="mt-auto inline-flex w-fit items-center border-b border-white/40 pb-0.5 text-xs font-extrabold uppercase tracking-widest text-white/90 transition-colors duration-300 group-hover:border-white group-hover:text-white">
                     {preview?.linkLabel ?? "Leistung entdecken"}
                   </span>

@@ -16,6 +16,9 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(
+    process.env.NEXT_PUBLIC_SITE_URL ?? "https://www.mk-reinigung.de"
+  ),
   title: `${siteConfig.name} | Professionelle Reinigungsdienste`,
   description: siteConfig.description,
 };

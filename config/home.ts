@@ -1,13 +1,10 @@
 import {
   Building2,
-  CalendarCheck,
   ClipboardList,
   Factory,
   House,
   MapPin,
-  MessageCircle,
   ScanEye,
-  ShieldCheck,
   SlidersHorizontal,
   Sparkles,
   Stethoscope,
@@ -18,7 +15,6 @@ import type {
   FaqItem,
   ProcessStep,
   ValueItem,
-  WorkPrinciple,
 } from "@/types";
 
 /**
@@ -29,22 +25,40 @@ import type {
 
 export const servicePreviewCopy: Record<
   string,
-  { description: string; linkLabel: string }
+  { description: string; linkLabel: string; items: string[] }
 > = {
   unterhaltsreinigung: {
     description:
       "Regelmäßige Reinigung für Büros, Praxen, Kanzleien und Gewerberäume – abgestimmt auf die Nutzung Ihres Objekts und Ihren Reinigungsrhythmus.",
-    linkLabel: "Unterhaltsreinigung",
+    linkLabel: "Unterhaltsreinigung entdecken",
+    items: [
+      "Büroreinigung",
+      "Praxis- & Kanzleireinigung",
+      "Gewerbereinigung",
+      "regelmäßige Unterhaltsreinigung",
+    ],
   },
   glasreinigung: {
     description:
-      "Saubere Fenster und Glasflächen sorgen für mehr Licht und einen gepflegten Gesamteindruck – je nach Objekt auch Rahmen, Falze und größere Glasflächen.",
-    linkLabel: "Glas- & Fensterreinigung",
+      "Saubere Fenster und Glasflächen sorgen für mehr Licht und einen gepflegten Gesamteindruck. Wir reinigen Glas, Fenster und – je nach Objekt – auch Rahmen, Falze und weitere Glasflächen.",
+    linkLabel: "Glas- & Fensterreinigung entdecken",
+    items: [
+      "Fensterreinigung",
+      "Glasreinigung",
+      "Schaufenster",
+      "Glasfassaden & größere Glasflächen",
+    ],
   },
   grundreinigung: {
     description:
       "Wenn die normale Reinigung nicht mehr ausreicht: intensive Reinigung nach Bau- und Renovierungsarbeiten oder bei besonders beanspruchten Räumen und Oberflächen.",
-    linkLabel: "Grund- & Baureinigung",
+    linkLabel: "Grund- & Baureinigung entdecken",
+    items: [
+      "Grundreinigung",
+      "Baugrobreinigung",
+      "Bauendreinigung",
+      "Boden-Grundreinigung",
+    ],
   },
 };
 
@@ -93,30 +107,6 @@ export const valuesData: ValueItem[] = [
   },
 ];
 
-export const workPrinciplesData: WorkPrinciple[] = [
-  {
-    id: "zuhoeren",
-    title: "Erst zuhören, dann planen",
-    description:
-      "Wir besprechen die Räumlichkeiten, den gewünschten Reinigungsumfang und den passenden Turnus.",
-    icon: MessageCircle,
-  },
-  {
-    id: "plan",
-    title: "Ein Plan, der zu Ihrem Objekt passt",
-    description:
-      "Was gereinigt wird, wann die Reinigung stattfindet und welche Bereiche besonders berücksichtigt werden sollen, wird vorab gemeinsam besprochen.",
-    icon: CalendarCheck,
-  },
-  {
-    id: "kommunikation",
-    title: "Ein Ansprechpartner, kurze Wege",
-    description:
-      "Sie sollen nicht jedes Mal erklären müssen, worum es geht. Wir legen Wert auf eine direkte und verlässliche Kommunikation.",
-    icon: ShieldCheck,
-  },
-];
-
 export const audienceData: AudienceItem[] = [
   {
     id: "bueros",
@@ -157,13 +147,19 @@ export const processStepsData: ProcessStep[] = [
   },
   {
     number: "02",
-    title: "Abstimmung & Angebot",
+    title: "Bedarf klären",
     description:
-      "Wir besprechen die Räumlichkeiten, den gewünschten Reinigungsumfang und den passenden Turnus. Auf dieser Grundlage erhalten Sie ein auf Ihr Objekt abgestimmtes Angebot.",
+      "Wir besprechen die Räumlichkeiten, den gewünschten Reinigungsumfang und den passenden Turnus.",
   },
   {
     number: "03",
-    title: "Reinigung",
+    title: "Angebot erhalten",
+    description:
+      "Auf Grundlage der besprochenen Anforderungen erhalten Sie ein auf Ihr Objekt abgestimmtes Angebot.",
+  },
+  {
+    number: "04",
+    title: "Reinigung starten",
     description:
       "Nach der Vereinbarung stimmen wir den Ablauf ab und beginnen zum vereinbarten Termin mit der Reinigung.",
   },

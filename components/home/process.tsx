@@ -14,11 +14,11 @@ export default function Process() {
       <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
         <SectionHeader
           badgeText="Ablauf"
-          title="In 3 einfachen Schritten zum sauberen Objekt"
+          title="Von der Anfrage bis zur Reinigung"
           className="mb-16 sm:mb-20"
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-3 lg:gap-8">
+        <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-4 lg:gap-8">
           {processStepsData.map((step) => (
             <GlassCard
               key={step.number}

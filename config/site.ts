@@ -3,9 +3,9 @@ import { SiteConfig } from "@/types";
 export const siteConfig: SiteConfig = {
   name: "MK Reinigung Rottweil",
   brandShort: "MK",
-  tagline: "Sauberkeit & Werterhalt",
+  tagline: "Reinigung in Rottweil, die zu Ihrem Objekt passt",
   description:
-    "Professionelle Reinigungslösungen für Gewerbe- und Privatkunden in Rottweil und Umgebung. Mit MK garantieren wir makellose Reinheit, Zuverlässigkeit und maßgeschneiderten Service auf höchstem Niveau.",
+    "MK Reinigung in Rottweil: Unterhalts-, Büro-, Fenster-, Glas-, Grund- und Baureinigung für Gewerbe und Privatkunden.",
   contact: {
     phone: "+491234567890",
     phoneDisplay: "+49 (0) 123 4567890",
