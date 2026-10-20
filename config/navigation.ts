@@ -22,7 +22,7 @@ export const mainNavLinks: NavLink[] = [
       ],
     })),
   },
-  { name: "Über uns", href: "/#ueber-uns" },
+  { name: "Über uns", href: "/ueber-uns" },
   { name: "Kontakt", href: "/#kontakt" },
 ];
 
