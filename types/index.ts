@@ -59,6 +59,41 @@ export interface StatItem {
   label: string;
 }
 
+export interface TrustPoint {
+  label: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export interface HomeServiceItem {
+  id: string;
+  number: string;
+  title: string;
+  description: string;
+  items: string[];
+  href: string;
+  linkLabel: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export interface IconContentItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
+}
+
 export interface SiteContact {
   phone: string;
   phoneDisplay: string;
