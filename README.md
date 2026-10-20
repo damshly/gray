@@ -35,3 +35,11 @@ The easiest way to deploy your Next.js app is to use the [Vercel Platform](https
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
 # gray
+
+## Design system
+
+`DESIGN.md` is the normative record of this project's visual language: machine-readable tokens in the frontmatter, then Overview, Colors, Typography, Layout, Elevation & Depth, Shapes, Components and Do's / Don'ts. Read it before adding or changing UI — new components are meant to be recombinations of those tokens, not new visual ideas.
+
+`.impeccable/design.json` is the sidecar the frontmatter schema cannot hold: tonal ramps, shadow and motion values, breakpoints, the z-index ladder, and copy-paste HTML/CSS for the nine canonical components.
+
+Re-run `$impeccable document` (scan mode) whenever the visual language drifts, so both files stay true to the code.

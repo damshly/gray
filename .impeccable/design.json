@@ -1,0 +1,443 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-20T00:00:00.000Z",
+  "title": "Design System: MK Reinigung Rottweil — Klarheitsglas",
+  "extensions": {
+    "colorMeta": {
+      "brand-teal": {
+        "role": "primary",
+        "displayName": "Reinraum-Teal",
+        "canonical": "#406D72",
+        "purpose": "The only page ground: body, every main element, every section, the footer.",
+        "tonalRamp": [
+          "#EEF4F4",
+          "#D9E6E7",
+          "#B4CDCF",
+          "#8BAFB2",
+          "#669093",
+          "#406D72",
+          "#355B5F",
+          "#2B4A4D",
+          "#22393C",
+          "#1A2C2E",
+          "#101C1E"
+        ]
+      },
+      "brand-teal-deep": {
+        "role": "secondary",
+        "displayName": "Zeichenkohle",
+        "canonical": "#36454F",
+        "purpose": "Ink and fill for the single light surface, the scrolled navbar. Never used as text on teal.",
+        "tonalRamp": [
+          "#F1F3F4",
+          "#E1E5E8",
+          "#C3CBD1",
+          "#9FAAB3",
+          "#77858F",
+          "#53616B",
+          "#43535E",
+          "#36454F",
+          "#2A363E",
+          "#141B1F",
+          "#0B1013"
+        ]
+      },
+      "muted-teal": {
+        "role": "secondary",
+        "displayName": "Nebelteal",
+        "canonical": "#667373",
+        "purpose": "Three decorative icon strokes at 40–50% opacity, so the floating field recedes behind the glass.",
+        "tonalRamp": [
+          "#F0F2F2",
+          "#DDE2E2",
+          "#C0C9C9",
+          "#A0ADAD",
+          "#829090",
+          "#667373",
+          "#556161",
+          "#434D4D",
+          "#333B3B",
+          "#222828",
+          "#131717"
+        ]
+      },
+      "status-green": {
+        "role": "secondary",
+        "displayName": "Status-Grün",
+        "canonical": "#6EE7B7",
+        "purpose": "The only sanctioned non-palette color: the 6px availability pulse dot on the footer badge (Tailwind emerald-300). Never used for brand surfaces, icons or text.",
+        "tonalRamp": [
+          "#6EE7B7"
+        ]
+      },
+      "glass-fill": {
+        "role": "neutral",
+        "displayName": "Glass Fill",
+        "canonical": "rgba(255, 255, 255, 0.10)",
+        "purpose": "Default pane fill for cards, badges and nested rows. Never above 15%.",
+        "tonalRamp": [
+          "rgba(255,255,255,0.02)",
+          "rgba(255,255,255,0.03)",
+          "rgba(255,255,255,0.05)",
+          "rgba(255,255,255,0.07)",
+          "rgba(255,255,255,0.10)",
+          "rgba(255,255,255,0.15)"
+        ]
+      },
+      "glass-border": {
+        "role": "neutral",
+        "displayName": "Glass Rim",
+        "canonical": "rgba(255, 255, 255, 0.25)",
+        "purpose": "The 1px hairline that defines every glass edge; the only border weight in the system.",
+        "tonalRamp": [
+          "rgba(255,255,255,0.10)",
+          "rgba(255,255,255,0.15)",
+          "rgba(255,255,255,0.20)",
+          "rgba(255,255,255,0.25)",
+          "rgba(255,255,255,0.30)",
+          "rgba(255,255,255,0.40)",
+          "rgba(255,255,255,0.50)"
+        ]
+      },
+      "pure-white": {
+        "role": "neutral",
+        "displayName": "Klarglas-Weiß",
+        "canonical": "#FFFFFF",
+        "purpose": "All text, all rims, all shine gradients, the solid button fill.",
+        "tonalRamp": [
+          "#FFFFFF",
+          "rgba(255,255,255,0.95)",
+          "rgba(255,255,255,0.90)",
+          "rgba(255,255,255,0.85)",
+          "rgba(255,255,255,0.70)",
+          "rgba(255,255,255,0.50)",
+          "rgba(255,255,255,0.30)"
+        ]
+      },
+      "silver": {
+        "role": "neutral",
+        "displayName": "Silber (reserved)",
+        "canonical": "#C0C0C0",
+        "purpose": "Declared in globals.css, referenced by no component. Do not start using it without a design decision.",
+        "tonalRamp": [
+          "#C0C0C0"
+        ]
+      },
+      "slate-gray": {
+        "role": "neutral",
+        "displayName": "Schiefergrau (reserved)",
+        "canonical": "#708090",
+        "purpose": "Declared in globals.css, unused by component code.",
+        "tonalRamp": [
+          "#708090"
+        ]
+      },
+      "cream": {
+        "role": "neutral",
+        "displayName": "Creme (reserved)",
+        "canonical": "#E6E2D0",
+        "purpose": "Declared in globals.css, unused by component code.",
+        "tonalRamp": [
+          "#E6E2D0"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Hero h1 only. 900, 36 to 60px, line-height 1.15, tracking -0.025em, max two lines."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section h2 and service-page h1. 900, 30 to 48px, tight leading."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card h3 and service names. 800, 24 to 30px; compact cards 18 to 20px."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Descriptions and feature rows. 400 to 500, 14 to 16px, line-height 1.625, measure 65ch max."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Badges, categories, menu group headings. 800 uppercase, 12px (11px nested), tracking 0.1em."
+      },
+      "numeric": {
+        "displayName": "Numeric",
+        "purpose": "Service numbers and stats only. Mono 900, white 30 to 50% at rest, white on hover."
+      }
+    },
+    "shadows": [
+      {
+        "name": "control-rest",
+        "value": "0 1px 3px 0 rgb(0 0 0 / 0.1), 0 1px 2px -1px rgb(0 0 0 / 0.1)",
+        "purpose": "Badges, scrolled navbar bar, footer contact rows (shadow-sm)."
+      },
+      {
+        "name": "card-rest",
+        "value": "0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1)",
+        "purpose": "Image frames and the subtle glass variant (shadow-xl)."
+      },
+      {
+        "name": "pane-rest",
+        "value": "0 25px 50px -12px rgb(0 0 0 / 0.25)",
+        "purpose": "Frosted cards, dropdown panel, service cards, footer CTA (shadow-2xl)."
+      },
+      {
+        "name": "hover-step",
+        "value": "shadow-md, shadow-xl, shadow-2xl",
+        "purpose": "One step above rest, always paired with a fill bump and a translate."
+      }
+    ],
+    "motion": [
+      {
+        "name": "state-fast",
+        "value": "200ms",
+        "purpose": "Menu rows, chevrons, hover fills inside panels."
+      },
+      {
+        "name": "state-default",
+        "value": "300ms",
+        "purpose": "Buttons, underlines, contact rows, navbar state change."
+      },
+      {
+        "name": "state-medium",
+        "value": "500ms",
+        "purpose": "Rim and fill shifts on cards, sparkle reveal."
+      },
+      {
+        "name": "lift",
+        "value": "700ms",
+        "purpose": "Card translate and image zoom."
+      },
+      {
+        "name": "shine",
+        "value": "1000ms",
+        "purpose": "Single diagonal sweep across a pane on hover."
+      },
+      {
+        "name": "ease-transform",
+        "value": "cubic-bezier(0, 0, 0.2, 1)",
+        "purpose": "Tailwind ease-out, used on transforms and the shine."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "sm",
+        "value": "640px"
+      },
+      {
+        "name": "md",
+        "value": "768px"
+      },
+      {
+        "name": "lg",
+        "value": "1024px"
+      }
+    ],
+    "layers": [
+      {
+        "name": "hero-background",
+        "value": "0",
+        "purpose": "Fixed masked photograph."
+      },
+      {
+        "name": "hero-content",
+        "value": "10",
+        "purpose": "Hero copy above its scrim."
+      },
+      {
+        "name": "section",
+        "value": "20",
+        "purpose": "Any page section that must cover the fixed photo."
+      },
+      {
+        "name": "navbar",
+        "value": "50",
+        "purpose": "Fixed header and its dropdown."
+      }
+    ],
+    "decor": [
+      {
+        "name": "dot-grid",
+        "value": "radial-gradient(#FFFFFF 1px, transparent 1px) / 28px 28px at 10-15%",
+        "purpose": "Ambient technical texture on sections and footer."
+      },
+      {
+        "name": "floating-icons",
+        "value": "13 lucide icons, 40-112px, plus/minus 45deg, white 20-40% or haze-teal 40-50%",
+        "purpose": "Cleaning-domain ambience behind glass; always aria-hidden and pointer-events-none."
+      },
+      {
+        "name": "hero-mask",
+        "value": "linear-gradient(to bottom, black 40%, rgba(0,0,0,0.6) 70%, transparent 95%)",
+        "purpose": "Dissolves the fixed photograph into the teal floor."
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Glass Button",
+      "kind": "button",
+      "refersTo": "button-glass",
+      "description": "Default action on the teal floor. Inverts to white fill with teal label on hover.",
+      "html": "<button class='ds-btn-glass'>Kostenloses Angebot anfordern <span class='arrow'>&#8594;</span></button>",
+      "css": ".ds-btn-glass{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:10px 20px;border-radius:12px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.15);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#fff;font:700 15px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;cursor:pointer;transition:background .3s,color .3s,border-color .3s,box-shadow .3s}.ds-btn-glass:hover{background:#fff;color:#406D72;border-color:#fff;box-shadow:0 25px 50px -12px rgba(0,0,0,.25)}.ds-btn-glass .arrow{transition:transform .3s}.ds-btn-glass:hover .arrow{transform:translateX(4px)}"
+    },
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "One per view, for the primary conversion action. White fill, teal label.",
+      "html": "<button class='ds-btn-solid'>Angebot anfordern <span class='arrow'>&#8594;</span></button>",
+      "css": ".ds-btn-solid{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 28px;border-radius:12px;border:1px solid #fff;background:#fff;box-shadow:0 10px 15px -3px rgba(0,0,0,.1),0 4px 6px -4px rgba(0,0,0,.1);color:#406D72;font:700 15px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;cursor:pointer;transition:background .3s,box-shadow .3s}.ds-btn-solid:hover{background:rgba(255,255,255,.9);box-shadow:0 20px 25px -5px rgba(0,0,0,.1),0 8px 10px -6px rgba(0,0,0,.1)}.ds-btn-solid .arrow{transition:transform .3s}.ds-btn-solid:hover .arrow{transform:translateX(4px)}"
+    },
+    {
+      "name": "Link Arrow",
+      "kind": "button",
+      "refersTo": "button-outline",
+      "description": "Container-less action for inside cards: uppercase label, 1px underline, moving arrow.",
+      "html": "<a class='ds-link-arrow' href='#kontakt'><span>Unverbindlich anfragen</span><span class='arrow'>&#8594;</span></a>",
+      "css": ".ds-link-arrow{display:inline-flex;align-items:center;gap:8px;color:#fff;font:700 12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;letter-spacing:.05em;text-transform:uppercase;text-decoration:none;transition:color .3s}.ds-link-arrow span:first-child{border-bottom:1px solid #fff;padding-bottom:2px;transition:border-color .3s}.ds-link-arrow .arrow{transition:transform .3s}.ds-link-arrow:hover{color:rgba(255,255,255,.8)}.ds-link-arrow:hover span:first-child{border-color:rgba(255,255,255,.6)}.ds-link-arrow:hover .arrow{transform:translateX(4px)}"
+    },
+    {
+      "name": "Glass Badge",
+      "kind": "chip",
+      "refersTo": "badge-glass",
+      "description": "Pill label that introduces a heading or metadata row; optional pulsing status dot.",
+      "html": "<span class='ds-badge'><span class='ds-badge__dot'></span>MK &#183; Reinigung Rottweil</span>",
+      "css": ".ds-badge{display:inline-flex;align-items:center;gap:8px;padding:6px 16px;border-radius:9999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 1px 3px 0 rgba(0,0,0,.1);color:#fff;font:800 12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase}.ds-badge__dot{width:6px;height:6px;border-radius:9999px;background:#fff;animation:ds-pulse 2s cubic-bezier(.4,0,.6,1) infinite}@keyframes ds-pulse{0%,100%{opacity:1}50%{opacity:.45}}"
+    },
+    {
+      "name": "Frosted Glass Card",
+      "kind": "card",
+      "refersTo": "card-frosted",
+      "description": "The canonical pane: tint, rim, blur, shadow, 24px radius, one shine sweep on hover.",
+      "html": "<div class='ds-card'><div class='ds-card__shine'></div><div class='ds-card__body'><h3 class='ds-card__title'>Unterhaltsreinigung</h3><p class='ds-card__text'>Kontinuierliche Sauberkeit und Werterhalt fuer Ihre Arbeitsumgebung.</p></div></div>",
+      "css": ".ds-card{position:relative;overflow:hidden;border-radius:24px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.1);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 25px 50px -12px rgba(0,0,0,.25);padding:32px;color:#fff;transition:background .7s,border-color .7s,transform .7s,box-shadow .7s}.ds-card:hover{background:rgba(255,255,255,.15);border-color:rgba(255,255,255,.5);transform:translateY(-6px)}.ds-card__shine{position:absolute;top:-128px;bottom:-128px;left:-100%;width:120%;background:linear-gradient(to right,transparent,rgba(255,255,255,.4),transparent);transform:skewX(-25deg);transition:transform 1s cubic-bezier(0,0,.2,1);pointer-events:none}.ds-card:hover .ds-card__shine{transform:skewX(-25deg) translateX(260%)}.ds-card__body{position:relative;z-index:1;display:flex;flex-direction:column;gap:16px}.ds-card__title{margin:0;font:800 24px/1.2 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;letter-spacing:-.025em}.ds-card__text{margin:0;font:400 15px/1.625 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;color:rgba(255,255,255,.85)}"
+    },
+    {
+      "name": "Sub-Service Tile",
+      "kind": "card",
+      "refersTo": "tile-subservice",
+      "description": "Compact 3-column grid tile for a sub-service; lifts 4px and brightens on hover, no decoration.",
+      "html": "<a class='ds-tile' href='/leistungen/unterhaltsreinigung/bueroreinigung'><span class='ds-tile__title'>Bueroreinigung</span><span class='ds-tile__desc'>Saubere Arbeitsumgebung fuer maximale Produktivitaet</span></a>",
+      "css": ".ds-tile{display:flex;flex-direction:column;gap:8px;padding:20px;border-radius:16px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.05);color:#fff;text-decoration:none;transition:background .3s,border-color .3s,transform .3s}.ds-tile:hover{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.3);transform:translateY(-4px)}.ds-tile__title{font:800 18px/1.3 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;letter-spacing:-.025em}.ds-tile__desc{font:400 14px/1.6 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;color:rgba(255,255,255,.7)}.ds-tile:hover .ds-tile__desc{color:rgba(255,255,255,.9)}"
+    },
+    {
+      "name": "Feature Row",
+      "kind": "custom",
+      "refersTo": "badge-glass",
+      "description": "Checkmark row inside a card: 16px glyph circle plus 14px semibold text.",
+      "html": "<ul class='ds-features'><li class='ds-feature'><span class='ds-feature__mark'>&#10003;</span>T&#228;gliche oder w&#246;chentliche Reinigungszyklen</li></ul>",
+      "css": ".ds-features{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:10px}.ds-feature{display:flex;align-items:flex-start;gap:12px;color:rgba(255,255,255,.95);font:600 14px/1.5 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;align-items:center;justify-content:center;flex:0 0 16px;width:16px;height:16px;margin-top:2px;border-radius:9999px;border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.2);font-size:10px;line-height:1}"
+    },
+    {
+      "name": "Stat Block",
+      "kind": "custom",
+      "refersTo": "media-frame",
+      "description": "Monospaced value over an uppercase label, divided by 1px rules; sits on a frosted card.",
+      "html": "<div class='ds-stats'><div class='ds-stat'><div class='ds-stat__value'>12+</div><div class='ds-stat__label'>Jahre Erfahrung</div></div><div class='ds-stat'><div class='ds-stat__value'>500+</div><div class='ds-stat__label'>Zufriedene Kunden</div></div></div>",
+      "css": ".ds-stats{display:grid;grid-template-columns:repeat(2,1fr);gap:32px;text-align:center}.ds-stat{padding:16px 0 0;border-top:1px solid rgba(255,255,255,.2)}.ds-stat__value{font:900 40px/1.2 ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,'Liberation Mono','Courier New',monospace;letter-spacing:-.025em;color:#fff}.ds-stat__label{margin-top:8px;font:700 12px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:rgba(255,255,255,.8)}"
+    },
+    {
+      "name": "Navigation Link",
+      "kind": "nav",
+      "refersTo": "nav-link-top",
+      "description": "Desktop nav link with a 1.5px underline that grows from the left on hover; has a charcoal variant for the scrolled bar.",
+      "html": "<a class='ds-navlink' href='/leistungen'>Leistungen</a>",
+      "css": ".ds-navlink{position:relative;display:inline-flex;align-items:center;gap:6px;padding:4px 0;color:rgba(255,255,255,.95);font:600 15px/1.4 -apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,'Helvetica Neue','Noto Sans',Arial,sans-serif;letter-spacing:.025em;text-decoration:none;transition:color .3s}.ds-navlink::after{content:'';position:absolute;left:0;bottom:0;width:0;height:1.5px;background:#fff;transition:width .3s}.ds-navlink:hover{color:#fff}.ds-navlink:hover::after{width:100%}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Klarheitsglas",
+    "overview": "The site is one material used everywhere: frosted white glass floating on a single deep teal field. Cards, badges, buttons, the navigation dropdown and the footer CTA are the same physical substance at different thicknesses - a 3% whisper, a 10% frost, a 15% hover lift - with a hairline white rim and a blurred backdrop that lets the teal and the dot grid show through. Depth is material, not graphic: the reader looks through the interface rather than at it.\n\nThe mood is professional cleanliness: clinical without being cold, premium without being luxurious. The palette is deliberately narrow - one teal, one charcoal, and white at six opacities - because a cleaning company's promise is legibility and order, not visual variety. Type is heavy and tight (900/800 weights, -0.025em tracking) so headlines feel stamped; body copy drops to 400-500 at 14-16px so density never turns shouty.\n\nMotion is small and slow: 200ms inside menus, 300ms for controls, 500-700ms for card lifts, 1000ms for the shine sweep. Nothing bounces, nothing scales past 1.05, nothing travels more than 6px.",
+    "keyCharacteristics": [
+      "One teal surface (#406D72) on every page; no light theme, no section color switch.",
+      "Glass is the only container language: tint + rim + blur + shadow, always all four.",
+      "Type jumps 12 to 16 to 24/30 to 48 to 60px with nothing between except uppercase labels.",
+      "Monospaced, semi-transparent numerals as quiet wayfinding (01-03, stats).",
+      "Ambient decoration only: 28px dot grid at 10-15% and 13 floating line icons at 20-40% white, all aria-hidden."
+    ],
+    "rules": [
+      {
+        "name": "The Four-Part Glass Rule",
+        "body": "A glass surface needs a white tint (5-15%), a 1px white rim (20-50%), a backdrop blur (4px or more) and a shadow. Three of four reads as a bug.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Fill Rule",
+        "body": "No pane is opaque. To hide what is behind it, add blur, never fill above 15%.",
+        "section": "colors"
+      },
+      {
+        "name": "The White-Ink Rule",
+        "body": "On the teal floor, text is white at some alpha. Charcoal exists only for the light scrolled navbar.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Teal Rule",
+        "body": "#406D72 is a surface, not an accent. Emphasis comes from white, never from a second hue.",
+        "section": "colors"
+      },
+      {
+        "name": "The Hover-Lift Rule",
+        "body": "Hover is one gesture: plus 5% fill, one rim step, translate up to 6px, 300ms on controls or 500-700ms on cards. No scale on containers.",
+        "section": "elevation"
+      },
+      {
+        "name": "The Two-Weight Rule",
+        "body": "A text block uses at most two weights, and the contrast comes from the 800/900 to 400/500 jump.",
+        "section": "typography"
+      },
+      {
+        "name": "The Mono-Is-Numbers Rule",
+        "body": "Monospace appears only on digits. No word is ever set in mono.",
+        "section": "typography"
+      },
+      {
+        "name": "The Label-Always-Uppercase Rule",
+        "body": "Any non-body text at 12px or smaller is uppercase, weight 800, 0.1em tracking.",
+        "section": "typography"
+      },
+      {
+        "name": "The One-Pixel Rule",
+        "body": "Borders are 1px. The only heavier lines are the three prescribed accent underlines.",
+        "section": "elevation"
+      },
+      {
+        "name": "The No-Cut-Corner Rule",
+        "body": "No clip-path, no diagonals, no blobs. Geometry is rectangles, pills, rotated icons and the skewed shine band.",
+        "section": "colors"
+      }
+    ],
+    "dos": [
+      "Do build every new surface from the four-part glass recipe on the teal floor.",
+      "Do let radius climb with size: 12px controls, 16px objects, 24px containers, pill badges.",
+      "Do give each card exactly one action, and make it a link-arrow unless it is the page's primary conversion.",
+      "Do set headings at 900/800 and body at 400-500; the jump is the hierarchy.",
+      "Do set every sub-12px label uppercase at weight 800 with 0.1em tracking.",
+      "Do reserve monospace for digits, at white 30-50% until hover.",
+      "Do express hover as one combined gesture: fill, rim, translate, and one duration from 200/300/500/700/1000ms.",
+      "Do mark decoration aria-hidden and pointer-events-none.",
+      "Do keep body copy at white 85% or brighter on teal.",
+      "Do compose new pages in the fixed stack: photograph, teal floor, dot grid, floating icons, glass, white text.",
+      "Do add a 2px white focus-visible ring with a 2px teal offset on any new interactive element."
+    ],
+    "donts": [
+      "Don't introduce a second hue, a gradient mesh, or a colored shadow (the emerald availability dot is the only exception).",
+      "Don't use an opaque panel or a glass fill above 15%.",
+      "Don't put charcoal text on teal, or white text on a white fill.",
+      "Don't use borders thicker than 1px, ring utilities, or inner shadows.",
+      "Don't clip corners, cut diagonals, or use blobs and hexagons.",
+      "Don't scale containers on hover, animate past 1000ms, or use bounce easing.",
+      "Don't add a third decoration type beyond shine and sparkle.",
+      "Don't center long paragraphs.",
+      "Don't mix 700 and 800 in one text block.",
+      "Don't use the unused silver, slate-gray or cream tokens, or hard-code #406D72 inline.",
+      "Don't copy the known gaps: inert animate-in classes, or a font that is downloaded but never mapped.",
+      "Don't invent input, table, tooltip or modal styles; none exist yet and each must be designed against these tokens first."
+    ]
+  }
+}
