@@ -26,6 +26,11 @@ export const mainNavLinks: NavLink[] = [
   { name: "Kontakt", href: "/#kontakt" },
 ];
 
+export const footerNavLinks: NavLink[] = [
+  ...mainNavLinks,
+  { name: "FAQ", href: "/#faq" },
+];
+
 export const footerServiceLinks: NavLink[] = [
   { name: "Unterhaltsreinigung", href: "/leistungen/unterhaltsreinigung" },
   { name: "Glas- & Fensterreinigung", href: "/leistungen/glasreinigung" },

@@ -6,6 +6,7 @@ import HowWeWork from "@/components/how-we-work";
 import Audiences from "@/components/audiences";
 import Process from "@/components/process";
 import Faq from "@/components/faq";
+import FinalCta from "@/components/final-cta";
 
 export default function Home() {
   return (
@@ -18,6 +19,7 @@ export default function Home() {
       <Audiences />
       <Process />
       <Faq />
+      <FinalCta />
     </main>
   );
 }
