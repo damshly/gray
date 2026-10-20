@@ -15,7 +15,7 @@ export default function Process() {
 
       <FloatingDecorations showRadialGrid={false} />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 sm:px-12 sm:pt-16 lg:px-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
         <SectionHeader
           badgeText="Ablauf"
           title="Von der Anfrage bis zur Reinigung"

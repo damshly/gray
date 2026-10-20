@@ -16,7 +16,7 @@ export default function Audiences() {
 
       <FloatingDecorations gridOpacity="opacity-10" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 sm:px-12 sm:pt-16 lg:px-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
         <SectionHeader
           badgeText="Für wen"
           title="Reinigung für unterschiedliche Räume und Anforderungen"
@@ -39,7 +39,7 @@ export default function Audiences() {
                 <span className="flex h-12 w-12 items-center justify-center rounded-2xl border border-white/20 bg-white/10 text-white transition-colors duration-500 group-hover:bg-white group-hover:text-brand-teal">
                   <Icon className="h-5 w-5" aria-hidden="true" />
                 </span>
-                <h3 className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
+                <h3 className="text-lg font-extrabold tracking-tight text-white sm:text-xl lg:min-h-14">
                   {audience.title}
                 </h3>
                 <p className="text-sm font-medium leading-relaxed text-white/85">

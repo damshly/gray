@@ -17,8 +17,8 @@ export default function Faq() {
 
       <FloatingDecorations gridOpacity="opacity-10" />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 pt-12 sm:px-12 sm:pt-16 lg:grid-cols-12 lg:gap-16 lg:px-20">
-        <div className="lg:col-span-4">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 gap-12 px-6 sm:px-12 lg:grid-cols-12 lg:gap-16 lg:px-20">
+        <div className="lg:col-span-5">
           <SectionHeader
             badgeText="FAQ"
             title="Häufige Fragen zur Reinigung"
@@ -31,11 +31,11 @@ export default function Faq() {
           </div>
         </div>
 
-        <div className="lg:col-span-8">
+        <div className="lg:col-span-7">
           <div className="divide-y divide-white/15 overflow-hidden rounded-3xl border border-white/25 bg-white/10 shadow-2xl backdrop-blur-md">
             {faqData.map((faq) => (
               <details key={faq.question} className="group">
-                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition-colors duration-300 hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline-none sm:p-6 [&::-webkit-details-marker]:hidden">
+                <summary className="flex cursor-pointer list-none items-center justify-between gap-4 p-5 transition-colors duration-300 hover:bg-white/5 focus-visible:bg-white/5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-white/70 sm:p-6 [&::-webkit-details-marker]:hidden">
                   <span className="text-sm font-bold text-white sm:text-base">
                     {faq.question}
                   </span>

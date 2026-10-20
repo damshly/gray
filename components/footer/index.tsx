@@ -38,12 +38,12 @@ export default function Footer() {
             </Link>
 
             <p className="text-white/85 text-sm sm:text-base leading-relaxed max-w-sm font-medium">
-              Ihr zuverlässiger Fachpartner für streifenfreie Reinheit, Büro-, Glas- und Sonderreinigung in Rottweil und der gesamten Region.
+              Saubere Räume. Gepflegte Objekte. Reinigungsservice in Rottweil und Umgebung.
             </p>
 
             <div className="flex items-center gap-3">
               <Badge variant="glass" size="sm" pulseDot pulseDotColor="bg-emerald-300">
-                <span className="text-white/95 font-semibold">Einsatzbereit in Rottweil & Region</span>
+                <span className="text-white/95 font-semibold">Rottweil & Umgebung</span>
               </Badge>
             </div>
           </div>
@@ -58,9 +58,9 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-2 hover:text-white transition-all duration-300 hover:translate-x-1.5 group"
+                    className="inline-flex items-start gap-2 hover:text-white transition-all duration-300 hover:translate-x-1.5 group"
                   >
-                    <span className="text-white/40 group-hover:text-white transition-colors">›</span>
+                    <span className="text-white/40 group-hover:text-white transition-colors mt-0.5">›</span>
                     <span>{link.name}</span>
                   </Link>
                 </li>
@@ -78,9 +78,9 @@ export default function Footer() {
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-center gap-2 hover:text-white transition-all duration-300 hover:translate-x-1.5 group"
+                    className="inline-flex items-start gap-2 hover:text-white transition-all duration-300 hover:translate-x-1.5 group"
                   >
-                    <span className="text-white/40 group-hover:text-white transition-colors">›</span>
+                    <span className="text-white/40 group-hover:text-white transition-colors mt-0.5">›</span>
                     <span>{link.name}</span>
                   </Link>
                 </li>
@@ -131,7 +131,7 @@ export default function Footer() {
 
               <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 text-white/80 text-xs font-medium">
                 <MapPin className="w-4 h-4 text-white/60 shrink-0" />
-                <span>{siteConfig.contact.city} & {siteConfig.contact.region}</span>
+                <span>{siteConfig.contact.city} & Umgebung</span>
               </div>
             </div>
           </div>

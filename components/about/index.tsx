@@ -12,7 +12,7 @@ export default function About() {
 
       <FloatingDecorations showRadialGrid={false} />
 
-      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 pt-12 sm:px-12 sm:pt-16 lg:grid-cols-12 lg:gap-16 lg:px-20">
+      <div className="relative z-10 mx-auto grid max-w-7xl grid-cols-1 items-center gap-12 px-6 sm:px-12 lg:grid-cols-12 lg:gap-16 lg:px-20">
         <div className="flex flex-col gap-6 lg:col-span-7">
           <SectionHeader
             badgeText="Über uns"
@@ -44,7 +44,7 @@ export default function About() {
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/25 shadow-2xl lg:aspect-[4/5]">
             <Image
               src="/about-team.jpg"
-              alt="Mitarbeiter von MK Reinigung bei der Arbeit in einem Bürogebäude"
+              alt="Reinigungskraft bei der Bodenreinigung in einem modernen Bürogebäude"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
               className="object-cover object-center"

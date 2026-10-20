@@ -13,7 +13,7 @@ export default function Services() {
   return (
     <section
       id="leistungen"
-      className="relative z-20 w-full overflow-hidden pt-24 pb-24 text-white backdrop-blur-xl sm:pb-32 lg:pb-36"
+      className="relative z-20 w-full scroll-mt-24 overflow-hidden pt-24 pb-24 text-white backdrop-blur-xl sm:pb-32 lg:pb-36"
     >
       {/* Smooth transition from the hero photograph into the teal field */}
       <div

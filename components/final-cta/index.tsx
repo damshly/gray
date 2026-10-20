@@ -13,7 +13,7 @@ export default function FinalCta() {
 
       <FloatingDecorations gridOpacity="opacity-10" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 sm:px-12 sm:pt-16 lg:px-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
         <GlassCard
           withSparkle
           withShine
@@ -27,7 +27,7 @@ export default function FinalCta() {
                   className="h-3.5 w-3.5 animate-pulse text-white"
                   aria-hidden="true"
                 />
-                <span>Jetzt unverbindlich anfragen</span>
+                <span>Unverbindlich anfragen</span>
               </Badge>
 
               <h2 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
@@ -46,12 +46,13 @@ export default function FinalCta() {
               </p>
             </div>
 
-            <div className="flex flex-col gap-4 sm:flex-row lg:col-span-5 lg:justify-end">
+            <div className="flex flex-col gap-4 lg:col-span-5">
               <Button
                 href={`mailto:${siteConfig.contact.email}`}
                 variant="solid"
                 size="lg"
                 withArrow
+                className="w-full"
               >
                 Unverbindliches Angebot anfragen
               </Button>
@@ -60,6 +61,7 @@ export default function FinalCta() {
                 variant="glass"
                 size="lg"
                 icon={<Phone className="h-4 w-4 text-white" aria-hidden="true" />}
+                className="w-full"
               >
                 Kontakt aufnehmen
               </Button>

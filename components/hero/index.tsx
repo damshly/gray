@@ -28,6 +28,7 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
       >
         {/* Dark Overlay for Hero only to maintain text legibility */}
         <div className="absolute inset-0 z-0 bg-gradient-to-r from-black/75 via-black/50 to-black/30" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-48 bg-gradient-to-b from-transparent to-brand-teal" />
 
         <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 sm:px-12 lg:px-20">
           <div className="flex max-w-3xl flex-col items-start gap-6 py-10">
@@ -36,10 +37,11 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
             </Badge>
 
             <h1 className="text-4xl font-black leading-[1.12] tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
-              Reinigung in Rottweil,{" "}
-              <span className="border-b-4 border-white/40 pb-1">
-                die zu Ihrem Objekt passt
+              Reinigung in{" "}
+              <span className="underline decoration-white/50 decoration-[3px] underline-offset-8">
+                Rottweil
               </span>
+              , die zu Ihrem Objekt passt
             </h1>
 
             <p className="text-lg font-bold leading-snug text-white sm:text-xl lg:text-2xl">

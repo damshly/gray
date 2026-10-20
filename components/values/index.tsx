@@ -12,7 +12,7 @@ export default function Values() {
 
       <FloatingDecorations gridOpacity="opacity-10" />
 
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pt-12 sm:px-12 sm:pt-16 lg:px-20">
+      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
         <SectionHeader
           badgeText="Unsere Werte"
           title="Was Ihnen bei MK Reinigung wichtig sein darf"
