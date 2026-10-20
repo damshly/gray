@@ -5,6 +5,7 @@ import SparkleIcon from "./sparkle-icon";
 interface GlassCardProps {
   children: ReactNode;
   className?: string;
+  contentClassName?: string;
   withShine?: boolean;
   withSparkle?: boolean;
   hoverTranslate?: boolean;
@@ -16,6 +17,7 @@ interface GlassCardProps {
 export function GlassCard({
   children,
   className = "",
+  contentClassName = "",
   withShine = true,
   withSparkle = true,
   hoverTranslate = true,
@@ -49,7 +51,7 @@ export function GlassCard({
     >
       {withShine && <ShineEffect />}
       {withSparkle && <SparkleIcon position="top-right" />}
-      <div className="relative z-10">{children}</div>
+      <div className={`relative z-10 ${contentClassName}`}>{children}</div>
     </div>
   );
 }
