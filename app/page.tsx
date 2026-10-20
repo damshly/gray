@@ -2,6 +2,7 @@ import Hero from "@/components/hero";
 import Services from "@/components/services";
 import Values from "@/components/values";
 import About from "@/components/about";
+import HowWeWork from "@/components/how-we-work";
 
 export default function Home() {
   return (
@@ -10,6 +11,7 @@ export default function Home() {
       <Services />
       <Values />
       <About />
+      <HowWeWork />
     </main>
   );
 }
