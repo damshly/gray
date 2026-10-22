@@ -1,81 +1,105 @@
-import { CheckCircle2, ChevronDown } from "lucide-react";
-import type { FaqItem, ServiceCta as ServiceCtaContent, ServiceSection } from "@/types";
-import { Button, GlassCard } from "@/components/ui";
+"use client";
+
+import { useId, useState } from "react";
+import { Check, Plus } from "lucide-react";
+import type {
+  FaqItem,
+  ServiceCta as ServiceCtaContent,
+  ServiceSection,
+} from "@/types";
+import { Button, Label, Reveal } from "@/components/ui";
 
 interface ServiceSectionsProps {
   sections: ServiceSection[];
 }
 
+/**
+ * The long read of a service. Ruled blocks with brass numerals, hairline
+ * separators, no cards — each section states its own name the way a plate
+ * states its label.
+ */
 export function ServiceSections({ sections }: ServiceSectionsProps) {
   return (
     <div className="flex flex-col">
-      {sections.map((section, index) => (
+      {sections.map((section) => (
         <section
           key={section.id}
           id={section.id}
-          className="scroll-mt-28 border-t border-white/15 py-10 first:border-t-0 first:pt-0 sm:py-12"
+          className="scroll-mt-28 border-t border-rule py-10 first:border-t-0 first:pt-0 sm:py-12"
         >
-          <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-12">
-            <div className="flex items-start gap-4">
-              <span className="mt-0.5 font-mono text-sm font-black text-white/35">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h2 className="text-xl font-extrabold leading-snug tracking-tight text-white sm:text-2xl">
-                {section.title}
-              </h2>
+          <div className="grid gap-6 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <Reveal as="div" className="flex items-start gap-4">
+                <span
+                  aria-hidden="true"
+                  className="mt-3 h-px w-8 shrink-0 bg-brass-400"
+                />
+                <h2 className="type-title text-xl text-ink sm:text-2xl">
+                  {section.title}
+                </h2>
+              </Reveal>
             </div>
 
-            <div className="flex flex-col gap-5">
-              {section.paragraphs?.map((paragraph) => (
-                <p
+            <div className="flex flex-col gap-6 lg:col-span-7">
+              {section.paragraphs?.map((paragraph, paragraphIndex) => (
+                <Reveal
+                  as="p"
                   key={paragraph}
-                  className="text-sm font-medium leading-relaxed text-white/90 sm:text-base"
+                  delay={paragraphIndex * 80}
+                  className="text-base leading-relaxed text-ink-soft"
                 >
                   {paragraph}
-                </p>
+                </Reveal>
               ))}
 
               {section.items && (
-                <ul className="grid gap-3 sm:grid-cols-2">
-                  {section.items.map((item) => (
-                    <li
+                <ul className="flex flex-col border-t border-rule">
+                  {section.items.map((item, itemIndex) => (
+                    <Reveal
+                      as="li"
                       key={item}
-                      className="flex items-start gap-3 rounded-xl border border-white/10 bg-white/5 p-3.5"
+                      delay={itemIndex * 80}
+                      className="flex items-start gap-3 border-b border-rule py-3.5"
                     >
-                      <CheckCircle2
-                        className="mt-0.5 h-4 w-4 shrink-0 text-white/55"
+                      <Check
+                        className="mt-1 h-4 w-4 shrink-0 text-brass-600"
                         aria-hidden="true"
                       />
-                      <span className="text-sm font-medium leading-snug text-white/90">
+                      <span className="text-sm leading-relaxed text-ink-soft">
                         {item}
                       </span>
-                    </li>
+                    </Reveal>
                   ))}
                 </ul>
               )}
 
               {section.benefits && (
-                <div className="grid gap-3 sm:grid-cols-2">
-                  {section.benefits.map((benefit) => (
-                    <div
+                <dl className="flex flex-col border-t border-rule">
+                  {section.benefits.map((benefit, benefitIndex) => (
+                    <Reveal
+                      as="div"
                       key={benefit.title}
-                      className="rounded-2xl border border-white/15 bg-white/5 p-5"
+                      delay={benefitIndex * 80}
+                      className="grid gap-1 border-b border-rule py-4 sm:grid-cols-[minmax(0,0.9fr)_minmax(0,1.1fr)] sm:gap-8"
                     >
-                      <h3 className="text-base font-extrabold tracking-tight text-white">
+                      <dt className="type-title text-base text-ink">
                         {benefit.title}
-                      </h3>
-                      <p className="mt-2 text-sm font-medium leading-relaxed text-white/85">
+                      </dt>
+                      <dd className="text-sm leading-relaxed text-ink-soft">
                         {benefit.description}
-                      </p>
-                    </div>
+                      </dd>
+                    </Reveal>
                   ))}
-                </div>
+                </dl>
               )}
 
               {section.note && (
-                <p className="border-l-2 border-white/30 pl-4 text-sm font-medium leading-relaxed text-white/80">
+                <Reveal
+                  as="p"
+                  className="border-l-2 border-brass-400 pl-4 text-sm leading-relaxed text-ink-muted"
+                >
                   {section.note}
-                </p>
+                </Reveal>
               )}
             </div>
           </div>
@@ -90,45 +114,87 @@ interface ServiceFaqsProps {
   title?: string;
 }
 
-export function ServiceFaqs({
-  faqs,
-  title = "Häufige Fragen",
-}: ServiceFaqsProps) {
+/**
+ * Accordion rows with hairline separators and a rotating plus. Real buttons
+ * with `aria-expanded`, so the disclosure state is announced.
+ */
+export function ServiceFaqs({ faqs, title = "Häufige Fragen" }: ServiceFaqsProps) {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+  const baseId = useId();
+
   return (
-    <section className="border-t border-white/15 pt-12">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-12">
-        <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-            Fragen & Antworten
-          </p>
-          <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">
+    <section className="border-t border-rule pt-12">
+      <div className="grid gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="lg:col-span-4">
+          <Reveal as="div">
+            <Label tone="muted" dash>
+              Fragen &amp; Antworten
+            </Label>
+          </Reveal>
+          <Reveal
+            as="h2"
+            delay={80}
+            className="type-headline mt-5 text-[clamp(1.6rem,2.6vw,2.25rem)] text-ink"
+          >
             {title}
-          </h2>
+          </Reveal>
         </div>
 
-        <div className="flex flex-col">
-          {faqs.map((faq, index) => (
-            <details
-              key={faq.question}
-              className="group border-t border-white/15 py-5 first:border-t-0 first:pt-0"
-            >
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-5 text-left text-sm font-bold leading-snug text-white marker:content-none sm:text-base [&::-webkit-details-marker]:hidden">
-                <span>
-                  <span className="mr-3 font-mono text-xs font-black text-white/35">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
-                  {faq.question}
-                </span>
-                <ChevronDown
-                  className="mt-0.5 h-4 w-4 shrink-0 text-white/50 transition-transform duration-300 group-open:rotate-180"
-                  aria-hidden="true"
-                />
-              </summary>
-              <p className="mt-3 pl-8 text-sm font-medium leading-relaxed text-white/85 sm:text-base">
-                {faq.answer}
-              </p>
-            </details>
-          ))}
+        <div className="lg:col-span-8">
+          <ul className="flex flex-col border-t border-rule">
+            {faqs.map((faq, index) => {
+              const isOpen = openIndex === index;
+              const buttonId = `${baseId}-frage-${index}`;
+              const panelId = `${baseId}-antwort-${index}`;
+
+              return (
+                <li key={faq.question} className="border-b border-rule">
+                  <h3>
+                    <button
+                      type="button"
+                      id={buttonId}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      onClick={() => setOpenIndex(isOpen ? null : index)}
+                      className="flex min-h-[44px] w-full cursor-pointer items-start justify-between gap-5 py-5 text-left transition-colors duration-300 hover:text-cobalt-700"
+                    >
+                      <span className="flex items-start gap-4">
+                        <span className="tnum mt-1.5 font-display text-xs font-semibold tracking-[0.2em] text-brass-600">
+                          {String(index + 1).padStart(2, "0")}
+                        </span>
+                        <span className="type-title text-base text-ink sm:text-lg">
+                          {faq.question}
+                        </span>
+                      </span>
+
+                      <span
+                        aria-hidden="true"
+                        className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center border border-rule text-brass-600"
+                      >
+                        <Plus
+                          className={`h-4 w-4 transition-transform duration-300 ${
+                            isOpen ? "rotate-45" : ""
+                          }`}
+                        />
+                      </span>
+                    </button>
+                  </h3>
+
+                  <div
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    hidden={!isOpen}
+                    className="pb-6 pr-10"
+                  >
+                    <p className="max-w-2xl text-sm leading-relaxed text-ink-soft sm:text-base">
+                      {faq.answer}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </div>
     </section>
@@ -139,40 +205,63 @@ interface ServiceCtaProps {
   cta: ServiceCtaContent;
 }
 
+/**
+ * The closing plate: a dark cobalt band with a brass keyline on top and one
+ * brass action. No glass, no glow.
+ */
 export function ServiceCta({ cta }: ServiceCtaProps) {
   return (
-    <GlassCard withShine withSparkle className="p-8 sm:p-10 lg:p-12">
-      <div className="grid gap-7 lg:grid-cols-[minmax(0,1.2fr)_auto] lg:items-end">
-        <div>
-          <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-            Nächster Schritt
-          </p>
-          <h2 className="mt-3 text-2xl font-black leading-tight tracking-tight text-white sm:text-3xl lg:text-4xl">
-            {cta.title}
-          </h2>
+    <section className="on-dark overflow-hidden rounded-[4px] bg-cobalt-700">
+      <div className="h-px w-full bg-brass-400" aria-hidden="true" />
 
-          <div className="mt-4 flex max-w-2xl flex-col gap-3">
-            {cta.paragraphs.map((paragraph) => (
-              <p
-                key={paragraph}
-                className="text-sm font-medium leading-relaxed text-white/85 sm:text-base"
+      <div className="px-8 py-10 sm:px-12 sm:py-12 lg:px-14 lg:py-14">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+          <div className="lg:col-span-8">
+            <Reveal as="div">
+              <Label tone="onDark" dash>
+                Nächster Schritt
+              </Label>
+            </Reveal>
+
+            <Reveal
+              as="h2"
+              delay={80}
+              className="type-headline mt-5 text-[clamp(1.75rem,3.1vw,2.75rem)] text-white"
+            >
+              {cta.title}
+            </Reveal>
+
+            <div className="mt-5 flex max-w-2xl flex-col gap-3">
+              {cta.paragraphs.map((paragraph, index) => (
+                <Reveal
+                  as="p"
+                  key={paragraph}
+                  delay={140 + index * 80}
+                  className="text-base leading-relaxed text-cobalt-100"
+                >
+                  {paragraph}
+                </Reveal>
+              ))}
+            </div>
+
+            {cta.note && (
+              <Reveal
+                as="p"
+                delay={220}
+                className="mt-6 text-sm font-semibold leading-relaxed text-brass-300"
               >
-                {paragraph}
-              </p>
-            ))}
+                {cta.note}
+              </Reveal>
+            )}
           </div>
 
-          {cta.note && (
-            <p className="mt-5 text-sm font-bold leading-relaxed text-white/95">
-              {cta.note}
-            </p>
-          )}
+          <div className="lg:col-span-4 lg:flex lg:justify-end">
+            <Button href="/kontakt" variant="brass" size="lg" withArrow>
+              Unverbindlich anfragen
+            </Button>
+          </div>
         </div>
-
-        <Button href="/kontakt" variant="solid" size="lg" withArrow>
-          Unverbindlich anfragen
-        </Button>
       </div>
-    </GlassCard>
+    </section>
   );
 }

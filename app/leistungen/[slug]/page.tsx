@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { servicesData } from "@/config/services";
-import { Badge, Button, FloatingDecorations, GlassCard } from "@/components/ui";
+import {
+  Button,
+  ImagePlate,
+  Label,
+  Plate,
+  Reveal,
+  SectionHeader,
+} from "@/components/ui";
 import {
   ServiceCta,
   ServiceFaqs,
@@ -43,226 +49,200 @@ export default async function ServicePage({ params }: Props) {
   const service = servicesData.find((s) => s.slug === slug);
   if (!service) notFound();
 
-  const imageFirst = service.imagePosition === "left";
-
   return (
-    <main className="relative min-h-screen w-full bg-brand-teal text-white">
-      <FloatingDecorations />
-
-      <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-16 px-6 pb-24 pt-36 sm:px-12 lg:gap-20 lg:px-20">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-white/70"
-        >
-          <span className="inline-flex items-center gap-2">
+    <main className="w-full flex-1 bg-porcelain">
+      {/* ── Dark band: badge, headline, lead, photograph ──────────── */}
+      <section className="on-dark bg-cobalt-900 text-white">
+        <div className="mx-auto max-w-7xl px-6 pb-14 pt-28 sm:px-12 sm:pb-16 lg:px-20 lg:pb-20 lg:pt-32">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-cobalt-300"
+          >
             <Link href="/" className="transition-colors hover:text-white">
               Start
             </Link>
-            <ChevronRight
-              className="h-3.5 w-3.5 text-white/40"
-              aria-hidden="true"
-            />
-          </span>
-          <span className="inline-flex items-center gap-2">
-            <Link
-              href="/leistungen"
-              className="transition-colors hover:text-white"
-            >
+            <ChevronRight className="h-3.5 w-3.5 text-cobalt-300/50" aria-hidden="true" />
+            <Link href="/leistungen" className="transition-colors hover:text-white">
               Leistungen
             </Link>
-            <ChevronRight
-              className="h-3.5 w-3.5 text-white/40"
-              aria-hidden="true"
-            />
-          </span>
-          <span className="text-white/95">{service.title}</span>
-        </nav>
+            <ChevronRight className="h-3.5 w-3.5 text-cobalt-300/50" aria-hidden="true" />
+            <span className="text-white">{service.title}</span>
+          </nav>
 
-        <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
-          <div
-            className={`flex flex-col gap-6 lg:col-span-7 ${
-              imageFirst ? "lg:order-2" : "lg:order-1"
-            }`}
-          >
-            <div>
-              <div className="flex flex-wrap items-center gap-3">
-                <Badge variant="glass" size="md">
+          <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-7">
+              <Reveal as="div" className="flex flex-wrap items-center gap-4">
+                <Label tone="onDark" dash>
                   {service.category}
-                </Badge>
-                <span className="font-mono text-sm font-black tracking-widest text-white/45">
-                  {service.number}
-                </span>
+                </Label>
+              </Reveal>
+
+              <Reveal
+                as="h1"
+                delay={80}
+                className="type-display mt-6 max-w-3xl hyphens-auto break-words text-[clamp(2rem,4.4vw,3.5rem)] text-white"
+              >
+                {service.heroTitle}
+              </Reveal>
+
+              <Reveal
+                as="span"
+                variant="rule"
+                delay={140}
+                className="mt-8 block h-px w-20 bg-brass-400"
+              />
+
+              <Reveal
+                as="p"
+                delay={180}
+                className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-cobalt-100 sm:text-xl"
+              >
+                {service.subtitle}
+              </Reveal>
+
+              <div className="mt-7 flex max-w-2xl flex-col gap-4">
+                {service.intro.map((paragraph, index) => (
+                  <Reveal
+                    as="p"
+                    key={paragraph}
+                    delay={220 + index * 80}
+                    className="text-sm leading-relaxed text-cobalt-100 sm:text-base"
+                  >
+                    {paragraph}
+                  </Reveal>
+                ))}
               </div>
 
-              <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-                {service.heroTitle}
-              </h1>
-
-              <p className="mt-5 max-w-2xl text-lg font-bold leading-relaxed text-white/95 sm:text-xl">
-                {service.subtitle}
-              </p>
+              <Reveal as="div" delay={320} className="mt-9 flex flex-wrap gap-3">
+                <Button href="/kontakt" variant="brass" size="lg" withArrow>
+                  Unverbindlich anfragen
+                </Button>
+                <Button href="#leistungen" variant="outline-dark" size="lg">
+                  3 Teilleistungen
+                </Button>
+              </Reveal>
             </div>
 
-            <div className="flex max-w-2xl flex-col gap-4">
-              {service.intro.map((paragraph) => (
-                <p
-                  key={paragraph}
-                  className="text-sm font-medium leading-relaxed text-white/85 sm:text-base"
+            <div className="min-w-0 lg:col-span-5">
+              <Reveal as="div" variant="plate" delay={160}>
+                <ImagePlate
+                  src={service.imageSrc}
+                  alt={service.imageAlt}
+                  ratio="4/3"
+                  priority
+                  sizes="(max-width: 1024px) 100vw, 40vw"
+                />
+              </Reveal>
+            </div>
+          </div>
+        </div>
+
+        <div className="h-px w-full bg-brass-400" aria-hidden="true" />
+      </section>
+
+      {/* ── Light body ────────────────────────────────────────────── */}
+      <section className="bg-porcelain">
+        <div className="mx-auto max-w-7xl px-6 pt-20 pb-24 sm:px-12 sm:pb-32 lg:px-20 lg:pb-36">
+          <section id="leistungen" className="scroll-mt-28">
+            <SectionHeader
+              label="Leistungen im Überblick"
+              title="Drei Teilleistungen, individuell abstimmbar"
+              description="Wählen Sie die passende Teilleistung oder besprechen Sie den Umfang direkt mit uns."
+            />
+
+            <div className="mt-14 border-t border-rule">
+              {service.subServices.map((sub, index) => (
+                <Reveal
+                  as="article"
+                  key={sub.id}
+                  delay={index * 100}
+                  className="grid gap-5 border-b border-rule py-9 lg:grid-cols-12 lg:gap-12"
                 >
-                  {paragraph}
-                </p>
+                  <div className="lg:col-span-4">
+                    <span aria-hidden="true" className="block h-px w-8 bg-brass-400" />
+                    <h3 className="type-title mt-3 text-xl text-ink">{sub.title}</h3>
+                  </div>
+
+                  <div className="lg:col-span-6">
+                    <p className="text-sm leading-relaxed text-ink-soft sm:text-base">
+                      {sub.shortDesc}
+                    </p>
+                  </div>
+
+                  <div className="lg:col-span-2 lg:flex lg:items-start lg:justify-end">
+                    <Link
+                      href={`/leistungen/${service.slug}/${sub.slug}`}
+                      className="group inline-flex min-h-[44px] items-center gap-2"
+                    >
+                      <span className="label-engraved border-b border-ink/30 pb-1 text-ink transition-colors duration-300 group-hover:border-brass-600 group-hover:text-brass-600">
+                        Teilleistung ansehen
+                      </span>
+                      <ArrowRight
+                        className="h-4 w-4 text-brass-600 transition-transform duration-300 group-hover:translate-x-1"
+                        aria-hidden="true"
+                      />
+                    </Link>
+                  </div>
+                </Reveal>
               ))}
             </div>
+          </section>
 
-            <div className="flex flex-wrap gap-3 pt-1">
-              <Button href="/kontakt" variant="glass" size="lg" withArrow>
-                Unverbindlich anfragen
-              </Button>
-              <Button href="#leistungen" variant="outline" size="lg">
-                3 Teilleistungen
-              </Button>
-            </div>
-          </div>
+          <div className="mt-20 grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <aside className="lg:col-span-3">
+              <div className="lg:sticky lg:top-28">
+                <Plate tone="light" className="p-6">
+                  <p className="label-engraved text-ink-muted">Auf dieser Seite</p>
 
-          <div
-            className={`relative lg:col-span-5 ${
-              imageFirst ? "lg:order-1" : "lg:order-2"
-            }`}
-          >
-            <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/25 shadow-2xl">
-              <Image
-                src={service.imageSrc}
-                alt={service.imageAlt}
-                fill
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-center"
-                priority
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/80 via-brand-teal/10 to-transparent" />
-
-              <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
-                <div>
-                  <p className="text-[10px] font-extrabold uppercase tracking-widest text-white/65">
-                    Hauptleistung
-                  </p>
-                  <p className="mt-1 font-mono text-3xl font-black leading-none text-white">
-                    {service.number}
-                  </p>
-                </div>
-                <p className="max-w-[11rem] text-right text-xs font-bold leading-snug text-white/85">
-                  {service.subServices.length} Teilleistungen
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        <section id="leistungen" className="scroll-mt-28">
-          <div className="mb-8 flex flex-col gap-3 border-b border-white/20 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-                Leistungen im Überblick
-              </p>
-              <h2 className="mt-3 text-2xl font-black tracking-tight text-white sm:text-3xl">
-                Drei Teilleistungen, individuell abstimmbar
-              </h2>
-            </div>
-            <p className="max-w-md text-sm font-medium leading-relaxed text-white/75">
-              Wählen Sie die passende Teilleistung oder besprechen Sie den
-              Umfang direkt mit uns.
-            </p>
-          </div>
-
-          <div className="grid gap-5 md:grid-cols-3">
-            {service.subServices.map((sub, index) => (
-              <GlassCard
-                key={sub.id}
-                withShine
-                withSparkle={false}
-                className="flex h-full flex-col p-6"
-                contentClassName="flex flex-1 flex-col"
-              >
-                <div className="flex items-center justify-between gap-4 border-b border-white/15 pb-3">
-                  <span className="font-mono text-xs font-black tracking-wider text-white/40">
-                    {service.number}.{index + 1}
-                  </span>
-                  <ArrowRight
-                    className="h-4 w-4 text-white/30"
-                    aria-hidden="true"
-                  />
-                </div>
-
-                <h3 className="mt-4 text-lg font-extrabold leading-snug tracking-tight text-white">
-                  {sub.title}
-                </h3>
-
-                <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-white/80">
-                  {sub.shortDesc}
-                </p>
-
-                <Link
-                  href={`/leistungen/${service.slug}/${sub.slug}`}
-                  className="group mt-5 inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:text-white/80"
-                >
-                  <span className="border-b border-white pb-0.5 group-hover:border-white/60">
-                    Teilleistung ansehen
-                  </span>
-                  <ArrowRight
-                    className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                    aria-hidden="true"
-                  />
-                </Link>
-              </GlassCard>
-            ))}
-          </div>
-        </section>
-
-        <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-          <aside className="lg:col-span-3">
-            <div className="lg:sticky lg:top-28">
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-                Auf dieser Seite
-              </p>
-              <nav
-                aria-label="Auf dieser Seite"
-                className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap"
-              >
-                {service.sections.map((section) => (
-                  <a
-                    key={section.id}
-                    href={`#${section.id}`}
-                    className="rounded-xl border border-white/15 bg-white/5 px-3 py-2 text-xs font-semibold leading-snug text-white/75 transition-colors hover:border-white/35 hover:bg-white/10 hover:text-white"
+                  <nav
+                    aria-label="Auf dieser Seite"
+                    className="mt-4 flex flex-col border-t border-rule"
                   >
-                    {section.title}
-                  </a>
-                ))}
-              </nav>
-            </div>
-          </aside>
+                    {service.sections.map((section) => (
+                      <a
+                        key={section.id}
+                        href={`#${section.id}`}
+                        className="flex min-h-[44px] items-center gap-3 border-b border-rule py-3 text-sm leading-snug text-ink-soft transition-colors duration-300 hover:text-ink"
+                      >
+                        <span className="h-px w-3 shrink-0 bg-brass-400" aria-hidden="true" />
+                        <span>{section.title}</span>
+                      </a>
+                    ))}
+                  </nav>
+                </Plate>
+              </div>
+            </aside>
 
-          <div className="lg:col-span-9">
-            <ServiceSections sections={service.sections} />
+            <div className="lg:col-span-9">
+              <ServiceSections sections={service.sections} />
+            </div>
+          </div>
+
+          <div className="mt-20">
+            <ServiceFaqs
+              faqs={service.faqs}
+              title={`Häufige Fragen zur ${service.title}`}
+            />
+          </div>
+
+          <div className="mt-16">
+            <ServiceCta cta={service.cta} />
+          </div>
+
+          <div className="mt-12">
+            <Link
+              href="/leistungen"
+              className="group inline-flex min-h-[44px] items-center gap-2 text-sm font-semibold text-ink-soft transition-colors duration-300 hover:text-ink"
+            >
+              <ChevronRight
+                className="h-4 w-4 rotate-180 transition-transform duration-300 group-hover:-translate-x-1"
+                aria-hidden="true"
+              />
+              <span>Zurück zu allen Leistungen</span>
+            </Link>
           </div>
         </div>
-
-        <ServiceFaqs
-          faqs={service.faqs}
-          title={`Häufige Fragen zur ${service.title}`}
-        />
-
-        <ServiceCta cta={service.cta} />
-
-        <Link
-          href="/leistungen"
-          className="group inline-flex items-center gap-2 self-start text-sm font-semibold text-white/80 transition-colors hover:text-white"
-        >
-          <ChevronRight
-            className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-0.5"
-            aria-hidden="true"
-          />
-          <span>Zurück zu allen Leistungen</span>
-        </Link>
-      </div>
+      </section>
     </main>
   );
 }

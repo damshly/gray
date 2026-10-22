@@ -10,7 +10,7 @@ import FinalCta from "@/components/final-cta";
 
 export default function Home() {
   return (
-    <main className="relative min-h-screen w-full font-sans bg-brand-teal">
+    <main className="relative flex min-h-screen w-full flex-col font-sans bg-porcelain text-ink">
       <Hero />
       <Services />
       <Values />

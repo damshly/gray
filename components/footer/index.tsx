@@ -1,66 +1,59 @@
-import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Mail, MapPin } from "lucide-react";
+import { MapPin } from "lucide-react";
 import { siteConfig } from "@/config/site";
 import {
   footerNavLinks,
   footerServiceLinks,
   legalLinks,
 } from "@/config/navigation";
-import { Badge } from "@/components/ui";
+import { Label } from "@/components/ui";
 
 export default function Footer() {
   return (
-    <footer className="relative w-full bg-[#406D72] text-white pt-20 pb-16 overflow-hidden z-20">
-      {/* 🌊 Subtle Top Divider & Glow */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-white/30 to-transparent" />
-      
-      {/* 🌟 Background Grid & Subtle Ambient Glow */}
-      <div className="absolute inset-0 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:28px_28px] opacity-10 pointer-events-none" />
-      <div className="absolute bottom-0 left-1/2 -translate-x-1/2 w-3/4 h-64 bg-white/5 rounded-full blur-3xl pointer-events-none" />
+    <footer className="on-dark relative z-20 w-full overflow-hidden bg-cobalt-950 text-white">
+      <div className="h-px w-full bg-brass-400" aria-hidden="true" />
 
-      <div className="relative max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 flex flex-col gap-12">
-        {/* 🌟 Main Footer Navigation & Details Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-10 lg:gap-8 pb-10 border-b border-white/20">
-          {/* Brand Col (5 cols) */}
-          <div className="lg:col-span-5 flex flex-col gap-6">
-            <Link href="/" className="inline-block group">
-              <div className="inline-flex items-center gap-2 p-2.5 px-4 rounded-2xl bg-white/10 border border-white/25 backdrop-blur-md shadow-md transition-all duration-300 group-hover:scale-102 group-hover:bg-white/15">
-                <Image
-                  src="/logo.png"
-                  alt={siteConfig.name}
-                  width={155}
-                  height={45}
-                  className="h-9 w-auto object-contain brightness-0 invert"
-                />
-              </div>
+      <div className="mx-auto flex max-w-7xl flex-col gap-12 px-6 pb-10 pt-16 sm:px-12 lg:px-20 lg:pt-20">
+        <div className="grid grid-cols-1 gap-10 border-b border-white/12 pb-12 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+          {/* Brand */}
+          <div className="flex flex-col gap-6 lg:col-span-5">
+            <Link href="/" className="inline-block">
+              <Image
+                src="/logo.png"
+                alt={siteConfig.name}
+                width={160}
+                height={50}
+                className="h-10 w-auto object-contain"
+              />
             </Link>
 
-            <p className="text-white/85 text-sm sm:text-base leading-relaxed max-w-sm font-medium">
-              Saubere Räume. Gepflegte Objekte. Reinigungsservice in Rottweil und Umgebung.
+            <p className="max-w-sm text-sm leading-relaxed text-cobalt-100 sm:text-base">
+              Saubere Räume. Gepflegte Objekte. Reinigungsservice in Rottweil
+              und Umgebung.
             </p>
 
-            <div className="flex items-center gap-3">
-              <Badge variant="glass" size="sm" pulseDot pulseDotColor="bg-emerald-300">
-                <span className="text-white/95 font-semibold">Rottweil & Umgebung</span>
-              </Badge>
-            </div>
+            <Label tone="onDark" dash>
+              Rottweil &amp; Umgebung
+            </Label>
           </div>
 
-          {/* Navigation Links (2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/20 pb-2">
+          {/* Navigation */}
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            <h2 className="label-engraved border-b border-white/15 pb-3 text-white/60">
               Navigation
-            </h4>
-            <ul className="space-y-3 text-sm text-white/85 font-semibold">
+            </h2>
+            <ul className="flex flex-col gap-3 text-sm font-medium">
               {footerNavLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-start gap-2 hover:text-white transition-all duration-300 hover:translate-x-1.5 group"
+                    className="group inline-flex items-center gap-2 text-cobalt-100 transition-colors duration-300 hover:text-brass-300"
                   >
-                    <span className="text-white/40 group-hover:text-white transition-colors mt-0.5">›</span>
+                    <span
+                      aria-hidden="true"
+                      className="h-px w-3 bg-brass-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
                     <span>{link.name}</span>
                   </Link>
                 </li>
@@ -68,19 +61,22 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Services Links (2 cols) */}
-          <div className="lg:col-span-2 flex flex-col gap-4">
-            <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/20 pb-2">
+          {/* Services */}
+          <div className="flex flex-col gap-4 lg:col-span-2">
+            <h2 className="label-engraved border-b border-white/15 pb-3 text-white/60">
               Leistungen
-            </h4>
-            <ul className="space-y-3 text-sm text-white/85 font-semibold">
+            </h2>
+            <ul className="flex flex-col gap-3 text-sm font-medium">
               {footerServiceLinks.map((link) => (
                 <li key={link.name}>
                   <Link
                     href={link.href}
-                    className="inline-flex items-start gap-2 hover:text-white transition-all duration-300 hover:translate-x-1.5 group"
+                    className="group inline-flex items-center gap-2 text-cobalt-100 transition-colors duration-300 hover:text-brass-300"
                   >
-                    <span className="text-white/40 group-hover:text-white transition-colors mt-0.5">›</span>
+                    <span
+                      aria-hidden="true"
+                      className="h-px w-3 bg-brass-400 opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
                     <span>{link.name}</span>
                   </Link>
                 </li>
@@ -88,72 +84,58 @@ export default function Footer() {
             </ul>
           </div>
 
-          {/* Contact Details Card (3 cols) */}
-          <div className="lg:col-span-3 flex flex-col gap-4">
-            <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/20 pb-2">
+          {/* Contact */}
+          <div className="flex flex-col gap-4 lg:col-span-3">
+            <h2 className="label-engraved border-b border-white/15 pb-3 text-white/60">
               Kontakt
-            </h4>
-            
-            <div className="flex flex-col gap-3">
-              <a
-                href={`tel:${siteConfig.contact.phone}`}
-                className="group flex items-center gap-3 p-3 rounded-xl bg-white/10 border border-white/20 hover:bg-white hover:text-brand-teal text-white transition-all duration-300 shadow-sm cursor-pointer"
-              >
-                <div className="p-2 rounded-lg bg-white/15 group-hover:bg-brand-teal group-hover:text-white text-white transition-colors">
-                  <Phone className="w-4 h-4" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[11px] uppercase tracking-wider text-white/70 group-hover:text-brand-teal/80 font-bold">
-                    Telefon
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold">
-                    {siteConfig.contact.phoneDisplay}
-                  </span>
-                </div>
-              </a>
+            </h2>
 
-              <a
-                href={`mailto:${siteConfig.contact.email}`}
-                className="group flex items-center gap-3 p-3 rounded-xl bg-white/10 border border-white/20 hover:bg-white hover:text-brand-teal text-white transition-all duration-300 shadow-sm cursor-pointer"
-              >
-                <div className="p-2 rounded-lg bg-white/15 group-hover:bg-brand-teal group-hover:text-white text-white transition-colors">
-                  <Mail className="w-4 h-4" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="text-[11px] uppercase tracking-wider text-white/70 group-hover:text-brand-teal/80 font-bold">
-                    E-Mail
-                  </span>
-                  <span className="text-xs sm:text-sm font-bold truncate">
-                    {siteConfig.contact.email}
-                  </span>
-                </div>
-              </a>
-
-              <div className="flex items-center gap-3 p-3 rounded-xl bg-white/5 border border-white/10 text-white/80 text-xs font-medium">
-                <MapPin className="w-4 h-4 text-white/60 shrink-0" />
-                <span>{siteConfig.contact.city} & Umgebung</span>
+            <div className="flex flex-col gap-3 text-sm">
+              <div className="flex items-start gap-3">
+                <MapPin
+                  className="mt-0.5 h-4 w-4 shrink-0 text-brass-400"
+                  aria-hidden="true"
+                />
+                <span className="font-medium text-cobalt-100">
+                  {siteConfig.contact.city} und Umgebung
+                </span>
               </div>
+
+              <div className="flex flex-col gap-1">
+                <span className="label-engraved text-white/50">Telefon</span>
+                <span className="text-cobalt-100">Auf Anfrage</span>
+              </div>
+
+              <div className="flex flex-col gap-1">
+                <span className="label-engraved text-white/50">E-Mail</span>
+                <span className="text-cobalt-100">Über das Kontaktformular</span>
+              </div>
+
+              <Link
+                href="/kontakt"
+                className="label-engraved mt-2 inline-flex w-fit items-center gap-2 rounded-[3px] border border-brass-400 bg-brass-400 px-4 py-2.5 text-cobalt-950 transition-colors duration-300 hover:border-brass-300 hover:bg-brass-300"
+              >
+                Anfrage stellen
+              </Link>
             </div>
           </div>
         </div>
 
-        {/* 🌟 2. Bottom Bar: Copyright & Legal */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 text-xs sm:text-sm text-white/75 font-medium">
+        <div className="flex flex-col items-start justify-between gap-4 text-xs text-cobalt-300 sm:flex-row sm:items-center sm:text-sm">
           <p>
-            © {new Date().getFullYear()} {siteConfig.name}. Alle Rechte vorbehalten.
+            © {new Date().getFullYear()} {siteConfig.name}. Alle Rechte
+            vorbehalten.
           </p>
 
           <div className="flex items-center gap-6">
-            {legalLinks.map((link, idx) => (
-              <React.Fragment key={link.name}>
-                {idx > 0 && <span className="text-white/30">•</span>}
-                <Link
-                  href={link.href}
-                  className="hover:text-white transition-colors underline-offset-4 hover:underline"
-                >
-                  {link.name}
-                </Link>
-              </React.Fragment>
+            {legalLinks.map((link) => (
+              <Link
+                key={link.name}
+                href={link.href}
+                className="underline-offset-4 transition-colors hover:text-brass-300 hover:underline"
+              >
+                {link.name}
+              </Link>
             ))}
           </div>
         </div>

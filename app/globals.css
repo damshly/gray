@@ -1,37 +1,77 @@
 @import "tailwindcss";
 
+/*
+  Signalplatte — MK Reinigung
+  A cobalt enamel-plate identity on a porcelain ground, with the logo's brass
+  as the only warm accent. Plates are hard-edged, hairline-ruled and never
+  blurred; the page mounts like signage fixed to a wall.
+*/
+
 @theme {
-  --color-slate-gray: #708090;
+  /* ── Cobalt: the field colour ─────────────────────────────── */
+  --color-cobalt-950: #04101f;
+  --color-cobalt-900: #071a33;
+  --color-cobalt-800: #0b2a4f;
+  --color-cobalt-700: #0e3a6b;
+  --color-cobalt-600: #14508f;
+  --color-cobalt-500: #2a6bb5;
+  --color-cobalt-300: #8fb6dc;
+  --color-cobalt-100: #dbe7f4;
+
+  /* ── Brass: the logo's own gold, the only warm hue ────────── */
+  --color-brass-600: #8a6a1f;
+  --color-brass-500: #b98f3a;
+  --color-brass-400: #d1ae5f;
+  --color-brass-300: #ebd08a;
+
+  /* ── Porcelain & ink ──────────────────────────────────────── */
+  --color-porcelain: #f6f4ef;
+  --color-porcelain-bright: #ffffff;
+  --color-ink: #0a1f3d;
+  --color-ink-soft: #3a4a63;
+  --color-ink-muted: #5c6b80;
+  --color-rule: #d8dce1;
+
+  /* ── Semantic feedback (status, never decoration) ─────────── */
+  --color-success: #1f7a4d;
+  --color-error: #b3261e;
+  --color-warning: #8a5a00;
+
+  /*
+    Legacy tokens: the previous teal identity. Retained only so the
+    untouched, unimported pair in components/why-us/ keeps rendering.
+    Nothing in the shipped routes uses them.
+  */
+  --color-brand-teal: #406d72;
+  --color-brand-deep: #2e5257;
   --color-charcoal: #36454f;
-  --color-silver: #c0c0c0;
-  --color-cream: #e6e2d0;
-  --color-pure-white: #ffffff;
-  --color-brand-teal: #406D72;
-
-  /* Aliases for easy access */
-  --color-brand-slate: #708090;
-  --color-brand-charcoal: #36454f;
-  --color-brand-silver: #c0c0c0;
-  --color-brand-cream: #e6e2d0;
-  --color-brand-primary: #406D72;
-}
-
-:root {
-  --slate-gray: #708090;
-  --charcoal: #36454f;
-  --silver: #c0c0c0;
-  --cream: #e6e2d0;
-  --pure-white: #ffffff;
-  --brand-teal: #406D72;
 }
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-display: var(--font-archivo);
+  --font-sans: var(--font-hanken);
+  --font-mono: var(--font-hanken);
+}
+
+:root {
+  color-scheme: light;
+
+  /* Hairlines. On dark plates they are light; on the porcelain body, grey. */
+  --rule-on-dark: rgba(255, 255, 255, 0.16);
+  --rule-on-dark-strong: rgba(255, 255, 255, 0.3);
+  --rule-on-light: #d8dce1;
+  --rule-on-light-strong: #b9c0c9;
+
+  /* Motion. One easing family, two durations. */
+  --ease-plate: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-keyline: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-mount: 700ms;
+  --dur-keyline: 900ms;
 }
 
 html {
   scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -43,6 +83,157 @@ html {
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--charcoal);
-  color: var(--pure-white);
+  background-color: var(--color-porcelain);
+  color: var(--color-ink);
+  font-family: var(--font-hanken), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 450;
+  line-height: 1.6;
+  font-synthesis-weight: none;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Typography roles ───────────────────────────────────────── */
+.font-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+}
+
+/* Engraved label: condensed, uppercase, wide tracking. */
+.label-engraved {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.6875rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 78;
+}
+
+.label-engraved-lg {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 600;
+  line-height: 1.2;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 78;
+}
+
+/* Display headlines: expanded Archivo, tight tracking, tight leading. */
+.type-display {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 112;
+}
+
+.type-headline {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 650;
+  line-height: 1.06;
+  letter-spacing: -0.025em;
+  font-variation-settings: "wdth" 106;
+}
+
+.type-title {
+  font-family: var(--font-archivo), ui-sans-serif, system-ui, sans-serif;
+  font-weight: 600;
+  line-height: 1.18;
+  letter-spacing: -0.015em;
+  font-variation-settings: "wdth" 100;
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: "tnum" 1;
+}
+
+/* ── Focus, selection, caret: browser surfaces that belong to us ── */
+:focus-visible {
+  outline: 2px solid var(--color-brass-500);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+.on-dark :focus-visible,
+[data-theme="dark"] :focus-visible {
+  outline-color: var(--color-brass-400);
+}
+
+::selection {
+  background-color: var(--color-cobalt-700);
+  color: #ffffff;
+}
+
+.on-dark ::selection,
+[data-theme="dark"] ::selection {
+  background-color: var(--color-brass-400);
+  color: var(--color-cobalt-950);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-porcelain);
+}
+
+::-webkit-scrollbar-thumb {
+  background: #c3c9d1;
+  border: 3px solid var(--color-porcelain);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-ink-muted);
+}
+
+/* ── Motion: plates mount, keylines draw ─────────────────────── */
+/*
+  `data-motion="on"` is set by an inline script before first paint and only
+  when the visitor has not asked for reduced motion. With JavaScript off, or
+  with reduced motion requested, nothing is ever hidden.
+*/
+html[data-motion="on"] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition:
+    opacity var(--dur-mount) var(--ease-plate),
+    transform var(--dur-mount) var(--ease-plate);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html[data-motion="on"] [data-reveal="rule"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform var(--dur-keyline) var(--ease-keyline),
+    opacity var(--dur-mount) var(--ease-plate);
+  transition-delay: var(--reveal-delay, 120ms);
+}
+
+html[data-motion="on"] [data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+html[data-motion="on"] [data-reveal="plate"] {
+  transform: translate3d(0, 34px, 0) scale(0.995);
+}
+
+html[data-motion="on"] [data-revealed="true"][data-reveal="plate"] {
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="on"] [data-reveal],
+  html[data-motion="on"] [data-revealed="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

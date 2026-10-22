@@ -1,62 +1,82 @@
-import React, { ReactNode } from "react";
-import Badge from "./badge";
+import { ReactNode } from "react";
+import Label from "./label";
+import Reveal from "./reveal";
+
+type SectionHeaderTone = "light" | "dark";
 
 interface SectionHeaderProps {
-  badgeText?: string;
-  badgeNode?: ReactNode;
+  label?: string;
   title: string | ReactNode;
   description?: string | ReactNode;
-  align?: "left" | "center" | "right";
+  align?: "left" | "center";
+  tone?: SectionHeaderTone;
   className?: string;
-  maxWidth?: "sm" | "md" | "lg" | "xl" | "2xl" | "3xl" | "none";
+  /** Measured cap of the block: the label, the rule and the headline stack. */
+  showRule?: boolean;
 }
 
+const toneStyles: Record<SectionHeaderTone, { label: string; title: string; body: string }> = {
+  light: {
+    label: "muted",
+    title: "text-ink",
+    body: "text-ink-soft",
+  },
+  dark: {
+    label: "onDark",
+    title: "text-white",
+    body: "text-cobalt-100",
+  },
+};
+
+/**
+ * The recurring block opener: engraved label, a hairline, then the headline.
+ * No pill, no glass — the block states its name the way a plate does.
+ */
 export function SectionHeader({
-  badgeText,
-  badgeNode,
+  label,
   title,
   description,
   align = "left",
+  tone = "light",
   className = "",
-  maxWidth = "3xl",
+  showRule = true,
 }: SectionHeaderProps) {
-  const alignStyles = {
-    left: "text-left items-start",
-    center: "text-center items-center mx-auto",
-    right: "text-right items-end ml-auto",
-  };
-
-  const maxWidthStyles = {
-    sm: "max-w-sm",
-    md: "max-w-md",
-    lg: "max-w-lg",
-    xl: "max-w-xl",
-    "2xl": "max-w-2xl",
-    "3xl": "max-w-3xl",
-    none: "max-w-none",
-  };
+  const styles = toneStyles[tone];
+  const centered = align === "center";
 
   return (
     <div
-      className={`flex flex-col ${alignStyles[align]} ${maxWidthStyles[maxWidth]} ${className}`}
+      className={`flex flex-col ${centered ? "items-center text-center" : "items-start"} ${className}`}
     >
-      {badgeText && (
-        <div className="mb-4">
-          <Badge variant="glass" size="md">
-            {badgeText}
-          </Badge>
-        </div>
+      {label && (
+        <Reveal as="div" className="mb-5">
+          <Label tone={styles.label as "muted" | "onDark"} dash={!centered}>
+            {label}
+          </Label>
+        </Reveal>
       )}
-      {badgeNode && <div className="mb-4">{badgeNode}</div>}
 
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
-        {title}
-      </h2>
+      {showRule && (
+        <Reveal
+          as="span"
+          variant="rule"
+          delay={80}
+          className={`mb-6 block h-px w-16 bg-brass-400 ${centered ? "mx-auto" : ""}`}
+        />
+      )}
+
+      <Reveal as="h2" delay={120} className="type-headline max-w-3xl text-[clamp(1.9rem,3.4vw,3rem)]">
+        <span className={styles.title}>{title}</span>
+      </Reveal>
 
       {description && (
-        <p className="mt-4 text-base sm:text-lg text-white/90 leading-relaxed font-medium">
+        <Reveal
+          as="p"
+          delay={200}
+          className={`mt-5 max-w-2xl text-base leading-relaxed sm:text-lg ${styles.body}`}
+        >
           {description}
-        </p>
+        </Reveal>
       )}
     </div>
   );

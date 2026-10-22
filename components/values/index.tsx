@@ -1,33 +1,34 @@
 import { valuesData } from "@/config/home";
-import { FloatingDecorations, SectionHeader } from "@/components/ui";
+import { SectionHeader } from "@/components/ui";
 import ValueCard from "./value-card";
 
+/**
+ * Values — six ruled columns on the porcelain body. The hairline grid does
+ * the separating; a short brass keyline opens each column like an engraved
+ * mark on a plate.
+ */
 export default function Values() {
   return (
     <section
       id="unsere-werte"
-      className="relative z-20 w-full overflow-hidden pt-24 pb-24 text-white sm:pb-32 lg:pb-36"
+      className="relative z-20 w-full scroll-mt-24 bg-porcelain pt-24 pb-24 sm:pb-32 lg:pb-36"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-brand-teal" />
-
-      <FloatingDecorations gridOpacity="opacity-10" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
+      <div className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
         <SectionHeader
-          badgeText="Unsere Werte"
+          label="Unsere Werte"
           title="Was Ihnen bei MK Reinigung wichtig sein darf"
-          className="mb-14 sm:mb-16"
+          className="mb-12 sm:mb-16"
         />
 
-        <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
+        <ul className="grid grid-cols-1 gap-px bg-rule md:grid-cols-2 lg:grid-cols-3">
           {valuesData.map((value, index) => (
             <ValueCard
               key={value.id}
               value={value}
-              number={`0${index + 1}`}
+              delay={Math.min(index * 90, 360)}
             />
           ))}
-        </div>
+        </ul>
       </div>
     </section>
   );

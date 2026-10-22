@@ -1,24 +1,40 @@
 "use client";
 
-import { useState, useEffect, useCallback } from "react";
+import { useCallback, useEffect, useRef, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Phone, Menu, X, ChevronDown, ChevronRight } from "lucide-react";
+import { Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 import { mainNavLinks } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { NavDropdown } from "@/components/ui/nav-dropdown";
 
 export default function Navbar() {
   const [isScrolled, setIsScrolled] = useState(false);
+  const [progress, setProgress] = useState(0);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [openDropdown, setOpenDropdown] = useState<string | null>(null);
   const [mobileExpanded, setMobileExpanded] = useState<string | null>(null);
 
   useEffect(() => {
-    const handleScroll = () => setIsScrolled(window.scrollY > 20);
+    const handleScroll = () => {
+      const scrollTop = window.scrollY;
+      setIsScrolled(scrollTop > 24);
+
+      const height = document.documentElement.scrollHeight - window.innerHeight;
+      setProgress(height > 0 ? Math.min(scrollTop / height, 1) : 0);
+    };
+
+    handleScroll();
     window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
+
+  useEffect(() => {
+    document.body.style.overflow = mobileMenuOpen ? "hidden" : "";
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileMenuOpen]);
 
   const closeDropdown = useCallback(() => setOpenDropdown(null), []);
 
@@ -26,31 +42,36 @@ export default function Navbar() {
     setOpenDropdown((prev) => (prev === name ? null : name));
   };
 
+  const linkTone = isScrolled
+    ? "text-ink hover:text-cobalt-700 after:bg-cobalt-700"
+    : "text-white hover:text-brass-300 after:bg-brass-400";
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
+      className={`fixed inset-x-0 top-0 z-50 transition-[background-color,box-shadow,border-color] duration-300 ${
         isScrolled
-          ? "backdrop-blur-md bg-white/80 border-b border-charcoal/10 py-3.5 shadow-sm"
-          : "bg-transparent py-5"
+          ? "border-b border-rule bg-porcelain/95 backdrop-blur-md"
+          : "border-b border-transparent bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center gap-2 group shrink-0">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-6 py-4 sm:px-12 lg:px-20">
+        <Link
+          href="/"
+          className="group flex shrink-0 items-center"
+          aria-label={`${siteConfig.name} – zur Startseite`}
+        >
           <Image
-            src="/logo.png"
+            src={isScrolled ? "/logo2.png" : "/logo.png"}
             alt={siteConfig.name}
             width={160}
             height={50}
-            className={`h-9 sm:h-11 w-auto object-contain transition-all duration-300 group-hover:scale-[1.02] ${
-              !isScrolled ? "drop-shadow-md" : ""
-            }`}
             priority
+            className="h-9 w-auto object-contain transition-opacity duration-300 sm:h-10"
           />
         </Link>
 
-        {/* ── Desktop Navigation ── */}
-        <nav className="hidden md:flex items-center gap-8 lg:gap-10">
+        {/* ── Desktop navigation ── */}
+        <nav className="hidden items-center gap-8 md:flex lg:gap-10">
           {mainNavLinks.map((link) => {
             const hasDropdown = !!link.dropdown?.length;
             const isOpen = openDropdown === link.name;
@@ -59,34 +80,29 @@ export default function Navbar() {
               <div key={link.name} className="relative">
                 {hasDropdown ? (
                   <button
+                    type="button"
                     onClick={() => toggleDropdown(link.name)}
-                    className={`inline-flex items-center gap-1.5 font-semibold text-sm lg:text-base tracking-wide transition-colors relative py-1 cursor-pointer ${
-                      isScrolled
-                        ? "text-charcoal/90 hover:text-charcoal"
-                        : "text-white/95 hover:text-white drop-shadow-sm"
-                    }`}
+                    aria-expanded={isOpen}
+                    aria-haspopup="true"
+                    className={`label-engraved relative inline-flex cursor-pointer items-center gap-1.5 transition-colors duration-300 ${linkTone}`}
                   >
                     <span>{link.name}</span>
                     <ChevronDown
-                      className={`w-3.5 h-3.5 transition-transform duration-200 ${
+                      className={`h-3.5 w-3.5 transition-transform duration-300 ${
                         isOpen ? "rotate-180" : ""
                       }`}
+                      aria-hidden="true"
                     />
                   </button>
                 ) : (
                   <Link
                     href={link.href}
-                    className={`font-semibold text-sm lg:text-base tracking-wide transition-colors relative py-1 after:content-[''] after:absolute after:bottom-0 after:left-0 after:w-0 after:h-[1.5px] hover:after:w-full after:transition-all after:duration-300 ${
-                      isScrolled
-                        ? "text-charcoal/90 hover:text-charcoal after:bg-charcoal"
-                        : "text-white/95 hover:text-white after:bg-white drop-shadow-sm"
-                    }`}
+                    className={`label-engraved relative inline-flex py-1 transition-colors duration-300 after:absolute after:bottom-0 after:left-0 after:h-px after:w-0 after:transition-all after:duration-300 hover:after:w-full ${linkTone}`}
                   >
                     {link.name}
                   </Link>
                 )}
 
-                {/* Dropdown Panel */}
                 {hasDropdown && link.dropdown && (
                   <NavDropdown
                     groups={link.dropdown}
@@ -99,96 +115,110 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Direct Call CTA (Desktop) */}
-        <div className="hidden md:flex items-center">
-          <a
-            href={`tel:${siteConfig.contact.phone}`}
-            className={`group inline-flex items-center gap-2.5 px-5 py-2.5 rounded-xl font-bold text-sm backdrop-blur-md transition-all duration-300 shadow-sm hover:shadow-md cursor-pointer ${
+        {/* ── Primary action ── */}
+        <div className="hidden items-center md:flex">
+          <Link
+            href="/kontakt"
+            className={`label-engraved inline-flex items-center gap-2 rounded-[3px] border px-4 py-2.5 transition-colors duration-300 ${
               isScrolled
-                ? "bg-charcoal/5 border border-charcoal text-charcoal hover:bg-charcoal hover:text-white"
-                : "bg-white/15 border border-white/40 text-white hover:bg-white hover:text-charcoal"
+                ? "border-cobalt-700 bg-cobalt-700 text-white hover:border-cobalt-600 hover:bg-cobalt-600"
+                : "border-brass-400 bg-brass-400 text-cobalt-950 hover:border-brass-300 hover:bg-brass-300"
             }`}
           >
-            <Phone
-              className={`w-4 h-4 transition-colors ${
-                isScrolled
-                  ? "text-charcoal group-hover:text-white"
-                  : "text-white group-hover:text-charcoal"
-              }`}
-            />
-            <span>Direkt anrufen</span>
-          </a>
+            Anfrage stellen
+          </Link>
         </div>
 
-        {/* Mobile Hamburger */}
-        <div className="flex md:hidden items-center">
+        {/* ── Mobile toggle ── */}
+        <div className="flex items-center md:hidden">
           <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 rounded-lg backdrop-blur-sm transition-colors cursor-pointer ${
+            type="button"
+            onClick={() => setMobileMenuOpen((open) => !open)}
+            aria-expanded={mobileMenuOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileMenuOpen ? "Menü schließen" : "Menü öffnen"}
+            className={`inline-flex h-11 w-11 items-center justify-center rounded-[3px] border transition-colors duration-300 ${
               isScrolled
-                ? "text-charcoal border border-charcoal/30 bg-white/20 hover:bg-charcoal/10"
-                : "text-white border border-white/40 bg-black/20 hover:bg-black/30"
+                ? "border-ink/20 text-ink"
+                : "border-white/30 text-white"
             }`}
-            aria-label="Menü öffnen"
           >
             {mobileMenuOpen ? (
-              <X className="w-6 h-6" />
+              <X className="h-5 w-5" aria-hidden="true" />
             ) : (
-              <Menu className="w-6 h-6" />
+              <Menu className="h-5 w-5" aria-hidden="true" />
             )}
           </button>
         </div>
       </div>
 
-      {/* ── Mobile Menu ── */}
+      {/* Scroll scale: a brass measure of how far down the sign you are. */}
+      <div
+        aria-hidden="true"
+        className="h-px w-full origin-left bg-brass-400 transition-transform duration-150 ease-out"
+        style={{ transform: `scaleX(${progress})` }}
+      />
+
+      {/* ── Mobile navigation ── */}
       {mobileMenuOpen && (
-        <div className="md:hidden px-4 pt-4 pb-6 backdrop-blur-xl bg-[#406D72]/95 border-b border-white/15 shadow-xl">
-          <div className="flex flex-col gap-1">
+        <div
+          id="mobile-navigation"
+          className="on-dark fixed inset-x-0 bottom-0 top-[72px] z-40 overflow-y-auto border-t border-white/10 bg-cobalt-950 px-6 pb-10 pt-6 md:hidden"
+        >
+          <nav aria-label="Hauptnavigation" className="flex flex-col">
             {mainNavLinks.map((link) => {
               const hasDropdown = !!link.dropdown?.length;
               const isExpanded = mobileExpanded === link.name;
 
               return (
-                <div key={link.name}>
+                <div key={link.name} className="border-b border-white/10">
                   {hasDropdown ? (
                     <>
                       <button
+                        type="button"
                         onClick={() =>
-                          setMobileExpanded((p) =>
-                            p === link.name ? null : link.name
+                          setMobileExpanded((prev) =>
+                            prev === link.name ? null : link.name
                           )
                         }
-                        className="w-full flex items-center justify-between px-4 py-3 rounded-xl text-white font-semibold text-base hover:bg-white/10 transition-colors cursor-pointer"
+                        aria-expanded={isExpanded}
+                        className="flex w-full items-center justify-between py-4 text-left text-lg font-semibold text-white"
                       >
                         <span>{link.name}</span>
                         <ChevronRight
-                          className={`w-4 h-4 transition-transform duration-200 ${
+                          className={`h-4 w-4 text-brass-400 transition-transform duration-300 ${
                             isExpanded ? "rotate-90" : ""
                           }`}
+                          aria-hidden="true"
                         />
                       </button>
 
                       {isExpanded && link.dropdown && (
-                        <div className="mt-1 ml-4 flex flex-col gap-3 pb-2">
+                        <div className="flex flex-col gap-4 pb-5">
                           {link.dropdown.map((group) => (
                             <div key={group.title}>
-                              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60 px-3 mb-1.5">
+                              <p className="label-engraved text-cobalt-300">
                                 {group.title}
                               </p>
-                              {group.items.map((item) => (
-                                <Link
-                                  key={item.href}
-                                  href={item.href}
-                                  onClick={() => {
-                                    setMobileMenuOpen(false);
-                                    setMobileExpanded(null);
-                                  }}
-                                  className="flex items-center gap-2 px-3 py-2 rounded-lg text-white/90 font-medium text-sm hover:bg-white/10 hover:text-white transition-all"
-                                >
-                                  <ChevronRight className="w-3.5 h-3.5 text-white/40 shrink-0" />
-                                  {item.name}
-                                </Link>
-                              ))}
+                              <div className="mt-2 flex flex-col">
+                                {group.items.map((item) => (
+                                  <Link
+                                    key={item.href}
+                                    href={item.href}
+                                    onClick={() => {
+                                      setMobileMenuOpen(false);
+                                      setMobileExpanded(null);
+                                    }}
+                                    className="flex items-center gap-2 py-2 text-sm font-medium text-white/85"
+                                  >
+                                    <span
+                                      aria-hidden="true"
+                                      className="h-px w-3 bg-brass-400"
+                                    />
+                                    {item.name}
+                                  </Link>
+                                ))}
+                              </div>
                             </div>
                           ))}
                         </div>
@@ -198,7 +228,7 @@ export default function Navbar() {
                     <Link
                       href={link.href}
                       onClick={() => setMobileMenuOpen(false)}
-                      className="flex px-4 py-3 rounded-xl text-white font-semibold text-base hover:bg-white/10 transition-colors"
+                      className="block py-4 text-lg font-semibold text-white"
                     >
                       {link.name}
                     </Link>
@@ -207,18 +237,16 @@ export default function Navbar() {
               );
             })}
 
-            {/* Mobile Call CTA */}
-            <div className="pt-3 border-t border-white/15 mt-2">
-              <a
-                href={`tel:${siteConfig.contact.phone}`}
+            <div className="pt-6">
+              <Link
+                href="/kontakt"
                 onClick={() => setMobileMenuOpen(false)}
-                className="w-full flex items-center justify-center gap-2.5 px-5 py-3 rounded-xl text-white font-bold text-sm border border-white/30 bg-white/10 hover:bg-white hover:text-brand-teal transition-all duration-300 cursor-pointer"
+                className="label-engraved flex w-full items-center justify-center gap-2 rounded-[3px] border border-brass-400 bg-brass-400 px-5 py-3.5 text-cobalt-950"
               >
-                <Phone className="w-4 h-4" />
-                <span>Direkt anrufen</span>
-              </a>
+                Anfrage stellen
+              </Link>
             </div>
-          </div>
+          </nav>
         </div>
       )}
     </header>

@@ -1,5 +1,4 @@
-import React from "react";
-import { Badge, Button } from "@/components/ui";
+import { Button, ImagePlate, Label, Reveal } from "@/components/ui";
 import { trustPoints } from "@/config/home";
 
 interface HeroProps {
@@ -8,47 +7,44 @@ interface HeroProps {
 
 export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
   return (
-    <>
-      {/* Fixed Hero Background with Smooth Gradient Fade */}
-      <div
-        className="fixed inset-0 h-screen w-full z-0 pointer-events-none bg-cover bg-center"
-        style={{
-          backgroundImage: `url('${backgroundImage}')`,
-          maskImage:
-            "linear-gradient(to bottom, black 40%, rgba(0,0,0,0.6) 70%, transparent 95%)",
-          WebkitMaskImage:
-            "linear-gradient(to bottom, black 40%, rgba(0,0,0,0.6) 70%, transparent 95%)",
-        }}
-      />
+    <section
+      id="start"
+      className="on-dark relative flex min-h-[100svh] w-full flex-col justify-between overflow-hidden bg-cobalt-900 text-white"
+    >
+      <div className="mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 pb-16 pt-32 sm:px-12 sm:pb-20 lg:px-20 lg:pt-40">
+        <div className="grid items-center gap-12 lg:grid-cols-12 lg:gap-16">
+          {/* Statement */}
+          <div className="flex flex-col lg:col-span-7">
+            <Reveal as="div" className="mb-7">
+              <Label tone="onDark" dash>
+                Reinigungsservice in Rottweil
+              </Label>
+            </Reveal>
 
-      {/* Hero Section */}
-      <section
-        id="start"
-        className="relative z-10 flex min-h-dvh w-full flex-col justify-center overflow-hidden pt-28 pb-10 sm:pt-32"
-      >
-        {/* Dark Overlay for Hero only to maintain text legibility */}
-        <div className="absolute inset-0 z-0 bg-gradient-to-r from-black/75 via-black/50 to-black/30" />
-        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-48 bg-gradient-to-b from-transparent to-brand-teal" />
+            <Reveal
+              as="h1"
+              delay={80}
+              className="type-display text-[clamp(2.6rem,6.2vw,5.25rem)]"
+            >
+              Reinigung in Rottweil, die zu Ihrem Objekt passt
+            </Reveal>
 
-        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 sm:px-12 lg:px-20">
-          <div className="flex max-w-3xl flex-col items-start gap-6 py-10">
-            <Badge variant="glass" size="md">
-              Reinigungsservice in Rottweil
-            </Badge>
+            <Reveal
+              as="span"
+              variant="rule"
+              delay={200}
+              className="mt-8 block h-px w-28 bg-brass-400"
+            />
 
-            <h1 className="text-4xl font-black leading-[1.12] tracking-tight text-white drop-shadow-sm sm:text-5xl lg:text-6xl">
-              Reinigung in{" "}
-              <span className="underline decoration-white/50 decoration-[3px] underline-offset-8">
-                Rottweil
-              </span>
-              , die zu Ihrem Objekt passt
-            </h1>
-
-            <p className="text-lg font-bold leading-snug text-white sm:text-xl lg:text-2xl">
+            <Reveal as="p" delay={240} className="mt-8 max-w-xl text-xl font-semibold leading-snug text-white sm:text-2xl">
               Saubere Räume. Gepflegte Objekte. Ein Service, der zu Ihnen passt.
-            </p>
+            </Reveal>
 
-            <div className="space-y-4 text-base font-medium leading-relaxed text-white/90 drop-shadow-sm sm:text-lg">
+            <Reveal
+              as="div"
+              delay={320}
+              className="mt-6 flex max-w-2xl flex-col gap-4 text-base leading-relaxed text-cobalt-100"
+            >
               <p>
                 Ob Büro, Praxis, Gewerbeobjekt oder private Räume: MK Reinigung
                 übernimmt die Reinigung dort, wo im Alltag Sauberkeit und ein
@@ -59,41 +55,60 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
                 Glas- und Fassadenreinigung bis zur Grund- und Spezialreinigung
                 – in Rottweil und Umgebung.
               </p>
-            </div>
+            </Reveal>
 
-            <div className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
-              <Button href="#kontakt" variant="solid" size="lg" withArrow>
+            <Reveal
+              as="div"
+              delay={400}
+              className="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center"
+            >
+              <Button href="/kontakt" variant="brass" size="lg" withArrow>
                 Unverbindliches Angebot anfragen
               </Button>
-              <Button href="#leistungen" variant="glass" size="lg">
+              <Button href="/leistungen" variant="outline-dark" size="lg">
                 Leistungen ansehen
               </Button>
-            </div>
+            </Reveal>
           </div>
+
+          {/* Plate */}
+          <Reveal
+            as="div"
+            variant="plate"
+            delay={220}
+            className="lg:col-span-5"
+          >
+            <ImagePlate
+              src={backgroundImage}
+              alt="Professionelle Reinigung eines Büroarbeitsplatzes in Rottweil"
+              ratio="4/5"
+              tone="dark"
+              sizes="(max-width: 1024px) 100vw, 40vw"
+              priority
+            />
+          </Reveal>
         </div>
+      </div>
 
-        {/* Trust Bar */}
-        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-20">
-          <ul className="grid grid-cols-1 gap-3 border-t border-white/25 pt-6 sm:grid-cols-2 lg:grid-cols-4">
-            {trustPoints.map((point) => {
-              const Icon = point.icon;
-
-              return (
-                <li
-                  key={point.label}
-                  className="flex items-center gap-3 text-sm font-semibold text-white/95"
-                >
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/30 bg-white/10 backdrop-blur-md">
-                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
-                  </span>
-                  <span>{point.label}</span>
-                </li>
-              );
-            })}
+      {/* Proof strip: a ruled measure, not a row of cards */}
+      <div className="border-t border-white/12">
+        <div className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
+          <ul className="grid grid-cols-1 divide-y divide-white/12 sm:grid-cols-2 sm:divide-x sm:divide-y-0 lg:grid-cols-4">
+            {trustPoints.map((point) => (
+              <li
+                key={point.label}
+                className="flex items-center gap-3 py-4 text-sm font-medium text-cobalt-100 sm:px-5 sm:first:pl-0 lg:py-5"
+              >
+                <span aria-hidden="true" className="h-px w-5 shrink-0 bg-brass-400" />
+                <span>{point.label}</span>
+              </li>
+            ))}
           </ul>
         </div>
-      </section>
-    </>
+      </div>
+
+      <div className="h-px w-full bg-brass-400" aria-hidden="true" />
+    </section>
   );
 }
 

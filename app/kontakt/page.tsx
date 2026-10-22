@@ -9,7 +9,7 @@ import {
   Phone,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
-import { Badge, Button, FloatingDecorations } from "@/components/ui";
+import { Button, Label, Plate, Reveal, SectionHeader } from "@/components/ui";
 import ContactForm from "@/components/contact/contact-form";
 
 export const metadata: Metadata = {
@@ -59,224 +59,251 @@ const contactRows = [
 
 export default function KontaktPage() {
   return (
-    <main className="relative min-h-screen w-full bg-brand-teal text-white">
-      <FloatingDecorations className="opacity-30" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 pb-24 pt-36 sm:px-12 lg:px-20">
-        <nav
-          aria-label="Breadcrumb"
-          className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-white/70"
-        >
-          <span className="inline-flex items-center gap-2">
+    <main className="w-full flex-1 bg-porcelain">
+      {/* ── Dark band: headline, lead, contact plate ──────────────── */}
+      <section className="on-dark bg-cobalt-900 text-white">
+        <div className="mx-auto max-w-7xl px-6 pb-14 pt-28 sm:px-12 sm:pb-16 lg:px-20 lg:pb-20 lg:pt-32">
+          <nav
+            aria-label="Breadcrumb"
+            className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-cobalt-300"
+          >
             <Link href="/" className="transition-colors hover:text-white">
               Start
             </Link>
-            <ChevronRight
-              className="h-3.5 w-3.5 text-white/40"
-              aria-hidden="true"
-            />
-          </span>
-          <span className="text-white/95">Kontakt</span>
-        </nav>
+            <ChevronRight className="h-3.5 w-3.5 text-cobalt-300/50" aria-hidden="true" />
+            <span className="text-white">Kontakt</span>
+          </nav>
 
-        <section className="grid gap-10 pb-16 pt-10 lg:grid-cols-12 lg:items-end lg:gap-12 lg:pb-24 lg:pt-14">
-          <div className="lg:col-span-8">
-            <Badge variant="glass" size="md">
-              Kontakt
-            </Badge>
+          <div className="mt-12 grid gap-12 lg:grid-cols-12 lg:gap-12">
+            <div className="min-w-0 lg:col-span-8">
+              <Reveal as="div">
+                <Label tone="onDark" dash>
+                  Kontakt
+                </Label>
+              </Reveal>
 
-            <h1 className="mt-5 max-w-3xl text-4xl font-black leading-[1.08] tracking-tight text-white sm:text-5xl lg:text-6xl">
-              Kontakt aufnehmen
-            </h1>
-
-            <p className="mt-5 max-w-2xl text-lg font-bold leading-relaxed text-white/95 sm:text-xl">
-              Sprechen Sie mit uns über Ihr Objekt und den passenden
-              Reinigungsumfang.
-            </p>
-
-            <p className="mt-5 max-w-2xl text-sm font-medium leading-relaxed text-white/85 sm:text-base">
-              Ob regelmäßige Reinigung, saubere Fenster oder eine intensive
-              Grund- und Spezialreinigung: Teilen Sie uns Ihren Bedarf mit. Wir
-              besprechen gemeinsam, welche Leistung zu Ihrem Objekt in Rottweil
-              und Umgebung passt.
-            </p>
-
-            <div className="mt-8 flex flex-wrap gap-3">
-              <Button
-                href="#kontaktformular"
-                variant="glass"
-                size="lg"
-                withArrow
+              <Reveal
+                as="h1"
+                delay={80}
+                className="type-display mt-6 max-w-3xl text-[clamp(2.4rem,5.4vw,4.5rem)] text-white"
               >
-                Zum Kontaktformular
-              </Button>
-              <Button href="/leistungen" variant="outline" size="lg">
-                Leistungen ansehen
-              </Button>
-            </div>
-          </div>
+                Kontakt aufnehmen
+              </Reveal>
 
-          <div className="lg:col-span-4">
-            <div className="relative overflow-hidden rounded-3xl border border-white/20 bg-brand-teal/85 p-6 shadow-2xl backdrop-blur-md">
-              <div
-                aria-hidden="true"
-                className="pointer-events-none absolute -right-16 -top-16 h-48 w-48 rounded-full border border-white/10"
+              <Reveal
+                as="span"
+                variant="rule"
+                delay={140}
+                className="mt-8 block h-px w-20 bg-brass-400"
               />
 
-              <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-white/20 bg-white/10">
-                <MessageSquare className="h-5 w-5" aria-hidden="true" />
-              </span>
+              <Reveal
+                as="p"
+                delay={180}
+                className="mt-7 max-w-2xl text-lg font-medium leading-relaxed text-cobalt-100 sm:text-xl"
+              >
+                Sprechen Sie mit uns über Ihr Objekt und den passenden
+                Reinigungsumfang.
+              </Reveal>
 
-              <p className="mt-5 text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-                Kontakt auf einen Blick
-              </p>
-              <p className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-white">
-                Rottweil und Umgebung
-              </p>
-              <p className="mt-3 text-sm font-medium leading-relaxed text-white/80">
-                Unverbindlich anfragen – wir stimmen den Leistungsumfang
-                persönlich mit Ihnen ab.
-              </p>
+              <Reveal
+                as="p"
+                delay={220}
+                className="mt-5 max-w-2xl text-sm leading-relaxed text-cobalt-100 sm:text-base"
+              >
+                Ob regelmäßige Reinigung, saubere Fenster oder eine intensive
+                Grund- und Spezialreinigung: Teilen Sie uns Ihren Bedarf mit.
+                Wir besprechen gemeinsam, welche Leistung zu Ihrem Objekt in
+                Rottweil und Umgebung passt.
+              </Reveal>
+
+              <Reveal as="div" delay={300} className="mt-9 flex flex-wrap gap-3">
+                <Button href="#kontaktformular" variant="brass" size="lg" withArrow>
+                  Zum Kontaktformular
+                </Button>
+                <Button href="/leistungen" variant="outline-dark" size="lg">
+                  Leistungen ansehen
+                </Button>
+              </Reveal>
             </div>
-          </div>
-        </section>
 
-        <section className="border-t border-white/15 py-16 lg:py-20">
-          <div className="mb-8 grid gap-3 border-b border-white/20 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-                Adresse & Kontakt
-              </p>
-              <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">
-                So erreichen Sie uns
-              </h2>
-            </div>
-            <p className="max-w-sm text-sm font-medium leading-relaxed text-white/70">
-              Rottweil und Umgebung. Die Karte zeigt den regionalen Schwerpunkt.
-            </p>
-          </div>
+            <div className="min-w-0 lg:col-span-4">
+              <Plate tone="dark" className="p-6">
+                <span className="flex h-11 w-11 items-center justify-center border border-white/15 text-brass-300">
+                  <MessageSquare className="h-5 w-5" aria-hidden="true" />
+                </span>
 
-          <div className="grid gap-6 lg:grid-cols-12">
-            <div className="lg:col-span-5">
-              <div className="h-full rounded-3xl border border-white/20 bg-brand-teal/85 p-6 shadow-2xl backdrop-blur-md sm:p-8">
-                <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-                  Kontaktdaten
+                <p className="label-engraved mt-5 text-cobalt-300">
+                  Kontakt auf einen Blick
                 </p>
-                <h3 className="mt-3 text-2xl font-black tracking-tight text-white">
+                <p className="type-title mt-2 text-xl text-white">
+                  Rottweil und Umgebung
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-cobalt-100">
+                  Unverbindlich anfragen – wir stimmen den Leistungsumfang
+                  persönlich mit Ihnen ab.
+                </p>
+              </Plate>
+            </div>
+          </div>
+        </div>
+
+        <div className="h-px w-full bg-brass-400" aria-hidden="true" />
+      </section>
+
+      {/* ── Light body: contact data, map, form ───────────────────── */}
+      <section className="bg-porcelain">
+        <div className="mx-auto max-w-7xl px-6 pt-20 pb-24 sm:px-12 sm:pb-32 lg:px-20 lg:pb-36">
+          <SectionHeader
+            label="Adresse & Kontakt"
+            title="So erreichen Sie uns"
+            description="Rottweil und Umgebung. Die Karte zeigt den regionalen Schwerpunkt."
+          />
+
+          <div className="mt-14 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="lg:col-span-5">
+              <Plate tone="light" className="p-6 sm:p-8">
+                <p className="label-engraved text-ink-muted">Kontaktdaten</p>
+                <h3 className="type-headline mt-3 text-2xl text-ink">
                   MK Reinigung
                 </h3>
-                <p className="mt-2 text-sm font-medium leading-relaxed text-white/80">
+                <p className="mt-2 text-sm leading-relaxed text-ink-soft">
                   Reinigungsservice in Rottweil und Umgebung.
                 </p>
 
-                <div className="mt-6 divide-y divide-white/10 border-y border-white/10">
+                <dl className="mt-6 border-t border-rule">
                   {contactRows.map(({ icon: Icon, label, value, hint }) => (
-                    <div key={label} className="flex items-start gap-4 py-4">
-                      <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-white/15 bg-white/10">
-                        <Icon
-                          className="h-4 w-4 text-white/75"
-                          aria-hidden="true"
-                        />
-                      </span>
+                    <div
+                      key={label}
+                      className="flex items-start gap-4 border-b border-rule py-4"
+                    >
+                      <Icon
+                        className="mt-1 h-4 w-4 shrink-0 text-brass-600"
+                        aria-hidden="true"
+                      />
                       <div>
-                        <p className="text-[10px] font-extrabold uppercase tracking-widest text-white/55">
-                          {label}
-                        </p>
-                        <p className="mt-1 text-sm font-bold leading-snug text-white">
+                        <dt className="label-engraved text-ink-muted">{label}</dt>
+                        <dd className="mt-1 text-sm font-semibold leading-snug text-ink">
                           {value}
-                        </p>
-                        <p className="mt-0.5 text-xs font-medium leading-relaxed text-white/60">
+                        </dd>
+                        <p className="mt-0.5 text-xs leading-relaxed text-ink-muted">
                           {hint}
                         </p>
                       </div>
                     </div>
                   ))}
-                </div>
+                </dl>
 
-                <p className="mt-5 text-xs font-medium leading-relaxed text-white/55">
+                <p className="mt-5 text-xs leading-relaxed text-ink-muted">
                   Die direkten Kontaktdaten werden nach Freigabe durch den
                   Kunden ergänzt.
                 </p>
 
                 <Button
                   href="#kontaktformular"
-                  variant="glass"
+                  variant="solid"
                   size="md"
                   withArrow
-                  className="mt-4 w-full"
+                  className="mt-5 w-full"
                 >
                   Anfrage stellen
                 </Button>
-              </div>
+              </Plate>
             </div>
 
             <div className="lg:col-span-7">
-              <div className="relative min-h-[380px] overflow-hidden rounded-3xl border border-white/20 bg-white/5 shadow-2xl sm:min-h-[460px] lg:h-full">
-                <div
-                  aria-hidden="true"
-                  className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-brand-teal/95"
-                >
-                  <div className="absolute inset-0 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
-                  <MapPin className="relative h-8 w-8 text-white/30" />
-                  <p className="relative text-[11px] font-extrabold uppercase tracking-widest text-white/35">
-                    Karte wird geladen …
-                  </p>
+              <figure className="overflow-hidden rounded-[4px] border border-rule bg-porcelain-bright">
+                <div className="relative min-h-[380px] bg-cobalt-800 sm:min-h-[460px]">
+                  <div
+                    aria-hidden="true"
+                    className="absolute inset-0 flex flex-col items-center justify-center gap-3 bg-cobalt-800"
+                  >
+                    <MapPin className="h-6 w-6 text-brass-400" aria-hidden="true" />
+                    <p className="label-engraved text-cobalt-300">
+                      Karte wird geladen …
+                    </p>
+                  </div>
+
+                  <iframe
+                    title="Karte von Rottweil und Umgebung"
+                    src={mapSrc}
+                    className="absolute inset-0 z-10 h-full w-full border-0"
+                    referrerPolicy="no-referrer-when-downgrade"
+                    loading="lazy"
+                  />
                 </div>
+              </figure>
 
-                <iframe
-                  title="Karte von Rottweil und Umgebung"
-                  src={mapSrc}
-                  className="absolute inset-0 z-10 h-full w-full border-0"
-                  referrerPolicy="no-referrer-when-downgrade"
-                />
-
-                <div className="pointer-events-none absolute left-4 top-4 z-20 rounded-xl border border-white/25 bg-brand-teal/90 px-3 py-2 shadow-lg backdrop-blur-md">
-                  <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-white/85">
-                    <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
-                    Rottweil & Umgebung
-                  </p>
-                </div>
-              </div>
-
-              <p className="mt-3 text-xs font-medium text-white/55">
+              <p className="mt-3 text-xs text-ink-muted">
                 Karte:{" "}
                 <a
                   href="https://www.openstreetmap.org/?mlat=48.167&mlon=8.627#map=13/48.167/8.627"
                   target="_blank"
                   rel="noreferrer"
-                  className="underline decoration-white/30 underline-offset-4 transition-colors hover:text-white hover:decoration-white"
+                  className="underline decoration-ink/30 underline-offset-4 transition-colors hover:text-ink hover:decoration-ink"
                 >
                   OpenStreetMap
                 </a>
               </p>
             </div>
           </div>
-        </section>
 
-        <section
-          id="kontaktformular"
-          className="scroll-mt-28 border-t border-white/15 py-16 lg:py-20"
-        >
-          <div className="mb-8 grid gap-3 border-b border-white/20 pb-6 sm:flex-row sm:items-end sm:justify-between">
-            <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60">
-                Kontaktformular
-              </p>
-              <h2 className="mt-3 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl">
-                Unverbindlich anfragen
-              </h2>
+          <section id="kontaktformular" className="mt-20 scroll-mt-28 sm:mt-24">
+            <SectionHeader
+              label="Kontaktformular"
+              title="Unverbindlich anfragen"
+              description="Teilen Sie uns Ihren Bedarf mit. Wir melden uns persönlich bei Ihnen."
+            />
+
+            <Plate tone="light" className="mt-12 p-6 sm:p-8 lg:p-10">
+              <ContactForm />
+            </Plate>
+          </section>
+        </div>
+      </section>
+
+      {/* ── Dark CTA band ─────────────────────────────────────────── */}
+      <section className="on-dark bg-cobalt-700 text-white">
+        <div className="mx-auto max-w-7xl px-6 py-20 sm:px-12 sm:py-24 lg:px-20 lg:py-28">
+          <div className="border-t border-brass-400 pt-10">
+            <div className="grid gap-8 lg:grid-cols-12 lg:items-end lg:gap-12">
+              <div className="lg:col-span-8">
+                <Reveal as="div">
+                  <Label tone="onDark" dash>
+                    Nächster Schritt
+                  </Label>
+                </Reveal>
+
+                <Reveal
+                  as="h2"
+                  delay={80}
+                  className="type-headline mt-5 max-w-2xl text-[clamp(1.75rem,3.1vw,2.75rem)] text-white"
+                >
+                  Unverbindlich anfragen
+                </Reveal>
+
+                <Reveal
+                  as="p"
+                  delay={140}
+                  className="mt-5 max-w-2xl text-base leading-relaxed text-cobalt-100"
+                >
+                  Teilen Sie uns Ihren Bedarf mit. Wir melden uns persönlich bei
+                  Ihnen.
+                </Reveal>
+              </div>
+
+              <div className="flex flex-col gap-3 lg:col-span-4 lg:items-end">
+                <Button href="#kontaktformular" variant="brass" size="lg" withArrow>
+                  Zum Kontaktformular
+                </Button>
+                <Button href="/leistungen" variant="outline-dark" size="lg">
+                  Leistungen ansehen
+                </Button>
+              </div>
             </div>
-            <p className="max-w-sm text-sm font-medium leading-relaxed text-white/70">
-              Teilen Sie uns Ihren Bedarf mit. Wir melden uns persönlich bei
-              Ihnen.
-            </p>
           </div>
-
-          <div className="rounded-3xl border border-white/20 bg-brand-teal/85 p-6 shadow-2xl backdrop-blur-md sm:p-8 lg:p-10">
-            <ContactForm />
-          </div>
-        </section>
-      </div>
+        </div>
+      </section>
     </main>
   );
 }

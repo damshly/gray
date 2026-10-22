@@ -1,73 +1,49 @@
-import { Phone, Sparkles } from "lucide-react";
-import { siteConfig } from "@/config/site";
-import { Badge, Button, FloatingDecorations, GlassCard } from "@/components/ui";
+import { Button, Label, Reveal } from "@/components/ui";
 
 export default function FinalCta() {
   return (
     <section
       id="kontakt"
-      className="relative z-20 w-full scroll-mt-24 overflow-hidden pt-24 pb-24 text-white sm:pb-32 lg:pb-36"
+      className="on-dark relative w-full scroll-mt-24 overflow-hidden bg-cobalt-700 text-white"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-brand-teal" />
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -z-10 h-64 w-3/4 -translate-x-1/2 rounded-full bg-white/5 blur-3xl" />
+      <div className="h-px w-full bg-brass-400" aria-hidden="true" />
 
-      <FloatingDecorations gridOpacity="opacity-10" />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
-        <GlassCard
-          withSparkle
-          withShine
-          hoverTranslate={false}
-          className="border border-white/30 bg-white/10 p-8 shadow-2xl sm:p-12 lg:p-16"
+      <div className="mx-auto max-w-7xl px-6 pb-24 pt-24 sm:px-12 sm:pb-32 lg:px-20 lg:pb-36">
+        <Reveal
+          as="div"
+          variant="plate"
+          className="grid grid-cols-1 gap-10 border border-white/15 bg-cobalt-800 p-8 sm:p-12 lg:grid-cols-12 lg:items-end lg:gap-16 lg:p-16"
         >
-          <div className="grid grid-cols-1 items-center gap-10 lg:grid-cols-12">
-            <div className="flex flex-col gap-4 lg:col-span-7">
-              <Badge variant="glass" size="md" className="gap-2 self-start">
-                <Sparkles
-                  className="h-3.5 w-3.5 animate-pulse text-white"
-                  aria-hidden="true"
-                />
-                <span>Unverbindlich anfragen</span>
-              </Badge>
+          <div className="flex flex-col gap-6 lg:col-span-7">
+            <Label tone="onDark" dash>
+              Unverbindlich anfragen
+            </Label>
 
-              <h2 className="text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
-                Ihr Objekt soll wieder richtig gepflegt aussehen?
-              </h2>
+            <h2 className="type-headline text-[clamp(1.9rem,3.4vw,3rem)] text-white">
+              Ihr Objekt soll wieder richtig gepflegt aussehen?
+            </h2>
 
-              <p className="text-sm font-medium leading-relaxed text-white/90 sm:text-base lg:text-lg">
-                Ob regelmäßige Reinigung, saubere Fenster oder eine intensive
-                Grund- und Spezialreinigung: Sprechen Sie mit uns über Ihren
-                konkreten Bedarf.
-              </p>
+            <p className="max-w-2xl text-base leading-relaxed text-cobalt-100 sm:text-lg">
+              Ob regelmäßige Reinigung, saubere Fenster oder eine intensive
+              Grund- und Spezialreinigung: Sprechen Sie mit uns über Ihren
+              konkreten Bedarf.
+            </p>
 
-              <p className="text-sm font-semibold leading-relaxed text-white/90 sm:text-base">
-                MK Reinigung in Rottweil – persönlich abgestimmt und passend zu
-                Ihrem Objekt.
-              </p>
-            </div>
-
-            <div className="flex flex-col gap-4 lg:col-span-5">
-              <Button
-                href={`mailto:${siteConfig.contact.email}`}
-                variant="solid"
-                size="lg"
-                withArrow
-                className="w-full"
-              >
-                Unverbindliches Angebot anfragen
-              </Button>
-              <Button
-                href={`tel:${siteConfig.contact.phone}`}
-                variant="glass"
-                size="lg"
-                icon={<Phone className="h-4 w-4 text-white" aria-hidden="true" />}
-                className="w-full"
-              >
-                Kontakt aufnehmen
-              </Button>
-            </div>
+            <p className="max-w-2xl text-base font-semibold leading-relaxed text-white">
+              MK Reinigung in Rottweil – persönlich abgestimmt und passend zu
+              Ihrem Objekt.
+            </p>
           </div>
-        </GlassCard>
+
+          <div className="flex flex-col gap-3 lg:col-span-5 lg:flex-row lg:items-center lg:justify-end">
+            <Button href="/kontakt" variant="brass" size="lg" withArrow>
+              Unverbindliches Angebot anfragen
+            </Button>
+            <Button href="/leistungen" variant="outline-dark" size="lg">
+              Leistungen ansehen
+            </Button>
+          </div>
+        </Reveal>
       </div>
     </section>
   );

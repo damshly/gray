@@ -1,25 +1,65 @@
-import React, { ReactNode } from "react";
+import { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
+
+type ButtonVariant =
+  | "solid"
+  | "brass"
+  | "outline"
+  | "outline-dark"
+  | "link"
+  | "link-dark";
+
+type ButtonSize = "sm" | "md" | "lg";
 
 interface ButtonProps {
   children: ReactNode;
   href?: string;
   onClick?: () => void;
-  variant?: "glass" | "glass-scrolled" | "outline" | "solid" | "link-arrow";
-  size?: "sm" | "md" | "lg";
+  variant?: ButtonVariant;
+  size?: ButtonSize;
   withArrow?: boolean;
   icon?: ReactNode;
   className?: string;
   type?: "button" | "submit" | "reset";
   target?: string;
   rel?: string;
+  "aria-label"?: string;
 }
 
+const variantStyles: Record<ButtonVariant, string> = {
+  solid:
+    "bg-cobalt-700 text-white border border-cobalt-700 hover:bg-cobalt-600 hover:border-cobalt-600",
+  brass:
+    "bg-brass-400 text-cobalt-950 border border-brass-400 hover:bg-brass-300 hover:border-brass-300",
+  outline:
+    "border border-ink/25 text-ink hover:bg-ink hover:text-porcelain hover:border-ink",
+  "outline-dark":
+    "border border-white/40 text-white hover:bg-white hover:text-cobalt-900 hover:border-white",
+  link:
+    "p-0 border-0 bg-transparent text-ink hover:text-brass-600",
+  "link-dark": "p-0 border-0 bg-transparent text-white hover:text-brass-300",
+};
+
+const sizeStyles: Record<ButtonSize, string> = {
+  sm: "px-4 py-2 text-xs gap-2",
+  md: "px-5 py-2.5 text-sm gap-2.5",
+  lg: "px-6 py-3.5 text-sm sm:text-base gap-2.5",
+};
+
+const isLink = (variant: ButtonVariant) =>
+  variant === "link" || variant === "link-dark";
+
+/**
+ * The identity's action vocabulary. Solid cobalt carries the primary action,
+ * brass is the secondary emphasis, outlines are tertiary, and the link
+ * variants are inline engraved actions.
+ */
 export function Button({
   children,
   href,
   onClick,
-  variant = "glass",
+  variant = "solid",
   size = "md",
   withArrow = false,
   icon,
@@ -27,47 +67,32 @@ export function Button({
   type = "button",
   target,
   rel,
+  "aria-label": ariaLabel,
 }: ButtonProps) {
   const baseStyles =
-    "group inline-flex items-center justify-center font-bold transition-all duration-300 cursor-pointer";
+    "group inline-flex items-center justify-center font-semibold tracking-[0.01em] transition-colors duration-300 cursor-pointer rounded-[3px]";
 
-  const sizeStyles = {
-    sm: "px-4 py-2 text-xs sm:text-sm rounded-lg gap-2",
-    md: "px-5 py-2.5 text-sm sm:text-base rounded-xl gap-2.5",
-    lg: "px-7 py-3.5 text-sm sm:text-base rounded-xl gap-3",
-  };
-
-  const variantStyles = {
-    glass:
-      "backdrop-blur-md bg-white/15 border border-white/40 text-white hover:bg-white hover:text-brand-teal shadow-lg hover:shadow-2xl",
-    "glass-scrolled":
-      "backdrop-blur-md bg-charcoal/5 border border-charcoal text-charcoal hover:bg-charcoal hover:text-white shadow-sm hover:shadow-md",
-    outline:
-      "border border-white/40 text-white hover:bg-white/10 hover:border-white",
-    solid:
-      "bg-white text-brand-teal hover:bg-white/90 shadow-lg hover:shadow-xl",
-    "link-arrow":
-      "p-0 bg-transparent text-white hover:text-white/80 uppercase text-xs sm:text-sm tracking-wider font-bold gap-2",
-  };
-
-  const combinedClasses = `${baseStyles} ${
-    variant === "link-arrow" ? variantStyles[variant] : `${sizeStyles[size]} ${variantStyles[variant]}`
-  } ${className}`;
+  const combinedClasses = isLink(variant)
+    ? `${baseStyles} label-engraved ${variantStyles[variant]} ${className}`
+    : `${baseStyles} ${sizeStyles[size]} ${variantStyles[variant]} ${className}`;
 
   const content = (
     <>
       {icon && <span className="shrink-0">{icon}</span>}
-      {variant === "link-arrow" ? (
-        <span className="border-b border-white group-hover:border-white/60 pb-0.5">
-          {children}
-        </span>
-      ) : (
-        <span>{children}</span>
-      )}
+      <span className={isLink(variant) ? "relative" : undefined}>
+        {children}
+        {isLink(variant) && (
+          <span
+            aria-hidden="true"
+            className="absolute -bottom-1 left-0 h-px w-full origin-left scale-x-100 bg-current transition-transform duration-300 group-hover:scale-x-0"
+          />
+        )}
+      </span>
       {withArrow && (
-        <span className="transition-transform duration-300 group-hover:translate-x-1 shrink-0">
-          →
-        </span>
+        <ArrowRight
+          className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
       )}
     </>
   );
@@ -75,20 +100,39 @@ export function Button({
   if (href) {
     if (href.startsWith("#") || href.startsWith("tel:") || href.startsWith("mailto:")) {
       return (
-        <a href={href} onClick={onClick} className={combinedClasses} target={target} rel={rel}>
+        <a
+          href={href}
+          onClick={onClick}
+          className={combinedClasses}
+          target={target}
+          rel={rel}
+          aria-label={ariaLabel}
+        >
           {content}
         </a>
       );
     }
     return (
-      <Link href={href} onClick={onClick} className={combinedClasses} target={target} rel={rel}>
+      <Link
+        href={href}
+        onClick={onClick}
+        className={combinedClasses}
+        target={target}
+        rel={rel}
+        aria-label={ariaLabel}
+      >
         {content}
       </Link>
     );
   }
 
   return (
-    <button type={type} onClick={onClick} className={combinedClasses}>
+    <button
+      type={type}
+      onClick={onClick}
+      className={combinedClasses}
+      aria-label={ariaLabel}
+    >
       {content}
     </button>
   );

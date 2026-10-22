@@ -1,6 +1,6 @@
 import React from "react";
 import { StatItem } from "@/types";
-import { GlassCard } from "@/components/ui";
+import { Reveal } from "@/components/ui";
 
 interface StatsBannerProps {
   stats: StatItem[];
@@ -10,27 +10,22 @@ interface StatsBannerProps {
 export function StatsBanner({ stats, className = "" }: StatsBannerProps) {
   return (
     <div className={`mt-16 sm:mt-20 ${className}`}>
-      <GlassCard
-        withSparkle={false}
-        hoverTranslate={false}
-        className="p-8 sm:p-12"
+      <Reveal
+        as="div"
+        className="grid grid-cols-2 divide-y divide-rule border-t border-rule md:grid-cols-4 md:divide-x md:divide-y-0"
       >
-        <div className="grid grid-cols-2 md:grid-cols-4 gap-8 divide-y md:divide-y-0 md:divide-x divide-white/20 text-center">
-          {stats.map((stat, idx) => (
-            <div
-              key={idx}
-              className={`pt-4 md:pt-0 ${idx > 0 ? "md:pl-8" : ""}`}
-            >
-              <div className="font-mono text-3xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight">
-                {stat.value}
-              </div>
-              <div className="mt-2 text-xs sm:text-sm font-bold uppercase tracking-wider text-white/80">
-                {stat.label}
-              </div>
+        {stats.map((stat, idx) => (
+          <div
+            key={idx}
+            className={`px-4 py-8 text-center ${idx > 0 ? "md:pl-8" : ""}`}
+          >
+            <div className="type-display tnum text-3xl font-bold text-ink sm:text-4xl lg:text-5xl">
+              {stat.value}
             </div>
-          ))}
-        </div>
-      </GlassCard>
+            <div className="label-engraved mt-3 text-ink-muted">{stat.label}</div>
+          </div>
+        ))}
+      </Reveal>
     </div>
   );
 }

@@ -1,6 +1,6 @@
 import React from "react";
 import { ReasonItem } from "@/types";
-import { GlassCard } from "@/components/ui";
+import { Label, Reveal } from "@/components/ui";
 
 interface ReasonCardProps {
   reason: ReasonItem;
@@ -10,26 +10,20 @@ export function ReasonCard({ reason }: ReasonCardProps) {
   const IconComponent = reason.icon;
 
   return (
-    <GlassCard className="p-8 sm:p-10">
-      <div className="flex flex-col gap-5">
-        <div className="flex items-center justify-between">
-          <div className="p-3.5 rounded-2xl bg-white/10 border border-white/20 group-hover:bg-white group-hover:text-brand-teal text-white transition-colors duration-500">
-            <IconComponent className="w-6 h-6" />
-          </div>
-          <span className="text-xs font-extrabold uppercase tracking-wider text-white/80">
-            {reason.tag}
-          </span>
-        </div>
-
-        <h3 className="text-xl sm:text-2xl font-extrabold text-white tracking-tight">
-          {reason.title}
-        </h3>
-
-        <p className="text-white/85 text-sm sm:text-base leading-relaxed font-medium">
-          {reason.description}
-        </p>
+    <Reveal as="article" className="flex flex-col gap-5">
+      <div className="flex items-center justify-between gap-4">
+        <span className="flex h-12 w-12 items-center justify-center rounded-[4px] border border-rule bg-porcelain-bright text-cobalt-700">
+          <IconComponent className="h-5 w-5" aria-hidden="true" />
+        </span>
+        <Label tone="muted">{reason.tag}</Label>
       </div>
-    </GlassCard>
+
+      <h3 className="type-title text-xl sm:text-2xl text-ink">{reason.title}</h3>
+
+      <p className="text-sm leading-relaxed text-ink-soft sm:text-base">
+        {reason.description}
+      </p>
+    </Reveal>
   );
 }
 

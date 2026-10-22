@@ -1,53 +1,62 @@
 import { processSteps } from "@/config/home";
-import {
-  Button,
-  FloatingDecorations,
-  SectionHeader,
-} from "@/components/ui";
+import { Button, Reveal, Rule, SectionHeader } from "@/components/ui";
 
+/**
+ * Process — three steps on a drawn hairline connector. The brass square
+ * nodes sit on the line on wide screens; on narrow screens the hairline
+ * turns and every step hangs off it.
+ */
 export default function Process() {
   return (
     <section
       id="ablauf"
-      className="relative z-20 w-full overflow-hidden border-t border-white/10 pt-24 pb-24 text-white sm:pb-32 lg:pb-36"
+      className="relative z-20 w-full scroll-mt-24 bg-porcelain pt-24 pb-24 sm:pb-32 lg:pb-36"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-brand-teal" />
-
-      <FloatingDecorations showRadialGrid={false} />
-
-      <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
+      <div className="mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
         <SectionHeader
-          badgeText="Ablauf"
+          label="Ablauf"
           title="Von der Anfrage bis zur Reinigung"
           description="In 3 einfachen Schritten zu einem gepflegten Objekt."
-          className="mb-16 sm:mb-20"
+          className="mb-14 sm:mb-20"
         />
 
         <div className="relative">
-          <div className="absolute left-0 right-0 top-7 hidden h-px bg-gradient-to-r from-transparent via-white/25 to-transparent md:block" />
-
-          <div className="grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-            {processSteps.map((step) => (
-              <div key={step.number} className="relative flex flex-col gap-4">
-                <span className="relative z-10 flex h-14 w-14 items-center justify-center rounded-full border border-white/30 bg-brand-teal font-mono text-lg font-black text-white shadow-lg">
-                  {step.number}
-                </span>
-                <h3 className="text-xl font-extrabold tracking-tight text-white sm:text-2xl">
-                  {step.title}
-                </h3>
-                <p className="text-sm font-medium leading-relaxed text-white/85 sm:text-base">
-                  {step.description}
-                </p>
-              </div>
-            ))}
+          {/* The connector: one hairline drawn from the first node to the third. */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-0 right-1/3 top-[6px] hidden md:block"
+          >
+            <Rule tone="light" width="w-full" />
           </div>
+
+          <ol className="grid gap-10 md:grid-cols-3 md:gap-0">
+            {processSteps.map((step, index) => (
+              <li
+                key={step.number}
+                className="relative flex flex-col border-t border-rule pt-8 md:border-t-0 md:pt-0 md:pr-10 md:last:pr-0"
+              >
+                <span
+                  aria-hidden="true"
+                  className="absolute -top-[6px] left-0 h-3 w-3 bg-brass-400 md:relative md:left-auto md:top-auto md:mb-6"
+                />
+
+                <Reveal as="div" delay={index * 120}>
+                  <h3 className="type-title text-ink">{step.title}</h3>
+
+                  <p className="mt-3 max-w-md text-sm leading-relaxed text-ink-soft">
+                    {step.description}
+                  </p>
+                </Reveal>
+              </li>
+            ))}
+          </ol>
         </div>
 
-        <div className="mt-14">
+        <Reveal as="div" delay={120} className="mt-14 sm:mt-16">
           <Button href="#kontakt" variant="solid" size="lg" withArrow>
             Jetzt Anfrage senden
           </Button>
-        </div>
+        </Reveal>
       </div>
     </section>
   );
