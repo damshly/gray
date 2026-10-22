@@ -16,9 +16,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
-  title: `${siteConfig.name} | Professionelle Reinigungsdienste`,
+  title: "Reinigungsfirma Rottweil | MK Reinigung",
   description: siteConfig.description,
 };
+
+const motionFlag = `document.documentElement.dataset.motion=window.matchMedia('(prefers-reduced-motion: no-preference)').matches?'on':'off';`;
 
 export default function RootLayout({
   children,
@@ -27,7 +29,11 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="de" dir="ltr" className={`${geistSans.variable} ${geistMono.variable}`}>
-      <body className="min-h-screen antialiased bg-brand-teal text-white flex flex-col">
+      <body className="min-h-screen antialiased bg-brand-deep text-white flex flex-col">
+        <noscript>
+          <style>{`[data-reveal]{opacity:1!important;transform:none!important}`}</style>
+        </noscript>
+        <script dangerouslySetInnerHTML={{ __html: motionFlag }} />
         <Navbar />
         <div className="flex-1 flex flex-col">{children}</div>
         <Footer />

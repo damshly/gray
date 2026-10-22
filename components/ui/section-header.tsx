@@ -1,5 +1,7 @@
 import React, { ReactNode } from "react";
 import Badge from "./badge";
+import Reveal from "./reveal";
+import Rule from "./rule";
 
 interface SectionHeaderProps {
   badgeText?: string;
@@ -41,22 +43,35 @@ export function SectionHeader({
       className={`flex flex-col ${alignStyles[align]} ${maxWidthStyles[maxWidth]} ${className}`}
     >
       {badgeText && (
-        <div className="mb-4">
+        <Reveal as="div" className="mb-4">
           <Badge variant="glass" size="md">
             {badgeText}
           </Badge>
-        </div>
+        </Reveal>
       )}
-      {badgeNode && <div className="mb-4">{badgeNode}</div>}
+      {badgeNode && <Reveal as="div" className="mb-4">{badgeNode}</Reveal>}
 
-      <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-white leading-tight">
+      <Rule
+        tone="strong"
+        width={align === "center" ? "w-20 mx-auto" : "w-16"}
+        delay={80}
+        className="mb-6"
+      />
+
+      <Reveal
+        as="h2"
+        delay={120}
+        className="text-3xl font-black tracking-tight leading-[1.08] text-white sm:text-4xl lg:text-[3.25rem]"
+      >
         {title}
-      </h2>
+      </Reveal>
 
       {description && (
-        <p className="mt-4 text-base sm:text-lg text-white/90 leading-relaxed font-medium">
-          {description}
-        </p>
+        <Reveal as="p" delay={200}>
+          <span className="mt-5 block text-base leading-relaxed text-white/90 sm:text-lg">
+            {description}
+          </span>
+        </Reveal>
       )}
     </div>
   );

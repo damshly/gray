@@ -30,7 +30,7 @@ export default function Navbar() {
     <header
       className={`fixed top-0 left-0 right-0 w-full z-50 transition-all duration-300 ${
         isScrolled
-          ? "backdrop-blur-md bg-white/80 border-b border-charcoal/10 py-3.5 shadow-sm"
+          ? "backdrop-blur-md bg-white/90 border-b border-charcoal/15 py-3.5 shadow-md"
           : "bg-transparent py-5"
       }`}
     >
@@ -38,7 +38,7 @@ export default function Navbar() {
         {/* Logo */}
         <Link href="/" className="flex items-center gap-2 group shrink-0">
           <Image
-            src="/logo.png"
+            src={isScrolled ? "/logo2.png" : "/logo.png"}
             alt={siteConfig.name}
             width={160}
             height={50}
@@ -172,7 +172,7 @@ export default function Navbar() {
                         <div className="mt-1 ml-4 flex flex-col gap-3 pb-2">
                           {link.dropdown.map((group) => (
                             <div key={group.title}>
-                              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/60 px-3 mb-1.5">
+                              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90 px-3 mb-1.5">
                                 {group.title}
                               </p>
                               {group.items.map((item) => (

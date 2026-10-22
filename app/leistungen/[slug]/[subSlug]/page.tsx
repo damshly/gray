@@ -1,10 +1,20 @@
-import type { Metadata, ResolvingMetadata } from "next";
+import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
+import { ArrowRight, ChevronRight } from "lucide-react";
 import { servicesData } from "@/config/services";
-import { Badge, GlassCard, Button } from "@/components/ui";
-import { FloatingDecorations } from "@/components/ui/floating-decorations";
-import { CheckCircle2, ChevronRight } from "lucide-react";
+import {
+  Badge,
+  Button,
+  FloatingDecorations,
+  Reveal,
+  Rule,
+} from "@/components/ui";
+import {
+  ServiceCta,
+  ServiceFaqs,
+  ServiceSections,
+} from "@/components/services/content";
 
 type Props = {
   params: Promise<{ slug: string; subSlug: string }>;
@@ -19,14 +29,11 @@ export async function generateStaticParams() {
   );
 }
 
-export async function generateMetadata(
-  { params }: Props,
-  _parent: ResolvingMetadata
-): Promise<Metadata> {
+export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const { slug, subSlug } = await params;
   const service = servicesData.find((s) => s.slug === slug);
   const sub = service?.subServices.find((ss) => ss.slug === subSlug);
-  if (!sub) return {};
+  if (!service || !sub) return {};
 
   return {
     title: sub.metaTitle,
@@ -35,7 +42,7 @@ export async function generateMetadata(
       title: sub.metaTitle,
       description: sub.metaDescription,
       url: `/leistungen/${slug}/${subSlug}`,
-      images: service?.imageSrc ? [{ url: service.imageSrc }] : [],
+      images: [{ url: service.imageSrc }],
     },
   };
 }
@@ -47,114 +54,241 @@ export default async function SubServicePage({ params }: Props) {
   if (!service || !sub) notFound();
 
   const otherSubs = service.subServices.filter((ss) => ss.slug !== subSlug);
+  const subIndex = service.subServices.findIndex((ss) => ss.id === sub.id);
 
   return (
-    <main className="relative w-full min-h-screen bg-brand-teal text-white">
-      <FloatingDecorations />
+    <main className="relative min-h-screen w-full bg-brand-deep text-white">
+      {/* Band 1 — the opener sits on the darkest level. */}
+      <section className="relative border-b border-white/15 bg-brand-ink pt-32 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
+        <FloatingDecorations />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 sm:px-12 lg:px-20">
+          <Reveal delay={0}>
+            <nav
+              aria-label="Breadcrumb"
+              className="flex flex-wrap items-center gap-x-2 gap-y-1 text-xs font-medium text-white/90"
+            >
+              <span className="inline-flex items-center gap-2">
+                <Link href="/" className="inline-block py-1 transition-colors hover:text-white">
+                  Start
+                </Link>
+                <ChevronRight
+                  className="h-3.5 w-3.5 text-white/90"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Link
+                  href="/leistungen"
+                  className="inline-block py-1 transition-colors hover:text-white"
+                >
+                  Leistungen
+                </Link>
+                <ChevronRight
+                  className="h-3.5 w-3.5 text-white/90"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="inline-flex items-center gap-2">
+                <Link
+                  href={`/leistungen/${service.slug}`}
+                  className="inline-block py-1 transition-colors hover:text-white"
+                >
+                  {service.title}
+                </Link>
+                <ChevronRight
+                  className="h-3.5 w-3.5 text-white/90"
+                  aria-hidden="true"
+                />
+              </span>
+              <span className="text-white/95">{sub.title}</span>
+            </nav>
+          </Reveal>
 
-      <div className="relative z-10 max-w-7xl mx-auto px-6 sm:px-12 lg:px-20 pt-36 pb-24 flex flex-col gap-16">
-        {/* Breadcrumb */}
-        <nav className="flex items-center flex-wrap gap-2 text-xs text-white/70 font-medium">
-          <Link href="/" className="hover:text-white transition-colors">
-            Start
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/40" />
-          <Link href="/leistungen" className="hover:text-white transition-colors">
-            Leistungen
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/40" />
-          <Link
-            href={`/leistungen/${service.slug}`}
-            className="hover:text-white transition-colors"
-          >
-            {service.title}
-          </Link>
-          <ChevronRight className="w-3.5 h-3.5 text-white/40" />
-          <span className="text-white/95">{sub.title}</span>
-        </nav>
+          <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <div className="flex min-w-0 flex-col gap-6 lg:col-span-8">
+              <Reveal as="div" delay={80}>
+                <div className="flex flex-wrap items-center gap-3">
+                  <Badge variant="glass" size="sm">
+                    {service.number}.{subIndex + 1}
+                  </Badge>
+                  <Badge variant="glass" size="sm">
+                    {service.title}
+                  </Badge>
+                </div>
+              </Reveal>
 
-        {/* Hero */}
-        <div className="flex flex-col gap-6 max-w-3xl">
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="glass" size="sm">
-              {service.category}
-            </Badge>
-            <Badge variant="glass" size="sm">
-              {service.title}
-            </Badge>
-          </div>
+              <Reveal
+                as="h1"
+                delay={140}
+                className="max-w-4xl text-5xl font-black leading-[1.08] tracking-tight text-white hyphens-auto break-words sm:text-6xl lg:text-7xl"
+              >
+                {sub.heroTitle}
+              </Reveal>
 
-          <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-tight">
-            {sub.title}
-          </h1>
+              <Reveal
+                as="p"
+                delay={200}
+                className="max-w-2xl text-lg font-bold leading-relaxed text-white/95 sm:text-xl"
+              >
+                {sub.subtitle}
+              </Reveal>
 
-          <p className="text-white/90 text-base sm:text-lg leading-relaxed font-medium">
-            {sub.description}
-          </p>
+              <div className="flex max-w-2xl flex-col gap-4">
+                {sub.intro.map((paragraph, index) => (
+                  <Reveal
+                    key={paragraph}
+                    as="p"
+                    delay={260 + index * 90}
+                    className="text-sm font-medium leading-relaxed text-white/90 sm:text-base"
+                  >
+                    {paragraph}
+                  </Reveal>
+                ))}
+              </div>
 
-          <div className="pt-2">
-            <Button href="/#kontakt" variant="glass" size="lg" withArrow>
-              Kostenlos anfragen
-            </Button>
+              <Reveal delay={340} className="flex flex-wrap gap-3 pt-1">
+                <Button href="/kontakt" variant="solid" size="lg" withArrow>
+                  Unverbindlich anfragen
+                </Button>
+                <Button
+                  href={`/leistungen/${service.slug}`}
+                  variant="glass"
+                  size="lg"
+                >
+                  Alle Teilleistungen
+                </Button>
+              </Reveal>
+            </div>
+
+            <aside className="min-w-0 lg:col-span-4">
+              <Reveal variant="plate" delay={200}>
+                <div className="rounded-3xl border border-white/20 bg-brand-ink/25 p-6 backdrop-blur-sm lg:sticky lg:top-28">
+                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                    Hauptleistung
+                  </p>
+
+                  <div className="mt-4 flex items-start justify-between gap-4">
+                    <div>
+                      <p className="font-mono text-sm font-black tracking-wider text-white/90">
+                        {service.number}
+                      </p>
+                      <h2 className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-white">
+                        {service.title}
+                      </h2>
+                    </div>
+                    <ArrowRight
+                      className="mt-1 h-4 w-4 shrink-0 text-white/90"
+                      aria-hidden="true"
+                    />
+                  </div>
+
+                  <p className="mt-3 text-sm font-medium leading-relaxed text-white/90">
+                    {service.subtitle}
+                  </p>
+
+                  <Link
+                    href={`/leistungen/${service.slug}`}
+                    className="group mt-5 inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:text-white/80"
+                  >
+                    <span className="border-b border-white pb-0.5 group-hover:border-white/60">
+                      Bereich ansehen
+                    </span>
+                    <ArrowRight
+                      className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                      aria-hidden="true"
+                    />
+                  </Link>
+
+                  <div className="mt-6 border-t border-white/20 pt-5">
+                    <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                      Weitere Teilleistungen
+                    </p>
+                    <div className="mt-3 flex flex-col gap-2">
+                      {otherSubs.map((other, index) => (
+                        <Reveal key={other.id} delay={100 + index * 90}>
+                          <Link
+                            href={`/leistungen/${service.slug}/${other.slug}`}
+                            className="group flex min-h-11 items-start justify-between gap-4 rounded-xl border border-white/20 bg-brand-ink/25 px-3 py-2.5 transition-colors hover:border-white/40 hover:bg-brand-ink/35"
+                          >
+                            <span className="text-sm font-semibold leading-snug text-white/90 transition-colors group-hover:text-white">
+                              {other.title}
+                            </span>
+                            <ArrowRight
+                              className="mt-0.5 h-3.5 w-3.5 shrink-0 text-white/90 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:text-white"
+                              aria-hidden="true"
+                            />
+                          </Link>
+                        </Reveal>
+                      ))}
+                    </div>
+                  </div>
+                </div>
+              </Reveal>
+            </aside>
           </div>
         </div>
+      </section>
 
-        {/* Features */}
-        <GlassCard withShine withSparkle className="p-8 sm:p-10">
-          <h2 className="text-xl sm:text-2xl font-extrabold text-white mb-6">
-            Was ist im Service enthalten?
-          </h2>
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            {sub.features.map((feature, i) => (
-              <div
-                key={i}
-                className="flex items-start gap-3 p-3 rounded-xl bg-white/5 border border-white/10"
-              >
-                <CheckCircle2 className="w-4 h-4 text-white/60 shrink-0 mt-0.5" />
-                <span className="text-sm sm:text-base text-white/90 font-medium leading-snug">
-                  {feature}
-                </span>
-              </div>
-            ))}
-          </div>
-        </GlassCard>
-
-        {/* Related sub-services */}
-        {otherSubs.length > 0 && (
-          <div>
-            <h2 className="text-xl sm:text-2xl font-extrabold text-white mb-6">
-              Weitere Leistungen im Bereich {service.title}
-            </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-              {otherSubs.map((other) => (
-                <Link
-                  key={other.id}
-                  href={`/leistungen/${service.slug}/${other.slug}`}
-                  className="group flex flex-col gap-2 p-5 rounded-2xl border border-white/20 bg-white/5 hover:bg-white/10 hover:-translate-y-1 transition-all duration-300"
+      {/* Band 2 — the section field carries the content. */}
+      <section className="relative bg-brand-teal">
+        <FloatingDecorations gridOpacity="opacity-10" />
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
+            <aside className="min-w-0 lg:col-span-3">
+              <div className="lg:sticky lg:top-28">
+                <Reveal as="div" delay={0}>
+                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                    Auf dieser Seite
+                  </p>
+                  <Rule tone="strong" width="w-16" delay={80} className="mt-4" />
+                </Reveal>
+                <nav
+                  aria-label="Auf dieser Seite"
+                  className="mt-4 flex flex-wrap gap-2 lg:flex-col lg:flex-nowrap"
                 >
-                  <span className="font-extrabold text-white group-hover:text-white text-base">
-                    {other.title}
-                  </span>
-                  <span className="text-sm text-white/70 group-hover:text-white/90 transition-colors">
-                    {other.shortDesc}
-                  </span>
-                </Link>
-              ))}
+                  {sub.sections.map((section, index) => (
+                    <Reveal key={section.id} delay={100 + index * 70}>
+                      <a
+                        href={`#${section.id}`}
+                        className="block min-h-11 rounded-xl border border-white/20 bg-brand-ink/25 px-3 py-2 text-xs font-semibold leading-snug text-white/90 transition-colors hover:border-white/40 hover:bg-brand-ink/35 hover:text-white"
+                      >
+                        {section.title}
+                      </a>
+                    </Reveal>
+                  ))}
+                </nav>
+              </div>
+            </aside>
+
+            <div className="min-w-0 lg:col-span-9">
+              <ServiceSections sections={sub.sections} />
             </div>
           </div>
-        )}
-
-        {/* Back link */}
-        <div>
-          <Link
-            href={`/leistungen/${service.slug}`}
-            className="inline-flex items-center gap-2 text-sm font-semibold text-white/80 hover:text-white transition-colors group"
-          >
-            <ChevronRight className="w-4 h-4 rotate-180 group-hover:-translate-x-0.5 transition-transform" />
-            <span>Zurück zu {service.title}</span>
-          </Link>
         </div>
-      </div>
+      </section>
+
+      {/* Band 3 — the deeper band closes the route. */}
+      <section className="relative border-t border-white/15 bg-brand-deep">
+        <FloatingDecorations gridOpacity="opacity-10" />
+        <div className="relative z-10 mx-auto flex max-w-7xl flex-col gap-14 px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+          <ServiceFaqs faqs={sub.faqs} />
+
+          <ServiceCta cta={sub.cta} />
+
+          <Reveal delay={0}>
+            <Link
+              href={`/leistungen/${service.slug}`}
+              className="group inline-flex min-h-11 items-center gap-2 self-start text-sm font-semibold text-white/90 transition-colors hover:text-white"
+            >
+              <ChevronRight
+                className="h-4 w-4 rotate-180 transition-transform group-hover:-translate-x-0.5"
+                aria-hidden="true"
+              />
+              <span>Zurück zu {service.title}</span>
+            </Link>
+          </Reveal>
+        </div>
+      </section>
     </main>
   );
 }

@@ -1,6 +1,6 @@
 import React from "react";
-import { Badge, Button } from "@/components/ui";
-import { siteConfig } from "@/config/site";
+import { Badge, Button, Reveal, Rule } from "@/components/ui";
+import { trustPoints } from "@/config/home";
 
 interface HeroProps {
   backgroundImage?: string;
@@ -9,7 +9,7 @@ interface HeroProps {
 export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
   return (
     <>
-      {/* 🖼️ Fixed Hero Background with Smooth Gradient Fade */}
+      {/* Fixed Hero Background with Smooth Gradient Fade */}
       <div
         className="fixed inset-0 h-screen w-full z-0 pointer-events-none bg-cover bg-center"
         style={{
@@ -24,40 +24,83 @@ export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
       {/* Hero Section */}
       <section
         id="start"
-        className="relative w-full h-screen min-h-dvh flex items-center z-10"
+        className="relative z-10 flex min-h-dvh w-full flex-col justify-center overflow-hidden pt-28 pb-10 sm:pt-32"
       >
-        {/* Dark Overlay for Hero only to maintain text legibility */}
-        <div className="absolute inset-0 bg-gradient-to-r from-black/75 via-black/50 to-black/30 z-0" />
+        {/* Scrim: teal-tinted so the photograph sits inside the palette */}
+        <div className="absolute inset-0 z-0 bg-gradient-to-r from-brand-ink/90 via-brand-ink/65 to-brand-ink/40" />
+        <div className="pointer-events-none absolute inset-x-0 bottom-0 z-0 h-56 bg-gradient-to-b from-transparent to-brand-deep" />
 
-        {/* Content Container */}
-        <div className="relative z-10 w-full max-w-7xl mx-auto px-6 sm:px-12 lg:px-20">
-          <div className="max-w-2xl text-left flex flex-col items-start gap-6">
-            <Badge variant="glass" size="md" className="gap-2.5">
-              <span className="font-extrabold text-white">{siteConfig.brandShort}</span>
-              <span className="w-1.5 h-1.5 rounded-full bg-white" />
-              <span className="font-bold text-white/90">Reinigung Rottweil     x</span>
-            </Badge>
+        <div className="relative z-10 mx-auto flex w-full max-w-7xl flex-1 flex-col justify-center px-6 sm:px-12 lg:px-20">
+          <div className="flex max-w-3xl flex-col items-start gap-6 py-10">
+            <Reveal as="div">
+              <Badge variant="glass" size="md">
+                Reinigungsservice in Rottweil
+              </Badge>
+            </Reveal>
 
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-black tracking-tight text-white leading-[1.15] drop-shadow-sm">
-              <span className="text-white border-b-4 border-white/40 pb-1">
-                {siteConfig.tagline}
+            <Reveal
+              as="h1"
+              delay={80}
+              className="text-5xl font-black leading-[1.02] tracking-[-0.03em] text-white drop-shadow-sm sm:text-6xl lg:text-7xl"
+            >
+              Reinigung in{" "}
+              <span className="underline decoration-white/60 decoration-[3px] underline-offset-8">
+                Rottweil
               </span>
-            </h1>
+              , die zu Ihrem Objekt passt
+            </Reveal>
 
-            <p className="text-base sm:text-lg lg:text-xl text-white/90 font-medium leading-relaxed drop-shadow-sm">
-              Professionelle Reinigungslösungen für Gewerbe- und Privatkunden in Rottweil und Umgebung. Mit{" "}
-              <strong className="font-black text-white underline decoration-white/50 underline-offset-4">
-                {siteConfig.brandShort}
-              </strong>{" "}
-              garantieren wir makellose Reinheit, Zuverlässigkeit und maßgeschneiderten Service auf höchstem Niveau.
-            </p>
+            <Rule tone="strong" width="w-24" delay={160} className="mt-2" />
 
-            <div className="pt-2">
-              <Button href="#kontakt" variant="glass" size="lg" withArrow>
-                Kostenloses Angebot anfordern
+            <Reveal as="p" delay={200}>
+              <span className="block text-xl font-bold leading-snug text-white sm:text-2xl lg:text-3xl">
+                Saubere Räume. Gepflegte Objekte. Ein Service, der zu Ihnen passt.
+              </span>
+            </Reveal>
+
+            <Reveal as="div" delay={260} className="space-y-4 text-base font-medium leading-relaxed text-white/90 drop-shadow-sm sm:text-lg">
+              <p>
+                Ob Büro, Praxis, Gewerbeobjekt oder private Räume: MK Reinigung
+                übernimmt die Reinigung dort, wo im Alltag Sauberkeit und ein
+                gepflegtes Umfeld gefragt sind.
+              </p>
+              <p>
+                Von der regelmäßigen Unterhalts- und Gebäudereinigung über die
+                Glas- und Fassadenreinigung bis zur Grund- und Spezialreinigung
+                – in Rottweil und Umgebung.
+              </p>
+            </Reveal>
+
+            <Reveal as="div" delay={340} className="flex flex-col gap-3 pt-2 sm:flex-row sm:items-center">
+              <Button href="/kontakt" variant="solid" size="lg" withArrow>
+                Unverbindliches Angebot anfragen
               </Button>
-            </div>
+              <Button href="/leistungen" variant="glass" size="lg">
+                Leistungen ansehen
+              </Button>
+            </Reveal>
           </div>
+        </div>
+
+        {/* Trust Bar */}
+        <div className="relative z-10 mx-auto w-full max-w-7xl px-6 sm:px-12 lg:px-20">
+          <ul className="grid grid-cols-1 gap-3 border-t border-white/25 pt-6 sm:grid-cols-2 lg:grid-cols-4">
+            {trustPoints.map((point) => {
+              const Icon = point.icon;
+
+              return (
+                <li
+                  key={point.label}
+                  className="flex items-center gap-3 text-sm font-semibold text-white"
+                >
+                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-white/40 bg-white/15 backdrop-blur-md">
+                    <Icon className="h-3.5 w-3.5" aria-hidden="true" />
+                  </span>
+                  <span>{point.label}</span>
+                </li>
+              );
+            })}
+          </ul>
         </div>
       </section>
     </>

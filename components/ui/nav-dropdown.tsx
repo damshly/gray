@@ -35,7 +35,7 @@ export function NavDropdown({ groups, isOpen, onClose }: NavDropdownProps) {
                  animate-in fade-in slide-in-from-top-2 duration-200"
     >
       {/* Panel */}
-      <div className="relative group overflow-hidden rounded-3xl border border-white/20 bg-white/10 backdrop-blur-2xl shadow-2xl">
+      <div className="relative group overflow-hidden rounded-3xl border border-white/25 bg-brand-ink/55 backdrop-blur-2xl shadow-2xl">
         <ShineEffect intensity="subtle" />
 
         {/* Top accent line */}
@@ -43,7 +43,7 @@ export function NavDropdown({ groups, isOpen, onClose }: NavDropdownProps) {
 
         {/* Header */}
         <div className="px-6 pt-5 pb-3 border-b border-white/15">
-          <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/70">
+          <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
             Unsere Leistungen
           </p>
         </div>
@@ -75,11 +75,11 @@ export function NavDropdown({ groups, isOpen, onClose }: NavDropdownProps) {
                 >
                   <ChevronRight className="w-3.5 h-3.5 text-white/40 group-hover/item:text-white mt-0.5 shrink-0 transition-colors duration-200" />
                   <div className="flex flex-col gap-0.5 min-w-0">
-                    <span className="text-sm font-semibold text-white/95 group-hover/item:text-white leading-snug truncate">
+                    <span className="text-sm font-semibold leading-snug text-white/95 group-hover/item:text-white">
                       {item.name}
                     </span>
                     {item.description && (
-                      <span className="text-xs text-white/60 group-hover/item:text-white/80 leading-relaxed line-clamp-1">
+                      <span className="line-clamp-2 text-xs leading-relaxed text-white/85 group-hover/item:text-white/80">
                         {item.description}
                       </span>
                     )}
@@ -92,7 +92,7 @@ export function NavDropdown({ groups, isOpen, onClose }: NavDropdownProps) {
 
         {/* Footer CTA */}
         <div className="border-t border-white/15 px-5 py-3 flex items-center justify-between">
-          <span className="text-xs text-white/60 font-medium">
+          <span className="text-xs text-white/85 font-medium">
             Professionelle Reinigung in Rottweil & Umgebung
           </span>
           <Link

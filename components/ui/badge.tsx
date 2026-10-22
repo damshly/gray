@@ -18,10 +18,11 @@ export function Badge({
   className = "",
 }: BadgeProps) {
   const variantStyles = {
-    glass: "border border-white/30 bg-white/10 backdrop-blur-md text-white shadow-sm",
+    glass:
+      "border border-white/25 bg-brand-ink/40 backdrop-blur-md text-white shadow-sm",
     "glass-dark": "border border-charcoal/30 bg-charcoal/5 backdrop-blur-md text-charcoal shadow-sm",
-    outline: "border border-white/20 text-white/90",
-    solid: "bg-white text-brand-teal font-extrabold shadow",
+    outline: "border border-white/30 text-white",
+    solid: "bg-white text-brand-ink font-extrabold shadow",
   };
 
   const sizeStyles = {

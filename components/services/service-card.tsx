@@ -33,11 +33,13 @@ export default function ServiceCard({ service }: ServiceCardProps) {
           </h3>
 
           <p className="text-white/85 text-sm sm:text-base leading-relaxed font-normal">
-            {service.description}
+            {service.subtitle}
           </p>
 
           {/* استدعاء مكون المميزات المفصول */}
-          <ServiceFeatures features={service.features} />
+          <ServiceFeatures
+            features={service.subServices.map((sub) => sub.title)}
+          />
 
           {/* استدعاء مكون الزر المفصول */}
           <ServiceActionLink />
