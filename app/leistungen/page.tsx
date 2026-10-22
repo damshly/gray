@@ -259,6 +259,62 @@ export default function LeistungenPage() {
         </div>
       </section>
 
+      {/* Band 2b — a flat index of every sub-service, for later structuring. */}
+      <section className="relative border-y border-white/15 bg-brand-deep">
+        <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
+          <Reveal as="div" className="mb-10 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+            <div>
+              <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
+                Alle Teilleistungen
+              </p>
+              <Rule tone="strong" width="w-16" delay={80} className="mt-3" />
+              <h2 className="mt-4 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl">
+                Alle Teilleistungen im Überblick
+              </h2>
+            </div>
+            <p className="max-w-sm text-sm font-medium leading-relaxed text-white/90">
+              Neun Teilleistungen, einzeln anfragbar. Umfang und Intervalle stimmen wir
+              mit Ihnen ab.
+            </p>
+          </Reveal>
+
+          <Reveal variant="plate" delay={120}>
+            <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+              {servicesData.flatMap((service) =>
+                service.subServices.map((sub) => (
+                  <Link
+                    key={sub.id}
+                    href={`/leistungen/${service.slug}/${sub.slug}`}
+                    className="group flex h-full min-h-[11rem] flex-col justify-between gap-4 rounded-2xl border border-white/20 bg-brand-ink/35 p-5 backdrop-blur-md transition-colors duration-300 hover:border-white/45 hover:bg-brand-ink/45"
+                  >
+                    <div className="flex flex-col gap-3">
+                      <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
+                        {service.title}
+                      </span>
+                      <span className="text-lg font-extrabold leading-snug tracking-tight text-white">
+                        {sub.title}
+                      </span>
+                      <span className="text-sm font-medium leading-relaxed text-white/90">
+                        {sub.shortDesc}
+                      </span>
+                    </div>
+                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/90 transition-colors group-hover:text-white">
+                      <span className="border-b border-white/40 pb-0.5 group-hover:border-white/80">
+                        Teilleistung ansehen
+                      </span>
+                      <ArrowUpRight
+                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                        aria-hidden="true"
+                      />
+                    </span>
+                  </Link>
+                ))
+              )}
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
       {/* Band 3 — the deeper band that closes the page. */}
       <section className="relative border-t border-white/15 bg-brand-deep">
         <FloatingDecorations gridOpacity="opacity-10" />
