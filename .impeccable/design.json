@@ -1,0 +1,161 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-22T00:00:00Z",
+  "title": "Design System: MK Reinigung Rottweil — Signalplatte",
+  "extensions": {
+    "colorMeta": {
+      "cobalt-700": {
+        "role": "primary",
+        "displayName": "Signal Cobalt",
+        "canonical": "#0E3A6B",
+        "tonalRamp": ["#04101f", "#071a33", "#0b2a4f", "#0e3a6b", "#14508f", "#2a6bb5", "#8fb6dc", "#dbe7f4"]
+      },
+      "cobalt-900": {
+        "role": "secondary",
+        "displayName": "Deep Cobalt",
+        "canonical": "#071A33",
+        "tonalRamp": ["#020a14", "#04101f", "#071a33", "#0b2a4f", "#0e3a6b", "#14508f", "#2a6bb5", "#8fb6dc"]
+      },
+      "brass-400": {
+        "role": "accent",
+        "displayName": "Logo Brass",
+        "canonical": "#D1AE5F",
+        "tonalRamp": ["#4a3710", "#6b4f18", "#8a6a1f", "#b98f3a", "#d1ae5f", "#ebd08a", "#f4e2b6", "#faefd6"]
+      },
+      "porcelain": {
+        "role": "neutral",
+        "displayName": "Porcelain",
+        "canonical": "#F6F4EF",
+        "tonalRamp": ["#1a1a19", "#3d3d3a", "#61615c", "#87867f", "#aeaca4", "#d2d0c8", "#e8e6df", "#f6f4ef"]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink Navy",
+        "canonical": "#0A1F3D",
+        "tonalRamp": ["#050d1b", "#0a1f3d", "#1d3355", "#33486b", "#4a5f80", "#6a7c99", "#8f9db3", "#b3bdcb"]
+      },
+      "rule": {
+        "role": "neutral",
+        "displayName": "Hairline",
+        "canonical": "#D8DCE1",
+        "tonalRamp": ["#1c1f22", "#3a3f45", "#5b636b", "#7d858d", "#a0a7ae", "#bfc4c9", "#d8dce1", "#eceef0"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and route headlines, expanded Archivo." },
+      "headline": { "displayName": "Headline", "purpose": "Section headlines and CTA statements." },
+      "title": { "displayName": "Title", "purpose": "Row, plate and card titles." },
+      "body": { "displayName": "Body", "purpose": "Running copy, feature lists, form copy." },
+      "label": { "displayName": "Engraved Label", "purpose": "Eyebrows, badges, breadcrumbs, metadata." },
+      "numeric": { "displayName": "Numeric", "purpose": "Service indices and figures, tabular." }
+    },
+    "shadows": [
+      { "name": "plate-light", "value": "0 1px 2px rgba(10,31,61,0.06)", "purpose": "The only shadow a plate on the porcelain ground may carry." },
+      { "name": "panel-float", "value": "0 24px 60px -30px rgba(10,31,61,0.55)", "purpose": "The floating services dropdown panel, and nothing else." },
+      { "name": "plate-lift", "value": "0 12px 28px -18px rgba(10,31,61,0.45)", "purpose": "Hover state of an interactive plate." }
+    ],
+    "motion": [
+      { "name": "mount", "value": "700ms cubic-bezier(0.22, 0.61, 0.36, 1)", "purpose": "A block rises 22px into place as it enters the viewport." },
+      { "name": "plate-mount", "value": "700ms cubic-bezier(0.22, 0.61, 0.36, 1)", "purpose": "A plate rises 34px from 0.995 scale." },
+      { "name": "keyline", "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "A hairline draws itself from the left." },
+      { "name": "hover", "value": "300ms cubic-bezier(0.22, 0.61, 0.36, 1)", "purpose": "Hairline darkens, plate lifts 2px, arrow travels 4px." },
+      { "name": "scroll-scale", "value": "150ms linear", "purpose": "The 1px brass bar under the header tracking reading progress." },
+      { "name": "status-pulse", "value": "2000ms cubic-bezier(0.4, 0, 0.6, 1)", "purpose": "The only looping animation, reserved for a live claim." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The one primary action on the porcelain body: cobalt ground, white text, 3px corners.",
+      "html": "<a href='/kontakt' class='ds-btn-solid'>Unverbindliches Angebot anfragen <span class='ds-btn-solid__arrow'>→</span></a>",
+      "css": ".ds-btn-solid { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 24px; border-radius:3px; border:1px solid #0e3a6b; background:#0e3a6b; color:#ffffff; font-family:'Hanken Grotesk',sans-serif; font-size:16px; font-weight:600; line-height:1.5; text-decoration:none; transition:background-color 300ms, border-color 300ms; } .ds-btn-solid:hover { background:#14508f; border-color:#14508f; } .ds-btn-solid:focus-visible { outline:2px solid #b98f3a; outline-offset:3px; } .ds-btn-solid__arrow { transition:transform 300ms; } .ds-btn-solid:hover .ds-btn-solid__arrow { transform:translateX(4px); }"
+    },
+    {
+      "name": "Brass Button",
+      "kind": "button",
+      "refersTo": "button-brass",
+      "description": "The single emphasis action on a dark band: the logo's own brass, cobalt-950 text.",
+      "html": "<a href='/kontakt' class='ds-btn-brass'>Unverbindliches Angebot anfragen <span class='ds-btn-brass__arrow'>→</span></a>",
+      "css": ".ds-btn-brass { display:inline-flex; align-items:center; justify-content:center; gap:10px; padding:14px 24px; border-radius:3px; border:1px solid #d1ae5f; background:#d1ae5f; color:#04101f; font-family:'Hanken Grotesk',sans-serif; font-size:16px; font-weight:600; line-height:1.5; text-decoration:none; transition:background-color 300ms, border-color 300ms; } .ds-btn-brass:hover { background:#ebd08a; border-color:#ebd08a; } .ds-btn-brass:focus-visible { outline:2px solid #d1ae5f; outline-offset:3px; } .ds-btn-brass__arrow { transition:transform 300ms; } .ds-btn-brass:hover .ds-btn-brass__arrow { transform:translateX(4px); }"
+    },
+    {
+      "name": "Engraved Label",
+      "kind": "chip",
+      "refersTo": "label-engraved",
+      "description": "Condensed uppercase micro-label, optionally led by a 24px brass dash. Never a sentence.",
+      "html": "<span class='ds-label'><span class='ds-label__dash'></span>Unsere Leistungen</span>",
+      "css": ".ds-label { display:inline-flex; align-items:center; gap:12px; font-family:'Archivo',sans-serif; font-size:11px; font-weight:600; line-height:1.2; letter-spacing:0.18em; text-transform:uppercase; font-variation-settings:'wdth' 78; color:#5c6b80; } .ds-label__dash { display:inline-block; width:24px; height:1px; background:#d1ae5f; }"
+    },
+    {
+      "name": "Plate",
+      "kind": "card",
+      "refersTo": "plate-light",
+      "description": "The only container: hard-edged, hairline-bordered, 4px corners, never blurred.",
+      "html": "<div class='ds-plate'><h3 class='ds-plate__title'>Unterhalts- &amp; Gebäudereinigung</h3><p class='ds-plate__body'>Regelmäßige Sauberkeit für Arbeitsplätze, Immobilien und Gemeinschaftsbereiche.</p></div>",
+      "css": ".ds-plate { border:1px solid #d8dce1; border-radius:4px; background:#ffffff; color:#0a1f3d; box-shadow:0 1px 2px rgba(10,31,61,0.06); } .ds-plate__title { font-family:'Archivo',sans-serif; font-size:28px; font-weight:600; letter-spacing:-0.015em; line-height:1.18; } .ds-plate__body { font-family:'Hanken Grotesk',sans-serif; font-size:16px; font-weight:450; line-height:1.6; color:#3a4a63; }"
+    },
+    {
+      "name": "Image Plate",
+      "kind": "image",
+      "refersTo": "plate-light",
+      "description": "Photography in a hairline frame with brass corner ticks and an engraved caption strip.",
+      "html": "<figure class='ds-image-plate'><img class='ds-image-plate__img' src='/service-unterhalt.jpg' alt='Reinigung eines Büroarbeitsplatzes'><span class='ds-image-plate__tick ds-image-plate__tick--tl'></span><figcaption class='ds-image-plate__caption'>Leitleistung</figcaption></figure>",
+      "css": ".ds-image-plate { position:relative; } .ds-image-plate__img { display:block; width:100%; height:auto; border:1px solid #d8dce1; border-radius:4px; object-fit:cover; } .ds-image-plate__tick { position:absolute; width:24px; height:24px; border-color:#d1ae5f; border-style:solid; border-width:0; } .ds-image-plate__tick--tl { left:0; top:0; border-top-width:1px; border-left-width:1px; } .ds-image-plate__caption { display:flex; align-items:center; gap:12px; padding:12px 16px; border:1px solid #d8dce1; border-top:0; background:#ffffff; font-family:'Archivo',sans-serif; font-size:11px; font-weight:600; letter-spacing:0.18em; text-transform:uppercase; color:#5c6b80; }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "label-engraved",
+      "description": "The recurring block opener: engraved label, brass hairline, headline, description.",
+      "html": "<div class='ds-section-header'><span class='ds-label'>Unsere Leistungen</span><span class='ds-section-header__rule'></span><h2 class='ds-section-header__title'>Unsere Reinigungsleistungen</h2></div>",
+      "css": ".ds-section-header { display:flex; flex-direction:column; align-items:flex-start; } .ds-section-header__rule { display:block; width:64px; height:1px; margin:20px 0 24px; background:#d1ae5f; } .ds-section-header__title { font-family:'Archivo',sans-serif; font-size:clamp(1.9rem,3.4vw,3rem); font-weight:650; line-height:1.06; letter-spacing:-0.025em; font-variation-settings:'wdth' 106; color:#0a1f3d; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Enamel Sign",
+    "overview": "MK Reinigung's site is the signage of a well-kept building: cobalt vitreous-enamel plates mounted on a pale wall, each carrying a hairline brass rule, an engraved label and the work itself. Nothing floats, nothing blurs, nothing glows. The plates are hard-edged and hairline-bordered; the brass is a mark - a rule, a tick, a numeral - not a wash. Type is the part that does the shouting: expanded Archivo headlines, condensed uppercase labels, and a quiet humanist sans for reading.\n\nThe mood is competent, municipal and calm: a company that measures before it cleans. The site's job is to look like the operation it describes - regional, precise, reachable, and without a single claim it cannot stand behind.",
+    "keyCharacteristics": [
+      "One chromatic field: cobalt owns every large region; the logo's brass is the only warm accent and only ever marks.",
+      "Split ground: dark cobalt bands (hero, key transitions, footer) carry a porcelain body, and every dark band ends on a 1px brass rule.",
+      "Plates, not cards: every container is a hairline-bordered rectangle with 4px corners - no glass, no blur, no glow.",
+      "Hairlines do the work glass used to do: separation, rhythm and structure.",
+      "Motion is a mounting: content arrives once, keylines draw themselves, nothing loops.",
+      "Photography is always framed by a plate with brass corner marks."
+    ],
+    "rules": [
+      { "name": "The Plate Rule", "body": "Every container is a hard-edged plate: a hairline border, a 4px radius, a real background, and no blur. A surface without a hairline is not a plate.", "section": "colors" },
+      { "name": "The Brass Mark Rule", "body": "Brass appears as a 1px rule, a 4-24px tick, an engraved numeral or one action. It never washes an area, never becomes a second CTA, and never carries a sentence.", "section": "colors" },
+      { "name": "The Split-Ground Rule", "body": "Dark bands and the light body alternate deliberately. Every dark band ends on a 1px brass rule so the porcelain body slides underneath a visible line, never an accidental seam.", "section": "colors" },
+      { "name": "The One-Action Rule", "body": "A view has one primary action. On a dark band it is the brass button; on the porcelain body it is the cobalt button.", "section": "colors" },
+      { "name": "The Width Dial Rule", "body": "Archivo carries two widths on purpose: expanded (106-112) for headlines, condensed (78) for engraved labels. A headline at label width or a label at headline width breaks the voice.", "section": "typography" },
+      { "name": "The Label Rarity Rule", "body": "Engraved labels are small, uppercase, and quiet. If a thought needs a sentence, it is body copy.", "section": "typography" },
+      { "name": "The Reduced-Motion Rule", "body": "prefers-reduced-motion: reduce removes every transform and transition; content is visible by default and the hidden state is scoped to html[data-motion=\"on\"], which is only set when motion is welcome. With JavaScript off, nothing is ever hidden.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep cobalt as the field and brass as the mark; one brass action per view.",
+      "Do end every dark band on a 1px brass rule and let the porcelain body slide under it.",
+      "Do build containers with the full plate recipe: hairline border, 4px radius, real ground.",
+      "Do set headlines in expanded Archivo and labels in condensed Archivo.",
+      "Do mount content once with Reveal and stagger siblings by 80-120ms.",
+      "Do keep running copy at Ink Soft on porcelain, and labels at Ink Muted.",
+      "Do frame every photograph in a plate with brass corner ticks.",
+      "Do keep the hero and every route's first band cobalt, so the identity is stated before it is explained."
+    ],
+    "donts": [
+      "Don't reintroduce glass: no backdrop-blur, no bg-white/10, no glow, no gradient hero, no floating decorative icons, no dot grid, no sparkle or shine sweeps.",
+      "Don't use the retired teal palette (brand-teal, brand-deep).",
+      "Don't let brass become a second accent: no brass washes, no small brass text on the porcelain ground, no two brass buttons in one view.",
+      "Don't build a section as a grid of identical icon+heading+text cards; each section gets its own ruled structure.",
+      "Don't add scroll-triggered parallax, looping decoration, or any entrance that blocks reading.",
+      "Don't bake text into images, use unicode glyphs as icons, or encode meaning in colour alone."
+    ]
+  }
+}

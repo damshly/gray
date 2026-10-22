@@ -1,37 +1,54 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# MK Reinigung Rottweil
 
-## Getting Started
+Marketing site for MK Reinigung, a cleaning-service company in Rottweil and the
+surrounding region (Baden-Württemberg).
 
-First, run the development server:
+**Stack:** Next.js 16 (App Router) · React 19 · TypeScript · Tailwind CSS v4 · pnpm
+
+## Commands
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+pnpm dev      # development server
+pnpm build    # production build
+pnpm start    # serve the production build
+pnpm lint     # ESLint
+npx tsc --noEmit   # type check
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+## Design system
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+The visual identity is documented in [`DESIGN.md`](./DESIGN.md) — the cobalt
+"Signalplatte" system: hard-edged hairline plates, brass marks, engraved
+labels, and the Archivo/Hanken Grotesk type pair.
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+- Tokens and motion primitives: `app/globals.css`
+- Reusable primitives: `components/ui/` (`Button`, `Label`, `Plate`, `Rule`,
+  `ImagePlate`, `SectionHeader`, `Reveal`)
+- Product truth and constraints: [`PRODUCT.md`](./PRODUCT.md)
 
-## Learn More
+## Routes
 
-To learn more about Next.js, take a look at the following resources:
+| Route | Purpose |
+|---|---|
+| `/` | Startseite — hero, Leistungen, Werte, Über uns, Ablauf, FAQ, CTA |
+| `/leistungen` | All service areas |
+| `/leistungen/[slug]` | One service area (Unterhalt, Glas, Grund) |
+| `/leistungen/[slug]/[subSlug]` | One sub-service |
+| `/ueber-uns` | Company, principles, region |
+| `/kontakt` | Contact data, map and request form |
+| `/impressum`, `/datenschutz` | Legal pages (placeholder pending client text) |
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Content and data
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+- Service copy: `config/services.ts` (transcribed from the client documents in
+  `public/trello/`).
+- Homepage copy: `config/home.ts`.
+- Navigation and footer links: `config/navigation.ts`.
+- Business identity and contact placeholders: `config/site.ts`.
 
-## Deploy on Vercel
+**Contact details are not yet confirmed by the client.** The site therefore
+shows honest placeholders ("Auf Anfrage", "Kontaktformular") instead of
+unverified phone numbers or e-mail addresses. The contact form is a prototype:
+it confirms locally and sends nothing.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
-# gray
+Wording rule: use **"unverbindlich"** — never "kostenlos".
