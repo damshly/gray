@@ -158,13 +158,8 @@ export function ServiceFaqs({ faqs, title = "Häufige Fragen" }: ServiceFaqsProp
                       onClick={() => setOpenIndex(isOpen ? null : index)}
                       className="flex min-h-[44px] w-full cursor-pointer items-start justify-between gap-5 py-5 text-left transition-colors duration-300 hover:text-cobalt-700"
                     >
-                      <span className="flex items-start gap-4">
-                        <span className="tnum mt-1.5 font-display text-xs font-semibold tracking-[0.2em] text-brass-600">
-                          {String(index + 1).padStart(2, "0")}
-                        </span>
-                        <span className="type-title text-base text-ink sm:text-lg">
-                          {faq.question}
-                        </span>
+                      <span className="type-title text-base text-ink sm:text-lg">
+                        {faq.question}
                       </span>
 
                       <span

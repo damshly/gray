@@ -85,9 +85,6 @@ export default function LeistungenPage() {
                 className="group flex min-h-[44px] items-center gap-3"
               >
                 <span aria-hidden="true" className="h-px w-5 bg-brass-400" />
-                <span className="tnum font-display text-xs font-semibold tracking-[0.2em] text-brass-300">
-                  {service.number}
-                </span>
                 <span className="label-engraved text-cobalt-100 transition-colors duration-300 group-hover:text-white">
                   {service.title}
                 </span>
@@ -114,13 +111,6 @@ export default function LeistungenPage() {
               alt="Reinigung eines Büroarbeitsplatzes"
               ratio="16/9"
               sizes="(max-width: 1024px) 100vw, 1200px"
-              caption={
-                <>
-                  <Label tone="muted">MK Reinigung</Label>
-                  <span aria-hidden="true" className="h-px w-6 bg-rule" />
-                  <span className="text-sm text-ink-soft">Rottweil und Umgebung</span>
-                </>
-              }
             />
           </Reveal>
 
@@ -135,9 +125,6 @@ export default function LeistungenPage() {
               >
                 <div className="lg:col-span-4">
                   <div className="flex items-center gap-4">
-                    <span className="tnum font-display text-2xl font-semibold text-brass-600">
-                      {service.number}
-                    </span>
                     <span aria-hidden="true" className="h-px w-8 bg-brass-400" />
                     <Label tone="muted">{service.category}</Label>
                   </div>
@@ -168,19 +155,14 @@ export default function LeistungenPage() {
                   <p className="label-engraved text-ink-muted">Teilleistungen</p>
 
                   <ul className="mt-4 border-t border-rule">
-                    {service.subServices.map((sub, subIndex) => (
+                    {service.subServices.map((sub) => (
                       <li key={sub.id} className="border-b border-rule">
                         <Link
                           href={`/leistungen/${service.slug}/${sub.slug}`}
                           className="group flex min-h-[56px] items-center justify-between gap-4 py-4"
                         >
-                          <span className="flex items-baseline gap-4">
-                            <span className="tnum font-display text-xs font-semibold tracking-[0.2em] text-brass-600">
-                              {service.number}.{subIndex + 1}
-                            </span>
-                            <span className="type-title text-base text-ink transition-colors duration-300 group-hover:text-cobalt-700">
-                              {sub.title}
-                            </span>
+                          <span className="type-title text-base text-ink transition-colors duration-300 group-hover:text-cobalt-700">
+                            {sub.title}
                           </span>
                           <ArrowUpRight
                             className="h-4 w-4 shrink-0 text-ink-muted transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-brass-600"
