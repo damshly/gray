@@ -192,7 +192,7 @@ export default async function ServicePage({ params }: Props) {
               className="mb-8 flex flex-col gap-3 border-b border-white/20 pb-6 sm:flex-row sm:items-end sm:justify-between"
             >
               <div>
-                <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                   Leistungen im Überblick
                 </p>
                 <Rule tone="strong" width="w-16" delay={80} className="mt-4" />
@@ -255,7 +255,7 @@ export default async function ServicePage({ params }: Props) {
             <aside className="min-w-0 lg:col-span-3">
               <div className="lg:sticky lg:top-28">
                 <Reveal as="div" delay={0}>
-                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Auf dieser Seite
                   </p>
                   <Rule tone="strong" width="w-16" delay={80} className="mt-4" />

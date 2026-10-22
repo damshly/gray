@@ -59,7 +59,7 @@ export default function About() {
               <span className="font-mono text-lg font-black leading-tight">
                 Rottweil
               </span>
-              <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/75">
+              <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/75">
                 und Umgebung
               </span>
             </span>

@@ -68,7 +68,7 @@ export default function Services() {
                   <Badge variant="solid" size="sm">
                     Hauptleistung
                   </Badge>
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/75">
+                  <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/75">
                     Regelmäßige Reinigung für Arbeitsplätze und Gebäude
                   </span>
                 </div>
@@ -146,7 +146,7 @@ export default function Services() {
                   </p>
 
                   <div>
-                    <p className="mb-2 text-[11px] font-extrabold uppercase tracking-widest text-white/75">
+                    <p className="mb-2 text-[12px] font-extrabold uppercase tracking-widest text-white/75">
                       Unter anderem
                     </p>
                     <ul className="space-y-2">

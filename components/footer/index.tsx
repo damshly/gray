@@ -31,7 +31,7 @@ export default function Footer() {
                   alt={siteConfig.name}
                   width={155}
                   height={45}
-                  className="h-9 w-auto object-contain brightness-0 invert"
+                  className="h-12 w-auto object-contain"
                 />
               </div>
             </Link>
@@ -99,7 +99,7 @@ export default function Footer() {
                   <MapPin className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] uppercase tracking-wider text-white/75 font-bold">
+                  <span className="text-[12px] uppercase tracking-wider text-white/75 font-bold">
                     Einsatzgebiet
                   </span>
                   <span className="text-xs sm:text-sm font-bold">
@@ -113,7 +113,7 @@ export default function Footer() {
                   <Phone className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] uppercase tracking-wider text-white/75 font-bold">
+                  <span className="text-[12px] uppercase tracking-wider text-white/75 font-bold">
                     Telefon
                   </span>
                   <span className="text-xs sm:text-sm font-bold">Auf Anfrage</span>
@@ -125,7 +125,7 @@ export default function Footer() {
                   <Mail className="w-4 h-4" aria-hidden="true" />
                 </div>
                 <div className="flex flex-col">
-                  <span className="text-[11px] uppercase tracking-wider text-white/75 font-bold">
+                  <span className="text-[12px] uppercase tracking-wider text-white/75 font-bold">
                     E-Mail
                   </span>
                   <span className="text-xs sm:text-sm font-bold">

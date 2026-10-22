@@ -163,7 +163,7 @@ export default async function SubServicePage({ params }: Props) {
             <aside className="min-w-0 lg:col-span-4">
               <Reveal variant="plate" delay={200}>
                 <div className="rounded-3xl border border-white/20 bg-brand-ink/25 p-6 backdrop-blur-sm lg:sticky lg:top-28">
-                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Hauptleistung
                   </p>
 
@@ -200,7 +200,7 @@ export default async function SubServicePage({ params }: Props) {
                   </Link>
 
                   <div className="mt-6 border-t border-white/20 pt-5">
-                    <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                    <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                       Weitere Teilleistungen
                     </p>
                     <div className="mt-3 flex flex-col gap-2">
@@ -237,7 +237,7 @@ export default async function SubServicePage({ params }: Props) {
             <aside className="min-w-0 lg:col-span-3">
               <div className="lg:sticky lg:top-28">
                 <Reveal as="div" delay={0}>
-                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Auf dieser Seite
                   </p>
                   <Rule tone="strong" width="w-16" delay={80} className="mt-4" />

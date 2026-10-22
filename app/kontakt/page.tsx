@@ -149,7 +149,7 @@ export default function KontaktPage() {
                     <MessageSquare className="h-5 w-5" aria-hidden="true" />
                   </span>
 
-                  <p className="mt-5 text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="mt-5 text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Kontakt auf einen Blick
                   </p>
                   <p className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-white">
@@ -176,7 +176,7 @@ export default function KontaktPage() {
             className="mb-8 grid gap-3 border-b border-white/20 pb-6 sm:flex-row sm:items-end sm:justify-between"
           >
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+              <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                 Adresse &amp; Kontakt
               </p>
               <Rule tone="strong" width="w-16" delay={80} className="mt-4" />
@@ -193,7 +193,7 @@ export default function KontaktPage() {
             <div className="lg:col-span-5">
               <Reveal variant="plate" delay={100} className="h-full">
                 <div className="flex h-full flex-col rounded-3xl border border-white/20 bg-brand-ink/25 p-6 shadow-2xl backdrop-blur-md sm:p-8">
-                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Kontaktdaten
                   </p>
                   <h3 className="mt-3 text-2xl font-black tracking-tight text-white">
@@ -261,7 +261,7 @@ export default function KontaktPage() {
                   >
                     <div className="absolute inset-0 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:24px_24px] opacity-10" />
                     <MapPin className="relative h-8 w-8 text-white/90" aria-hidden="true" />
-                    <p className="relative text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                    <p className="relative text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                       Karte wird geladen …
                     </p>
                   </div>
@@ -274,7 +274,7 @@ export default function KontaktPage() {
                   />
 
                   <div className="pointer-events-none absolute left-4 top-4 z-20 rounded-xl border border-white/25 bg-brand-teal/90 px-3 py-2 shadow-lg backdrop-blur-md">
-                    <p className="flex items-center gap-2 text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                    <p className="flex items-center gap-2 text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                       <MapPin className="h-3.5 w-3.5" aria-hidden="true" />
                       Rottweil &amp; Umgebung
                     </p>
@@ -313,7 +313,7 @@ export default function KontaktPage() {
             className="mb-8 grid gap-3 border-b border-white/20 pb-6 sm:flex-row sm:items-end sm:justify-between"
           >
             <div>
-              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+              <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                 Kontaktformular
               </p>
               <Rule tone="strong" width="w-16" delay={80} className="mt-4" />

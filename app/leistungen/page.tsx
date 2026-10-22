@@ -172,7 +172,7 @@ export default function LeistungenPage() {
                           {service.number}
                         </span>
                         <Rule tone="strong" width="w-10" delay={80} />
-                        <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                        <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                           {service.category}
                         </span>
                       </Reveal>
@@ -216,7 +216,7 @@ export default function LeistungenPage() {
                       delay={0}
                       className="mb-4 flex items-center justify-between gap-6 border-b border-white/20 pb-4"
                     >
-                      <h3 className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                      <h3 className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                         Leistungen im Überblick
                       </h3>
                       <span className="font-mono text-xs font-black text-white/90">
@@ -267,7 +267,7 @@ export default function LeistungenPage() {
             <GlassCard withShine withSparkle className="p-8 sm:p-10 lg:p-12">
               <div className="grid gap-7 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Individuelle Abstimmung
                   </p>
                   <Rule tone="strong" width="w-16" delay={80} className="mt-4" />

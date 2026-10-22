@@ -136,10 +136,10 @@ export default function UeberUnsPage() {
               </Reveal>
 
               <Reveal delay={320} className="mt-8 flex flex-wrap gap-2">
-                <span className="rounded-full border border-white/25 bg-brand-ink/25 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white/90">
+                <span className="rounded-full border border-white/25 bg-brand-ink/25 px-3 py-1.5 text-[12px] font-bold uppercase tracking-wider text-white/90">
                   Gewerbe &amp; Privatkunden
                 </span>
-                <span className="rounded-full border border-white/25 bg-brand-ink/25 px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-white/90">
+                <span className="rounded-full border border-white/25 bg-brand-ink/25 px-3 py-1.5 text-[12px] font-bold uppercase tracking-wider text-white/90">
                   Rottweil &amp; Umgebung
                 </span>
               </Reveal>
@@ -169,7 +169,7 @@ export default function UeberUnsPage() {
                     <span className="font-mono text-lg font-black leading-tight">
                       Rottweil
                     </span>
-                    <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                    <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                       und Umgebung
                     </span>
                   </span>
@@ -192,7 +192,7 @@ export default function UeberUnsPage() {
                     01
                   </span>
                   <Rule tone="strong" width="w-10" delay={80} />
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Unser Anspruch
                   </span>
                 </Reveal>
@@ -258,7 +258,7 @@ export default function UeberUnsPage() {
                   02
                 </span>
                 <Rule tone="strong" width="w-10" delay={80} />
-                <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                   Zusammenarbeit
                 </span>
               </div>
@@ -303,7 +303,7 @@ export default function UeberUnsPage() {
                     03
                   </span>
                   <Rule tone="strong" width="w-10" delay={80} />
-                  <span className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Region
                   </span>
                 </div>
@@ -353,7 +353,7 @@ export default function UeberUnsPage() {
                   <p className="mt-6 font-mono text-4xl font-black leading-none tracking-tight text-white sm:text-5xl">
                     Rottweil
                   </p>
-                  <p className="mt-2 text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="mt-2 text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     und Umgebung
                   </p>
 
@@ -378,7 +378,7 @@ export default function UeberUnsPage() {
             <GlassCard withShine withSparkle className="p-8 sm:p-10 lg:p-12">
               <div className="grid gap-7 lg:grid-cols-[minmax(0,1.2fr)_auto] lg:items-end">
                 <div>
-                  <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+                  <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Nächster Schritt
                   </p>
                   <Rule tone="strong" width="w-16" delay={80} className="mt-4" />

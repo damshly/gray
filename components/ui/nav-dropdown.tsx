@@ -43,7 +43,7 @@ export function NavDropdown({ groups, isOpen, onClose }: NavDropdownProps) {
 
         {/* Header */}
         <div className="px-6 pt-5 pb-3 border-b border-white/15">
-          <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+          <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
             Unsere Leistungen
           </p>
         </div>

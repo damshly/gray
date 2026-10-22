@@ -16,7 +16,7 @@ const fieldClasses =
   "w-full rounded-xl border border-white/25 bg-brand-ink/40 px-4 py-3 text-sm font-medium text-white outline-none transition-colors placeholder:text-white/90 focus:border-white/60 focus:ring-2 focus:ring-white/20";
 
 const labelClasses =
-  "text-[11px] font-extrabold uppercase tracking-widest text-white/75";
+  "text-[12px] font-extrabold uppercase tracking-widest text-white/75";
 
 export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);

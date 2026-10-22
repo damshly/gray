@@ -42,7 +42,7 @@ export default function Navbar() {
             alt={siteConfig.name}
             width={160}
             height={50}
-            className={`h-9 sm:h-11 w-auto object-contain transition-all duration-300 group-hover:scale-[1.02] ${
+            className={`h-12 sm:h-14 w-auto object-contain transition-all duration-300 group-hover:scale-[1.02] ${
               !isScrolled ? "drop-shadow-md" : ""
             }`}
             priority
@@ -172,7 +172,7 @@ export default function Navbar() {
                         <div className="mt-1 ml-4 flex flex-col gap-3 pb-2">
                           {link.dropdown.map((group) => (
                             <div key={group.title}>
-                              <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90 px-3 mb-1.5">
+                              <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90 px-3 mb-1.5">
                                 {group.title}
                               </p>
                               {group.items.map((item) => (
