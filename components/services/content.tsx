@@ -116,7 +116,7 @@ export function ServiceFaqs({
     <section className="border-t border-white/15 pt-12">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-12">
         <Reveal as="div" delay={0}>
-          <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+          <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
             Fragen &amp; Antworten
           </p>
           <Rule tone="strong" width="w-16" delay={80} className="mt-4" />
@@ -204,7 +204,7 @@ export function ServiceCta({ cta }: ServiceCtaProps) {
       <GlassCard withShine withSparkle className="p-8 sm:p-10 lg:p-12">
         <div className="grid gap-7 lg:grid-cols-[minmax(0,1.2fr)_auto] lg:items-end">
           <div>
-            <p className="text-[11px] font-extrabold uppercase tracking-widest text-white/90">
+            <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
               Nächster Schritt
             </p>
             <Rule tone="strong" width="w-16" delay={80} className="mt-4" />
