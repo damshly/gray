@@ -46,8 +46,8 @@ export default function LeistungenPage() {
             </nav>
           </Reveal>
 
-          <div className="grid gap-12 lg:grid-cols-12 lg:items-end">
-            <div className="lg:col-span-8">
+          <div className="grid min-w-0 gap-12 lg:grid-cols-12 lg:items-end">
+            <div className="min-w-0 lg:col-span-7">
               <Reveal delay={80}>
                 <Badge variant="glass" size="md">
                   Unsere Leistungen
@@ -73,7 +73,7 @@ export default function LeistungenPage() {
               </Reveal>
             </div>
 
-            <div className="lg:col-span-4">
+            <div className="min-w-0 lg:col-span-5">
               <Reveal variant="plate" delay={260}>
                 <div className="grid grid-cols-3 divide-x divide-white/20 rounded-2xl border border-white/20 bg-brand-ink/25">
                   <div className="p-4 sm:p-5">
