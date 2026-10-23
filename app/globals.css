@@ -1,12 +1,29 @@
 @import "tailwindcss";
 
+/*
+  MK Reinigung — teal identity, deepened.
+
+  Three levels of depth do the work the old flat teal field could not:
+  the page ground sits at #2A5C67, the sections stand at #406D72, and the
+  frosted panels in front of them carry a brighter, more visible surface.
+  Every level is separated by a hairline, never by a glow.
+*/
+
 @theme {
   --color-slate-gray: #708090;
   --color-charcoal: #36454f;
   --color-silver: #c0c0c0;
   --color-cream: #e6e2d0;
   --color-pure-white: #ffffff;
+
+  /* The section field. */
   --color-brand-teal: #406D72;
+
+  /* The page ground, one step deeper — the new tone. */
+  --color-brand-deep: #2A5C67;
+
+  /* The deepest band: hero scrim, footer, overlays. */
+  --color-brand-ink: #1D4145;
 
   /* Aliases for easy access */
   --color-brand-slate: #708090;
@@ -23,11 +40,114 @@
   --cream: #e6e2d0;
   --pure-white: #ffffff;
   --brand-teal: #406D72;
+  --brand-deep: #2A5C67;
+  --brand-ink: #1D4145;
+
+  /* Hairlines. */
+  --rule-on-teal: rgba(255, 255, 255, 0.16);
+  --rule-on-teal-strong: rgba(255, 255, 255, 0.32);
+
+  /* Motion: one easing family, two durations. */
+  --ease-mount: cubic-bezier(0.22, 0.61, 0.36, 1);
+  --ease-keyline: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-mount: 700ms;
+  --dur-keyline: 900ms;
+}
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
 
 body {
   margin: 0;
   padding: 0;
-  background-color: var(--charcoal);
+  background-color: var(--brand-deep);
   color: var(--pure-white);
+  font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;
+  font-size: 1.0625rem;
+  font-weight: 500;
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* ── Focus, selection, scrollbar: browser surfaces that belong to us ── */
+:focus-visible {
+  outline: 2px solid var(--pure-white);
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+
+::selection {
+  background-color: var(--pure-white);
+  color: var(--brand-ink);
+}
+
+::-webkit-scrollbar {
+  width: 12px;
+  height: 12px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--brand-deep);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.28);
+  border: 3px solid var(--brand-deep);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.45);
+}
+
+/*
+  Motion: blocks mount once as they enter the viewport, keylines draw
+  themselves, and nothing loops. The hidden state is scoped to
+  html[data-motion="on"], which an inline script only sets when the visitor
+  has not asked for reduced motion. With JavaScript off, nothing is hidden.
+*/
+html[data-motion="on"] [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+  transition:
+    opacity var(--dur-mount) var(--ease-mount),
+    transform var(--dur-mount) var(--ease-mount);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+
+html[data-motion="on"] [data-reveal="plate"] {
+  transform: translate3d(0, 36px, 0) scale(0.995);
+}
+
+html[data-motion="on"] [data-reveal="rule"] {
+  opacity: 1;
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition:
+    transform var(--dur-keyline) var(--ease-keyline),
+    opacity var(--dur-mount) var(--ease-mount);
+  transition-delay: var(--reveal-delay, 120ms);
+}
+
+html[data-motion="on"] [data-revealed="true"] {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html[data-motion="on"] [data-reveal],
+  html[data-motion="on"] [data-revealed="true"] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }

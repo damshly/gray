@@ -19,13 +19,39 @@ export interface NavLink {
   dropdown?: NavSubGroup[];
 }
 
+export interface ServiceBenefit {
+  title: string;
+  description: string;
+}
+
+export interface ServiceSection {
+  id: string;
+  title: string;
+  paragraphs?: string[];
+  items?: string[];
+  benefits?: ServiceBenefit[];
+  note?: string;
+}
+
+export interface ServiceCta {
+  title: string;
+  paragraphs: string[];
+  note?: string;
+}
+
 export interface SubService {
   id: string;
   slug: string;
   title: string;
   shortDesc: string;
-  description: string;
-  features: string[];
+  imageSrc: string;
+  imageAlt: string;
+  heroTitle: string;
+  subtitle: string;
+  intro: string[];
+  sections: ServiceSection[];
+  faqs: FaqItem[];
+  cta: ServiceCta;
   metaTitle: string;
   metaDescription: string;
 }
@@ -33,11 +59,14 @@ export interface SubService {
 export interface ServiceItem {
   id: string;
   slug: string;
-  number: string;
   category: string;
   title: string;
-  description: string;
-  features: string[];
+  subtitle: string;
+  heroTitle: string;
+  intro: string[];
+  sections: ServiceSection[];
+  faqs: FaqItem[];
+  cta: ServiceCta;
   imageSrc: string;
   imageAlt: string;
   imagePosition: "left" | "right";
@@ -57,6 +86,40 @@ export interface ReasonItem {
 export interface StatItem {
   value: string;
   label: string;
+}
+
+export interface TrustPoint {
+  label: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export interface HomeServiceItem {
+  id: string;
+  title: string;
+  description: string;
+  items: string[];
+  href: string;
+  linkLabel: string;
+  imageSrc: string;
+  imageAlt: string;
+}
+
+export interface IconContentItem {
+  id: string;
+  title: string;
+  description: string;
+  icon: ComponentType<SVGProps<SVGSVGElement>>;
+}
+
+export interface ProcessStep {
+  number: string;
+  title: string;
+  description: string;
+}
+
+export interface FaqItem {
+  question: string;
+  answer: string;
 }
 
 export interface SiteContact {

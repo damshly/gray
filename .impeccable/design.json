@@ -1,0 +1,144 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-10-22T00:00:00Z",
+  "title": "Design System: MK Reinigung Rottweil — Deep Teal",
+  "extensions": {
+    "colorMeta": {
+      "brand-teal": {
+        "role": "primary",
+        "displayName": "Field Teal",
+        "canonical": "#406D72",
+        "tonalRamp": ["#16292b", "#213b3d", "#2a5c67", "#406d72", "#5a8a8f", "#7ba7ab", "#a3c3c6", "#cfdfe1"]
+      },
+      "brand-deep": {
+        "role": "secondary",
+        "displayName": "Ground Teal",
+        "canonical": "#2A5C67",
+        "tonalRamp": ["#131f21", "#1d4145", "#2a5c67", "#406d72", "#5a8a8f", "#7ba7ab", "#a3c3c6", "#cfdfe1"]
+      },
+      "brand-ink": {
+        "role": "neutral",
+        "displayName": "Ink Teal",
+        "canonical": "#1D4145",
+        "tonalRamp": ["#0b1a1b", "#1d4145", "#2a5c67", "#406d72", "#5a8a8f", "#7ba7ab", "#a3c3c6", "#cfdfe1"]
+      },
+      "charcoal": {
+        "role": "neutral",
+        "displayName": "Charcoal Ink",
+        "canonical": "#36454F",
+        "tonalRamp": ["#1f282d", "#34424c", "#485d6a", "#5d7788", "#7791a2", "#95a9b7", "#b3c2cb", "#d2dae0"]
+      },
+      "pure-white": {
+        "role": "neutral",
+        "displayName": "Pure White",
+        "canonical": "#FFFFFF",
+        "tonalRamp": ["#252728", "#3d4142", "#565a5d", "#6e7477", "#888e91", "#a2a7a9", "#bdc0c2", "#d7d9da"]
+      }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Display", "purpose": "Hero and route h1 only." },
+      "headline": { "displayName": "Headline", "purpose": "SectionHeader h2 across every band." },
+      "title": { "displayName": "Title", "purpose": "Card, row and plate titles." },
+      "body": { "displayName": "Body", "purpose": "Running copy, feature lists, form copy." },
+      "label": { "displayName": "Label", "purpose": "Badges, eyebrows, micro-labels, metadata." },
+      "numeric": { "displayName": "Numeric", "purpose": "Service indices and statistics only." }
+    },
+    "shadows": [
+      { "name": "resting-panel", "value": "0 25px 50px -12px rgba(0,0,0,0.25)", "purpose": "Default elevation for frosted panels and the nav dropdown." },
+      { "name": "image-plate", "value": "0 20px 25px -5px rgba(0,0,0,0.1), 0 8px 10px -6px rgba(0,0,0,0.1)", "purpose": "Service photography frames." },
+      { "name": "interactive-control", "value": "0 10px 15px -3px rgba(0,0,0,0.1), 0 4px 6px -4px rgba(0,0,0,0.1)", "purpose": "Buttons at rest; deepens to resting-panel on hover." },
+      { "name": "light-control", "value": "0 1px 2px 0 rgba(0,0,0,0.05)", "purpose": "Scrolled navigation and inline controls." }
+    ],
+    "motion": [
+      { "name": "mount", "value": "700ms cubic-bezier(0.22, 0.61, 0.36, 1)", "purpose": "A block rises 24px into place when it enters the viewport." },
+      { "name": "plate-mount", "value": "700ms cubic-bezier(0.22, 0.61, 0.36, 1)", "purpose": "A panel rises 36px from 0.995 scale." },
+      { "name": "keyline", "value": "900ms cubic-bezier(0.16, 1, 0.3, 1)", "purpose": "A hairline draws itself from the left." },
+      { "name": "hover", "value": "300ms cubic-bezier(0.22, 0.61, 0.36, 1)", "purpose": "Fill, hairline, shadow and image scale." },
+      { "name": "status-pulse", "value": "2000ms cubic-bezier(0.4, 0, 0.6, 1)", "purpose": "The single looping animation, reserved for a live claim." }
+    ],
+    "breakpoints": [
+      { "name": "sm", "value": "640px" },
+      { "name": "md", "value": "768px" },
+      { "name": "lg", "value": "1024px" },
+      { "name": "xl", "value": "1280px" }
+    ]
+  },
+  "components": [
+    {
+      "name": "Solid Button",
+      "kind": "button",
+      "refersTo": "button-solid",
+      "description": "The one primary action: white ground, teal text, white hairline edge.",
+      "html": "<a href='/kontakt' class='ds-btn-solid'>Unverbindliches Angebot anfragen</a>",
+      "css": ".ds-btn-solid { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:14px 24px; border-radius:12px; border:1px solid #ffffff; background:#ffffff; color:#406d72; font-family:'Geist Sans',sans-serif; font-size:16px; font-weight:700; line-height:1.5; text-decoration:none; box-shadow:0 10px 15px -3px rgba(0,0,0,0.1); transition:background-color 300ms, box-shadow 300ms; } .ds-btn-solid:hover { background:rgba(255,255,255,0.9); box-shadow:0 20px 25px -5px rgba(0,0,0,0.1); } .ds-btn-solid:focus-visible { outline:2px solid #ffffff; outline-offset:3px; }"
+    },
+    {
+      "name": "Glass Button",
+      "kind": "button",
+      "refersTo": "button-glass",
+      "description": "Smoked ink glass with a white hairline; inverts to a white ground on hover.",
+      "html": "<a href='/leistungen' class='ds-btn-glass'>Leistungen ansehen</a>",
+      "css": ".ds-btn-glass { display:inline-flex; align-items:center; justify-content:center; gap:12px; padding:14px 24px; border-radius:12px; border:1px solid rgba(255,255,255,0.45); background:rgba(29,65,69,0.35); color:#ffffff; font-family:'Geist Sans',sans-serif; font-size:16px; font-weight:700; line-height:1.5; text-decoration:none; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:0 10px 15px -3px rgba(0,0,0,0.1); transition:background-color 300ms, color 300ms, box-shadow 300ms; } .ds-btn-glass:hover { background:#ffffff; color:#1d4145; box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); } .ds-btn-glass:focus-visible { outline:2px solid #ffffff; outline-offset:3px; }"
+    },
+    {
+      "name": "Frosted Panel",
+      "kind": "card",
+      "refersTo": "panel-frosted",
+      "description": "The only container: ink-tinted glass with a hairline, so body copy keeps 6:1 against it.",
+      "html": "<div class='ds-panel'><h3 class='ds-panel__title'>Unterhalts- &amp; Gebäudereinigung</h3><p class='ds-panel__body'>Regelmäßige Sauberkeit für Arbeitsplätze, Immobilien und Gemeinschaftsbereiche.</p></div>",
+      "css": ".ds-panel { position:relative; overflow:hidden; padding:40px; border-radius:24px; border:1px solid rgba(255,255,255,0.25); background:rgba(29,65,69,0.35); color:#ffffff; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); box-shadow:0 25px 50px -12px rgba(0,0,0,0.25); transition:background-color 700ms, border-color 700ms, transform 700ms; } .ds-panel:hover { background:rgba(29,65,69,0.45); border-color:rgba(255,255,255,0.45); transform:translateY(-6px); } .ds-panel__title { font-family:'Geist Sans',sans-serif; font-size:24px; font-weight:800; letter-spacing:-0.02em; line-height:1.2; } .ds-panel__body { font-family:'Geist Sans',sans-serif; font-size:16px; font-weight:500; line-height:1.625; color:rgba(255,255,255,0.9); }"
+    },
+    {
+      "name": "Glass Badge",
+      "kind": "chip",
+      "refersTo": "badge-glass",
+      "description": "Uppercase pill that sits above every section title and marks categories.",
+      "html": "<span class='ds-badge'>Unsere Leistungen</span>",
+      "css": ".ds-badge { display:inline-flex; align-items:center; gap:8px; padding:6px 16px; border-radius:9999px; border:1px solid rgba(255,255,255,0.25); background:rgba(29,65,69,0.4); color:#ffffff; font-family:'Geist Sans',sans-serif; font-size:12px; font-weight:800; line-height:1.2; letter-spacing:0.1em; text-transform:uppercase; -webkit-backdrop-filter:blur(12px); backdrop-filter:blur(12px); }"
+    },
+    {
+      "name": "Section Header",
+      "kind": "custom",
+      "refersTo": "panel-frosted",
+      "description": "Recurring band opener: badge, a hairline that draws itself, headline, description.",
+      "html": "<div class='ds-section-header'><span class='ds-badge'>Unsere Leistungen</span><span class='ds-section-header__rule'></span><h2 class='ds-section-header__title'>Unsere Reinigungsleistungen</h2></div>",
+      "css": ".ds-section-header { display:flex; flex-direction:column; align-items:flex-start; } .ds-section-header__rule { display:block; width:64px; height:1px; margin:24px 0; background:rgba(255,255,255,0.4); } .ds-section-header__title { font-family:'Geist Sans',sans-serif; font-size:clamp(1.875rem,3.4vw,3.25rem); font-weight:900; line-height:1.08; letter-spacing:-0.025em; color:#ffffff; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Deep Teal Workshop",
+    "overview": "The site is a workshop built out of one colour at three depths. The page ground is deep teal #2A5C67, the working field is #406D72, and the darkest tone #1D4145 closes the page and holds the hero photograph. Every panel in front of that field is smoked glass: ink-tinted, blurred and outlined with a single hairline, so it reads as a separate plane rather than a light patch.\n\nThe mood is calm competence. Confidence comes from weight and spacing, not from effects. Nothing pulses, nothing floats unmoored, and the only motion is a block settling into place once.",
+    "keyCharacteristics": [
+      "One hue, three depths: ink #1D4145, deep #2A5C67, field #406D72.",
+      "Panels are smoked ink glass (bg-brand-ink/35) with a border-white/25 hairline.",
+      "Text is white in four measured tiers; running copy on the field never drops below 90% white.",
+      "Hairlines separate every band and every panel; they carry the structure glass used to fake.",
+      "Motion is a mount: content rises into place once, hairlines draw themselves, reduced motion removes all of it."
+    ],
+    "rules": [
+      { "name": "The Depth Rule", "body": "A page reads as three planes: ground, field, panel. Every surface belongs to one of them, and the step between them is always a hairline.", "section": "colors" },
+      { "name": "The Measured-Tier Rule", "body": "Running copy on the field is text-white/90 (5.0:1). Copy on a smoked panel is text-white/90 (6.2:1). Small labels on a panel are text-white/75 (4.9:1). A tier that fails its contrast requirement is not used.", "section": "colors" },
+      { "name": "The Smoked-Glass Rule", "body": "Panels are ink-tinted, not white-tinted. A white panel raises the background under white text and pushes body copy below 4.5:1; a smoked panel keeps it above 6:1 and makes the panel itself visible against the field.", "section": "colors" },
+      { "name": "The Three-Weight Rule", "body": "Body 500, titles 800, headlines 900. Black never appears below 1.25rem except in the mono numerals.", "section": "typography" },
+      { "name": "The Label Rarity Rule", "body": "Uppercase labels are small, numerous and quiet. They never carry a sentence.", "section": "typography" },
+      { "name": "The Reduced-Motion Rule", "body": "The hidden state is scoped to html[data-motion=\"on\"], which an inline script only sets when the visitor has not asked for reduced motion. With JavaScript off, or with reduced motion requested, nothing is hidden.", "section": "elevation" }
+    ],
+    "dos": [
+      "Do keep every surface on one of the three planes: ground, field, panel.",
+      "Do separate planes with a hairline, never with a gradient seam.",
+      "Do measure text tiers against their actual background before shipping them.",
+      "Do give every band opener and every repeated item a Reveal, with a stagger.",
+      "Do keep running copy at text-white/90 on the field and on panels.",
+      "Do keep the client's brass logo untouched; it is the only warm point on the page.",
+      "Do show unconfirmed contact details as 'Auf Anfrage' and point to the form."
+    ],
+    "donts": [
+      "Don't use a white-tinted panel for body copy; it fails contrast against white text.",
+      "Don't put small text below text-white/90 on the raw field.",
+      "Don't add a second accent hue; the palette is teal, ink and white.",
+      "Don't add looping animation or scroll hijacking; motion is a mount.",
+      "Don't hide content behind an animation without the reduced-motion fallback.",
+      "Don't present an unconfirmed phone number, address or claim as real."
+    ]
+  }
+}

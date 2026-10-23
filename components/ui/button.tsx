@@ -1,5 +1,6 @@
 import React, { ReactNode } from "react";
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 
 interface ButtonProps {
   children: ReactNode;
@@ -39,13 +40,13 @@ export function Button({
 
   const variantStyles = {
     glass:
-      "backdrop-blur-md bg-white/15 border border-white/40 text-white hover:bg-white hover:text-brand-teal shadow-lg hover:shadow-2xl",
+      "backdrop-blur-md bg-brand-ink/35 border border-white/45 text-white hover:bg-white hover:text-brand-ink shadow-lg hover:shadow-2xl",
     "glass-scrolled":
       "backdrop-blur-md bg-charcoal/5 border border-charcoal text-charcoal hover:bg-charcoal hover:text-white shadow-sm hover:shadow-md",
     outline:
-      "border border-white/40 text-white hover:bg-white/10 hover:border-white",
+      "border border-white/60 text-white hover:bg-white/15 hover:border-white",
     solid:
-      "bg-white text-brand-teal hover:bg-white/90 shadow-lg hover:shadow-xl",
+      "bg-white text-brand-teal border border-white hover:bg-white/90 shadow-lg hover:shadow-xl",
     "link-arrow":
       "p-0 bg-transparent text-white hover:text-white/80 uppercase text-xs sm:text-sm tracking-wider font-bold gap-2",
   };
@@ -65,9 +66,10 @@ export function Button({
         <span>{children}</span>
       )}
       {withArrow && (
-        <span className="transition-transform duration-300 group-hover:translate-x-1 shrink-0">
-          →
-        </span>
+        <ArrowRight
+          className="h-4 w-4 shrink-0 transition-transform duration-300 group-hover:translate-x-1"
+          aria-hidden="true"
+        />
       )}
     </>
   );

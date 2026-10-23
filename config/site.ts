@@ -5,12 +5,12 @@ export const siteConfig: SiteConfig = {
   brandShort: "MK",
   tagline: "Sauberkeit & Werterhalt",
   description:
-    "Professionelle Reinigungslösungen für Gewerbe- und Privatkunden in Rottweil und Umgebung. Mit MK garantieren wir makellose Reinheit, Zuverlässigkeit und maßgeschneiderten Service auf höchstem Niveau.",
+    "MK Reinigung in Rottweil: Unterhalts- & Gebäudereinigung, Glas- & Fassadenreinigung sowie Grund- & Spezialreinigung für Gewerbe und Privatkunden. Jetzt unverbindlich anfragen.",
   contact: {
-    phone: "+491234567890",
-    phoneDisplay: "+49 (0) 123 4567890",
-    email: "info@mk-reinigung.de",
-    address: "Rottweil und Umgebung",
+    phone: "+491715137159",
+    phoneDisplay: "+49 171 5137159",
+    email: "info@mkreinigungrottwei.com",
+    address: "Neckarstraße 02, 78628 Rottweil",
     city: "Rottweil",
     region: "Baden-Württemberg",
   },

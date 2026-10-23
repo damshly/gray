@@ -12,7 +12,7 @@ export default function WhyUs() {
     >
       {/* 🌊 لون الخلفية المتناسق مع باقي الأقسام */}
       <div
-        className="absolute inset-0 pointer-events-none -z-10 bg-[#406D72]"
+        className="absolute inset-0 pointer-events-none -z-10 bg-brand-ink"
       />
 
       {/* Floating Background Stickers and Radial Grid */}

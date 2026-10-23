@@ -23,9 +23,6 @@ export default function ServiceCard({ service }: ServiceCardProps) {
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white/90">
               {service.category}
             </span>
-            <span className="font-mono text-xl sm:text-2xl font-black text-white/50 group-hover:text-white transition-colors duration-300">
-              {service.number}
-            </span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">
@@ -33,11 +30,13 @@ export default function ServiceCard({ service }: ServiceCardProps) {
           </h3>
 
           <p className="text-white/85 text-sm sm:text-base leading-relaxed font-normal">
-            {service.description}
+            {service.subtitle}
           </p>
 
           {/* استدعاء مكون المميزات المفصول */}
-          <ServiceFeatures features={service.features} />
+          <ServiceFeatures
+            features={service.subServices.map((sub) => sub.title)}
+          />
 
           {/* استدعاء مكون الزر المفصول */}
           <ServiceActionLink />
@@ -54,7 +53,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
           alt={service.imageAlt}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover object-[center_-19px] transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#406D72]/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
       </div>
