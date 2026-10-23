@@ -1,108 +1,127 @@
-"use client";
+'use client';
 
-import React, { useEffect, useRef } from "react";
-import Link from "next/link";
-import { ChevronRight, ArrowRight } from "lucide-react";
-import { NavSubGroup } from "@/types";
-import { ShineEffect } from "@/components/ui/shine-effect";
+import { useEffect, useRef } from 'react';
+import Link from 'next/link';
+import { ChevronRight, ArrowRight } from 'lucide-react';
+import { NavSubGroup } from '@/types';
 
 interface NavDropdownProps {
+  id: string;
+  labelledBy: string;
   groups: NavSubGroup[];
   isOpen: boolean;
   onClose: () => void;
+  containerRef: React.RefObject<HTMLDivElement | null>;
 }
 
-export function NavDropdown({ groups, isOpen, onClose }: NavDropdownProps) {
-  const ref = useRef<HTMLDivElement>(null);
+export function NavDropdown({
+  id,
+  labelledBy,
+  groups,
+  isOpen,
+  onClose,
+  containerRef,
+}: NavDropdownProps) {
+  const panelRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     if (!isOpen) return;
-    function handleClickOutside(e: MouseEvent) {
-      if (ref.current && !ref.current.contains(e.target as Node)) {
+
+    const handlePointerDown = (event: PointerEvent) => {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        containerRef.current &&
+        !containerRef.current.contains(target)
+      ) {
         onClose();
       }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    return () => document.removeEventListener('pointerdown', handlePointerDown);
+  }, [containerRef, isOpen, onClose]);
+
+  useEffect(() => {
+    if (isOpen && document.activeElement?.id === labelledBy) {
+      panelRef.current?.querySelector<HTMLElement>('a')?.focus({ preventScroll: true });
     }
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, [isOpen, onClose]);
+  }, [isOpen, labelledBy]);
 
   if (!isOpen) return null;
 
   return (
     <div
-      ref={ref}
-      className="absolute top-full left-1/2 -translate-x-1/2 mt-3 w-[min(92vw,820px)] z-50
-                 animate-in fade-in slide-in-from-top-2 duration-200"
+      ref={panelRef}
+      id={id}
+      aria-labelledby={labelledBy}
+      className="absolute top-full left-1/2 -translate-x-1/2 pt-3 w-[min(92vw,820px)] max-h-[min(75vh,680px)] overflow-y-auto z-50 animate-in fade-in slide-in-from-top-2 duration-200"
     >
-      {/* Panel */}
-      <div className="relative group overflow-hidden rounded-3xl border border-white/25 bg-brand-ink/55 backdrop-blur-2xl shadow-2xl">
-        <ShineEffect intensity="subtle" />
+      <div className="overflow-hidden rounded-2xl border border-white/15 bg-brand-ink shadow-xl shadow-black/20">
+        <div className="h-0.5 bg-white/40" aria-hidden="true" />
 
-        {/* Top accent line */}
-        <div className="h-[2px] bg-gradient-to-r from-transparent via-white/60 to-transparent" />
-
-        {/* Header */}
-        <div className="px-6 pt-5 pb-3 border-b border-white/15">
-          <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
+        <div className="px-5 sm:px-6 pt-5 pb-3 border-b border-white/15">
+          <p className="text-xs font-bold uppercase tracking-[0.16em] text-white/80">
             Unsere Leistungen
           </p>
         </div>
 
-        {/* Groups Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/10 p-2">
+        <div className="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-white/15 p-2">
           {groups.map((group) => (
-            <div key={group.title} className="flex flex-col gap-0.5 p-3">
-              {/* Group heading (links to parent service) */}
+            <div key={group.title} className="flex min-w-0 flex-col gap-0.5 p-2 sm:p-3">
               <Link
-                href={group.items[0]?.href ?? "#"}
+                href={group.items[0]?.href ?? '/leistungen'}
                 onClick={onClose}
-                className="group/head flex items-center justify-between px-3 py-2.5 rounded-xl
-                           text-sm font-extrabold text-white tracking-tight
-                           hover:bg-white/10 transition-all duration-200 mb-1"
+                className="group/head flex items-start justify-between gap-2 px-3 py-2.5 rounded-lg text-sm font-bold leading-snug text-white hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors mb-1"
               >
                 <span>{group.title}</span>
-                <ArrowRight className="w-3.5 h-3.5 text-white/50 group-hover/head:text-white group-hover/head:translate-x-0.5 transition-all duration-200" />
+                <ArrowRight
+                  aria-hidden="true"
+                  className="w-3.5 h-3.5 mt-0.5 text-white/60 group-hover/head:text-white shrink-0 transition-colors"
+                />
               </Link>
 
-              {/* Sub-items (skip the first "Alle:" item) */}
               {group.items.slice(1).map((item) => (
                 <Link
                   key={item.href}
                   href={item.href}
                   onClick={onClose}
-                  className="group/item flex items-start gap-3 px-3 py-2 rounded-xl
-                             hover:bg-white/10 transition-all duration-200"
+                  className="group/item flex items-start gap-2.5 px-3 py-2 rounded-lg hover:bg-white/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white transition-colors"
                 >
-                  <ChevronRight className="w-3.5 h-3.5 text-white/40 group-hover/item:text-white mt-0.5 shrink-0 transition-colors duration-200" />
-                  <div className="flex flex-col gap-0.5 min-w-0">
-                    <span className="text-sm font-semibold leading-snug text-white/95 group-hover/item:text-white">
+                  <ChevronRight
+                    aria-hidden="true"
+                    className="w-3.5 h-3.5 text-white/50 group-hover/item:text-white mt-0.5 shrink-0 transition-colors"
+                  />
+                  <span className="flex min-w-0 flex-col gap-0.5">
+                    <span className="text-sm font-semibold leading-snug text-white group-hover/item:text-white">
                       {item.name}
                     </span>
                     {item.description && (
-                      <span className="line-clamp-2 text-xs leading-relaxed text-white/85 group-hover/item:text-white/80">
+                      <span className="line-clamp-2 text-xs leading-relaxed text-white/75">
                         {item.description}
                       </span>
                     )}
-                  </div>
+                  </span>
                 </Link>
               ))}
             </div>
           ))}
         </div>
 
-        {/* Footer CTA */}
-        <div className="border-t border-white/15 px-5 py-3 flex items-center justify-between">
-          <span className="text-xs text-white/85 font-medium">
-            Professionelle Reinigung in Rottweil & Umgebung
+        <div className="border-t border-white/15 px-5 py-3 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <span className="text-xs text-white/75 font-medium">
+            Professionelle Reinigung in Rottweil &amp; Umgebung
           </span>
           <Link
             href="/leistungen"
             onClick={onClose}
-            className="group/all inline-flex items-center gap-1.5 text-xs font-bold text-white/80
-                       hover:text-white transition-colors duration-200"
+            className="group/all inline-flex w-fit items-center gap-1.5 rounded-md text-sm font-bold text-white underline-offset-4 hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
           >
             <span>Alle Leistungen</span>
-            <ArrowRight className="w-3 h-3 group-hover/all:translate-x-0.5 transition-transform duration-200" />
+            <ArrowRight
+              aria-hidden="true"
+              className="w-3.5 h-3.5 group-hover/all:translate-x-0.5 transition-transform"
+            />
           </Link>
         </div>
       </div>
