@@ -96,11 +96,6 @@ export function NavDropdown({
                     <span className="text-sm font-semibold leading-snug text-white group-hover/item:text-white">
                       {item.name}
                     </span>
-                    {item.description && (
-                      <span className="line-clamp-2 text-xs leading-relaxed text-white/75">
-                        {item.description}
-                      </span>
-                    )}
                   </span>
                 </Link>
               ))}
