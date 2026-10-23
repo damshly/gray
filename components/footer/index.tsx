@@ -117,7 +117,9 @@ export default function Footer() {
                   <span className="text-[12px] uppercase tracking-wider text-white/75 font-bold">
                     Telefon
                   </span>
-                  <span className="text-xs sm:text-sm font-bold">Auf Anfrage</span>
+                  <a href={`tel:${siteConfig.contact.phone}`} className="text-xs sm:text-sm font-bold underline-offset-4 hover:underline">
+                    {siteConfig.contact.phoneDisplay}
+                  </a>
                 </div>
               </div>
 
@@ -129,9 +131,9 @@ export default function Footer() {
                   <span className="text-[12px] uppercase tracking-wider text-white/75 font-bold">
                     E-Mail
                   </span>
-                  <span className="text-xs sm:text-sm font-bold">
-                    Über das Kontaktformular
-                  </span>
+                  <a href={`mailto:${siteConfig.contact.email}`} className="break-all text-xs sm:text-sm font-bold underline-offset-4 hover:underline">
+                    {siteConfig.contact.email}
+                  </a>
                 </div>
               </div>
 

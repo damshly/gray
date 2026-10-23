@@ -34,26 +34,26 @@ export const metadata: Metadata = {
 const mapSrc =
   "https://www.openstreetmap.org/export/embed.html?bbox=8.55%2C48.12%2C8.70%2C48.21&layer=mapnik&marker=48.167%2C8.627";
 
-// Sobald Telefonnummer, E-Mail-Adresse und Geschäftsadresse vom Kunden
-// bestätigt sind, werden hier die echten Werte eingetragen.
 const contactRows = [
   {
     icon: MapPin,
     label: "Adresse",
-    value: "Rottweil und Umgebung",
-    hint: "Genaue Geschäftsadresse auf Anfrage",
+    value: siteConfig.contact.address,
+    hint: "78628 Rottweil",
   },
   {
     icon: Phone,
     label: "Telefon",
-    value: "Auf Anfrage",
-    hint: "Direkte Nummer wird ergänzt",
+    value: siteConfig.contact.phoneDisplay,
+    hint: "Direkt erreichbar",
+    href: `tel:${siteConfig.contact.phone}`,
   },
   {
     icon: Mail,
     label: "E-Mail",
-    value: "Kontaktformular",
-    hint: "Direkte Adresse wird ergänzt",
+    value: siteConfig.contact.email,
+    hint: "Schreiben Sie uns direkt",
+    href: `mailto:${siteConfig.contact.email}`,
   },
   {
     icon: Clock,
@@ -167,7 +167,7 @@ export default function KontaktPage() {
       </section>
 
       {/* Band 2 — the section field carries address and map. */}
-      <section className="relative bg-brand-teal">
+      <section className="relative bg-brand-ink">
         <FloatingDecorations gridOpacity="opacity-10" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
           <Reveal
@@ -204,7 +204,7 @@ export default function KontaktPage() {
                   </p>
 
                   <div className="mt-6 divide-y divide-white/15 border-y border-white/15">
-                    {contactRows.map(({ icon: Icon, label, value, hint }, index) => (
+                    {contactRows.map(({ icon: Icon, label, value, hint, href }, index) => (
                       <Reveal
                         key={label}
                         as="div"
@@ -222,7 +222,11 @@ export default function KontaktPage() {
                             {label}
                           </p>
                           <p className="mt-1 text-sm font-bold leading-snug text-white">
-                            {value}
+                            {href ? (
+                              <a href={href} className="break-words underline-offset-4 hover:underline focus-visible:underline">
+                                {value}
+                              </a>
+                            ) : value}
                           </p>
                           <p className="mt-0.5 text-xs font-medium leading-relaxed text-white/90">
                             {hint}
@@ -231,11 +235,6 @@ export default function KontaktPage() {
                       </Reveal>
                     ))}
                   </div>
-
-                  <p className="mt-5 text-xs font-medium leading-relaxed text-white/90">
-                    Telefonnummer, E-Mail-Adresse und Geschäftsadresse ergänzen
-                    wir, sobald die Angaben freigegeben sind.
-                  </p>
 
                   <Reveal delay={480}>
                     <Button
