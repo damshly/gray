@@ -174,7 +174,7 @@ export default async function ServicePage({ params }: Props) {
       </section>
 
       {/* Band 2 — the section field carries the content. */}
-      <section className="relative bg-brand-teal">
+      <section className="relative bg-brand-ink">
         <FloatingDecorations gridOpacity="opacity-10" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
           <section id="leistungen" className="scroll-mt-28">
@@ -204,36 +204,47 @@ export default async function ServicePage({ params }: Props) {
                   <GlassCard
                     withShine
                     withSparkle={false}
-                    className="flex h-full flex-col p-6"
+                    className="flex h-full flex-col overflow-hidden p-0"
                     contentClassName="flex flex-1 flex-col"
                   >
-                    <div className="flex items-center justify-between gap-4 border-b border-white/20 pb-3">
-                      <ArrowRight
-                        className="h-4 w-4 text-white/90"
-                        aria-hidden="true"
+                    <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/20">
+                      <Image
+                        src={sub.imageSrc}
+                        alt={sub.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
                       />
+                      <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/55 via-transparent to-transparent" />
                     </div>
+                    <div className="flex flex-1 flex-col p-6">
+                      <div className="flex items-center justify-between gap-4 border-b border-white/20 pb-3">
+                        <ArrowRight
+                          className="h-4 w-4 text-white/90"
+                          aria-hidden="true"
+                        />
+                      </div>
 
-                    <h3 className="mt-4 text-lg font-extrabold leading-snug tracking-tight text-white">
-                      {sub.title}
-                    </h3>
+                      <h3 className="mt-4 text-lg font-extrabold leading-snug tracking-tight text-white">
+                        {sub.title}
+                      </h3>
 
-                    <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-white/90">
-                      {sub.shortDesc}
-                    </p>
+                      <p className="mt-3 flex-1 text-sm font-medium leading-relaxed text-white/90">
+                        {sub.shortDesc}
+                      </p>
 
-                    <Link
-                      href={`/leistungen/${service.slug}/${sub.slug}`}
-                      className="group mt-5 inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:text-white/80"
-                    >
-                      <span className="border-b border-white pb-0.5 group-hover:border-white/60">
-                        Teilleistung ansehen
-                      </span>
-                      <ArrowRight
-                        className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
-                        aria-hidden="true"
-                      />
-                    </Link>
+                      <Link
+                        href={`/leistungen/${service.slug}/${sub.slug}`}
+                        className="group mt-5 inline-flex min-h-11 items-center gap-2 text-xs font-bold uppercase tracking-wider text-white transition-colors hover:text-white/80"
+                      >
+                        <span className="border-b border-white pb-0.5 group-hover:border-white/60">
+                          Teilleistung ansehen
+                        </span>
+                        <ArrowRight
+                          className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-1"
+                          aria-hidden="true"
+                        />
+                      </Link>                    </div>
                   </GlassCard>
                 </Reveal>
               ))}
