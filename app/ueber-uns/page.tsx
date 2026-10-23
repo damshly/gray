@@ -149,7 +149,7 @@ export default function UeberUnsPage() {
               <Reveal variant="plate" delay={220}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/25 shadow-2xl lg:aspect-[4/5]">
                   <Image
-                    src="/about-team.jpg"
+                    src="/about-team.png"
                     alt="Reinigungskraft bei der Bodenreinigung in einem modernen Bürogebäude"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
@@ -181,64 +181,56 @@ export default function UeberUnsPage() {
       </section>
 
       {/* Band 2 — the section field. */}
-      <section className="relative bg-brand-teal">
+      <section className="relative bg-brand-ink">
         <FloatingDecorations gridOpacity="opacity-10" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
-          <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
-            <div className="lg:col-span-4">
-              <div>
-                <Reveal as="div" delay={0} className="flex items-center gap-3">
-                  <span className="font-mono text-sm font-black text-white/90">
-                    01
-                  </span>
-                  <Rule tone="strong" width="w-10" delay={80} />
-                  <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
-                    Unser Anspruch
-                  </span>
-                </Reveal>
+          <div className="grid gap-6 lg:grid-cols-12 lg:items-end lg:gap-12">
+            <div className="lg:col-span-7">
+              <Reveal as="div" delay={0} className="flex items-center gap-3">
+                <Rule tone="strong" width="w-10" delay={80} />
+                <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
+                  Unser Anspruch
+                </span>
+              </Reveal>
 
-                <Reveal
-                  as="h2"
-                  delay={120}
-                  className="mt-5 text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
-                >
-                  Eine Reinigung muss im Alltag funktionieren
-                </Reveal>
+              <Reveal
+                as="h2"
+                delay={120}
+                className="mt-5 max-w-3xl text-3xl font-black leading-tight tracking-tight text-white sm:text-4xl lg:text-5xl"
+              >
+                Eine Reinigung muss im Alltag funktionieren
+              </Reveal>
+            </div>
 
-                <div className="mt-5 flex flex-col gap-4 text-sm font-medium leading-relaxed text-white/90 sm:text-base">
-                  <Reveal as="p" delay={120}>
-                    Wir arbeiten für Gewerbe- und Privatkunden in Rottweil und
-                    Umgebung und übernehmen sowohl regelmäßige Reinigungen als
-                    auch einzelne intensive Reinigungsarbeiten.
-                  </Reveal>
-                  <Reveal
-                    as="p"
-                    delay={200}
-                    className="border-l-2 border-white/50 pl-4 font-bold text-white"
-                  >
-                    Gründlich und passend zu Ihren Räumlichkeiten.
-                  </Reveal>
+            <div className="flex flex-col gap-4 text-sm font-medium leading-relaxed text-white/90 sm:text-base lg:col-span-5">
+              <Reveal as="p" delay={120}>
+                Wir arbeiten für Gewerbe- und Privatkunden in Rottweil und
+                Umgebung und übernehmen sowohl regelmäßige Reinigungen als
+                auch einzelne intensive Reinigungsarbeiten.
+              </Reveal>
+              <Reveal
+                as="p"
+                delay={200}
+                className="border-l-2 border-white/50 pl-4 font-bold text-white"
+              >
+                Gründlich und passend zu Ihren Räumlichkeiten.
+              </Reveal>
+            </div>
+          </div>
+
+          <div className="mt-8 grid gap-4 sm:grid-cols-3">
+            {principles.map((principle, index) => (
+              <Reveal key={principle.title} delay={100 + index * 110}>
+                <div className="flex flex-col rounded-2xl border border-white/20 bg-brand-ink/25 p-5 shadow-lg backdrop-blur-md">
+                  <h3 className="text-base font-extrabold leading-snug tracking-tight text-white">
+                    {principle.title}
+                  </h3>
+                  <p className="mt-2 text-sm font-medium leading-relaxed text-white/90">
+                    {principle.description}
+                  </p>
                 </div>
-              </div>
-            </div>
-
-            <div className="grid gap-4 sm:grid-cols-3 lg:col-span-8">
-              {principles.map((principle, index) => (
-                <Reveal key={principle.title} delay={100 + index * 110} className="h-full">
-                  <div className="flex h-full flex-col rounded-2xl border border-white/20 bg-brand-ink/25 p-5 shadow-lg backdrop-blur-md">
-                    <span className="font-mono text-xs font-black tracking-wider text-white/90">
-                      {String(index + 1).padStart(2, "0")}
-                    </span>
-                    <h3 className="mt-4 text-base font-extrabold leading-snug tracking-tight text-white">
-                      {principle.title}
-                    </h3>
-                    <p className="mt-2 text-sm font-medium leading-relaxed text-white/90">
-                      {principle.description}
-                    </p>
-                  </div>
-                </Reveal>
-              ))}
-            </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </section>
@@ -254,9 +246,6 @@ export default function UeberUnsPage() {
           >
             <div>
               <div className="flex items-center gap-3">
-                <span className="font-mono text-sm font-black text-white/90">
-                  02
-                </span>
                 <Rule tone="strong" width="w-10" delay={80} />
                 <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                   Zusammenarbeit
@@ -275,9 +264,6 @@ export default function UeberUnsPage() {
             {values.map((value, index) => (
               <Reveal key={value.title} delay={100 + index * 90} className="h-full">
                 <div className="group flex h-full flex-col rounded-2xl border border-white/20 bg-brand-ink/25 p-6 shadow-lg backdrop-blur-md transition-colors duration-300 hover:border-white/40 hover:bg-brand-ink/35">
-                  <span className="font-mono text-xs font-black tracking-wider text-white/90">
-                    {String(index + 1).padStart(2, "0")}
-                  </span>
                   <h3 className="mt-4 text-lg font-extrabold leading-snug tracking-tight text-white">
                     {value.title}
                   </h3>
@@ -292,16 +278,13 @@ export default function UeberUnsPage() {
       </section>
 
       {/* Band 4 — back to the section field. */}
-      <section className="relative border-t border-white/15 bg-brand-teal">
+      <section className="relative border-t border-white/15 bg-brand-ink">
         <FloatingDecorations gridOpacity="opacity-10" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-16 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
           <div className="grid items-center gap-10 lg:grid-cols-12 lg:gap-12">
             <div className="lg:col-span-7">
               <Reveal as="div" delay={0}>
                 <div className="flex items-center gap-3">
-                  <span className="font-mono text-sm font-black text-white/90">
-                    03
-                  </span>
                   <Rule tone="strong" width="w-10" delay={80} />
                   <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                     Region

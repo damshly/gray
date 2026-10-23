@@ -11,7 +11,6 @@ export const servicesData: ServiceItem[] = [
   {
     id: "unterhalt",
     slug: "unterhalts-gebaeudereinigung",
-    number: "01",
     category: "Unterhalt & Gebäude",
     title: "Unterhalts- & Gebäudereinigung",
     subtitle:
@@ -368,7 +367,6 @@ export const servicesData: ServiceItem[] = [
   {
     id: "glas",
     slug: "glas-fassadenreinigung",
-    number: "02",
     category: "Glas & Fassade",
     title: "Glas- & Fassadenreinigung",
     subtitle:
@@ -692,7 +690,6 @@ export const servicesData: ServiceItem[] = [
   {
     id: "grund",
     slug: "grund-spezialreinigung",
-    number: "03",
     category: "Grund & Spezial",
     title: "Grund- & Spezialreinigung",
     subtitle: "Wenn eine normale Reinigung nicht mehr ausreicht.",

@@ -22,10 +22,7 @@ export default function Values() {
         <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3 lg:gap-8">
           {valuesData.map((value, index) => (
             <Reveal as="div" key={value.id} delay={index * 110} className="h-full">
-              <ValueCard
-                value={value}
-                number={`0${index + 1}`}
-              />
+              <ValueCard value={value} />
             </Reveal>
           ))}
         </div>

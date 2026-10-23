@@ -107,8 +107,8 @@ export default function LeistungenPage() {
         </div>
       </section>
 
-      {/* Band 2 — the section field, one step lighter than the ground. */}
-      <section className="relative bg-brand-teal">
+      {/* Band 2 — darker contrast test for long-form service content. */}
+      <section className="relative bg-brand-ink">
         <FloatingDecorations gridOpacity="opacity-10" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
           <nav
@@ -127,7 +127,7 @@ export default function LeistungenPage() {
               >
                 <Link
                   href={`#${service.slug}`}
-                  className="group flex h-full flex-col gap-3 py-6 transition-colors hover:bg-brand-ink/25 sm:px-6"
+                  className="group flex h-full flex-col gap-3 py-6 transition-colors hover:bg-white/5 sm:px-6"
                 >
                   <span className="flex items-center justify-between gap-4">
                     <ArrowUpRight
@@ -215,7 +215,7 @@ export default function LeistungenPage() {
                         <Reveal key={sub.id} delay={100}>
                           <Link
                             href={`/leistungen/${service.slug}/${sub.slug}`}
-                            className="group grid h-full grid-cols-[auto_1fr_auto] items-start gap-4 rounded-2xl border border-white/20 bg-brand-ink/25 p-5 transition-colors hover:border-white/40 hover:bg-brand-ink/35 sm:gap-6 sm:p-6"
+                            className="group grid h-full grid-cols-[auto_1fr_auto] items-start gap-4 rounded-2xl border border-white/20 bg-brand-deep/55 p-5 transition-colors hover:border-white/40 hover:bg-brand-deep/75 sm:gap-6 sm:p-6"
                           >
                             <div className="min-w-0">
                               <h4 className="text-lg font-extrabold leading-snug tracking-tight text-white transition-transform duration-300 group-hover:translate-x-1 sm:text-xl">

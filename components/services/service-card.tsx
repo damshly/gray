@@ -23,9 +23,6 @@ export default function ServiceCard({ service }: ServiceCardProps) {
             <span className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white/90">
               {service.category}
             </span>
-            <span className="font-mono text-xl sm:text-2xl font-black text-white/50 group-hover:text-white transition-colors duration-300">
-              {service.number}
-            </span>
           </div>
 
           <h3 className="text-2xl sm:text-3xl font-extrabold text-white tracking-tight">

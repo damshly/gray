@@ -70,9 +70,10 @@ export default function Navbar() {
           <Image
             src={isScrolled ? "/logo2.png" : "/logo.png"}
             alt={siteConfig.name}
-            width={160}
-            height={50}
-            className={`h-12 sm:h-14 w-auto object-contain transition-all duration-300 group-hover:scale-[1.02] ${
+            width={220}
+            height={94}
+            sizes="(max-width: 640px) 176px, 220px"
+            className={`h-14 sm:h-[4.5rem] lg:h-20 w-auto max-w-[176px] sm:max-w-[200px] lg:max-w-[220px] object-contain transition-all duration-300 group-hover:scale-[1.02] ${
               !isScrolled ? "drop-shadow-md" : ""
             }`}
             priority

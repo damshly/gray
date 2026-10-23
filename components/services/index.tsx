@@ -57,9 +57,6 @@ export default function Services() {
                     className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/70 via-brand-teal/10 to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-black/40 px-3 py-1 font-mono text-sm font-black text-white backdrop-blur-md">
-                    {leadService.number}
-                  </span>
                 </div>
               </div>
 
@@ -131,9 +128,6 @@ export default function Services() {
                     className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/70 via-brand-teal/10 to-transparent" />
-                  <span className="absolute left-4 top-4 rounded-full border border-white/40 bg-black/40 px-3 py-1 font-mono text-sm font-black text-white backdrop-blur-md">
-                    {service.number}
-                  </span>
                 </div>
 
                 <div className="flex flex-1 flex-col gap-5 p-6 sm:p-7">

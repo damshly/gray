@@ -12,7 +12,7 @@ export default function Process() {
       id="ablauf"
       className="relative z-20 w-full overflow-hidden border-t border-white/15 pt-24 pb-24 text-white sm:pb-32 lg:pb-36"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-brand-teal" />
+      <div className="pointer-events-none absolute inset-0 -z-10 bg-brand-ink" />
 
       <FloatingDecorations showRadialGrid={false} />
 

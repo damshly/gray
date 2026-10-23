@@ -59,7 +59,6 @@ export interface SubService {
 export interface ServiceItem {
   id: string;
   slug: string;
-  number: string;
   category: string;
   title: string;
   subtitle: string;
@@ -96,7 +95,6 @@ export interface TrustPoint {
 
 export interface HomeServiceItem {
   id: string;
-  number: string;
   title: string;
   description: string;
   items: string[];

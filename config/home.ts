@@ -36,7 +36,6 @@ export const trustPoints: TrustPoint[] = [
 export const homeServices: HomeServiceItem[] = [
   {
     id: "unterhalt",
-    number: "01",
     title: "Unterhalts- & Gebäudereinigung",
     description:
       "Regelmäßige Sauberkeit für Arbeitsplätze, Immobilien und Gemeinschaftsbereiche. Wir stimmen Bereiche, Aufgaben und Reinigungsintervalle auf Ihr Objekt ab.",
@@ -52,7 +51,6 @@ export const homeServices: HomeServiceItem[] = [
   },
   {
     id: "glas",
-    number: "02",
     title: "Glas- & Fassadenreinigung",
     description:
       "Klare Sicht und ein gepflegtes Erscheinungsbild für Ihre Immobilie. Wir stimmen die Reinigung auf die vorhandenen Flächen, deren Zugänglichkeit und Ihren Bedarf ab.",
@@ -68,7 +66,6 @@ export const homeServices: HomeServiceItem[] = [
   },
   {
     id: "grund",
-    number: "03",
     title: "Grund- & Spezialreinigung",
     description:
       "Wenn eine normale Reinigung nicht mehr ausreicht: intensive Reinigung nach Bau- und Renovierungsarbeiten oder bei stark beanspruchten Flächen.",

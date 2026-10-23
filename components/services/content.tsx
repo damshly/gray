@@ -17,17 +17,14 @@ interface ServiceSectionsProps {
 export function ServiceSections({ sections }: ServiceSectionsProps) {
   return (
     <div className="flex flex-col">
-      {sections.map((section, index) => (
+      {sections.map((section) => (
         <section
           key={section.id}
           id={section.id}
           className="scroll-mt-28 border-t border-white/15 py-10 first:border-t-0 first:pt-0 sm:py-12"
         >
           <div className="grid gap-6 lg:grid-cols-[minmax(0,0.9fr)_minmax(0,1.35fr)] lg:gap-12">
-            <Reveal as="div" delay={0} className="flex items-start gap-4">
-              <span className="mt-0.5 font-mono text-sm font-black text-white/90">
-                {String(index + 1).padStart(2, "0")}
-              </span>
+            <Reveal as="div" delay={0}>
               <h2 className="text-xl font-extrabold leading-snug tracking-tight text-white sm:text-2xl">
                 {section.title}
               </h2>
@@ -164,12 +161,7 @@ function FaqRow({ faq, index }: FaqRowProps) {
           onClick={() => setOpen((value) => !value)}
           className="flex w-full items-start justify-between gap-5 text-left text-sm font-bold leading-snug text-white transition-colors hover:text-white/90 sm:text-base"
         >
-          <span>
-            <span className="mr-3 font-mono text-xs font-black text-white/90">
-              {String(index + 1).padStart(2, "0")}
-            </span>
-            {faq.question}
-          </span>
+          <span>{faq.question}</span>
           <ChevronDown
             className={`mt-0.5 h-4 w-4 shrink-0 text-white/90 transition-transform duration-300 ${
               open ? "rotate-180" : ""

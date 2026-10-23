@@ -47,7 +47,7 @@ export default function DatenschutzPage() {
       </section>
 
       {/* Band 2 — the section field carries the content. */}
-      <section className="relative bg-brand-teal">
+      <section className="relative bg-brand-ink">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-[radial-gradient(#FFFFFF_1px,transparent_1px)] [background-size:28px_28px] opacity-10"

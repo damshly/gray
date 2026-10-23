@@ -184,9 +184,6 @@ export default async function SubServicePage({ params }: Props) {
 
                   <div className="mt-4 flex items-start justify-between gap-4">
                     <div>
-                      <p className="font-mono text-sm font-black tracking-wider text-white/90">
-                        {service.number}
-                      </p>
                       <h2 className="mt-2 text-xl font-extrabold leading-snug tracking-tight text-white">
                         {service.title}
                       </h2>
@@ -245,7 +242,7 @@ export default async function SubServicePage({ params }: Props) {
       </section>
 
       {/* Band 2 — the section field carries the content. */}
-      <section className="relative bg-brand-teal">
+      <section className="relative bg-brand-ink">
         <FloatingDecorations gridOpacity="opacity-10" />
         <div className="relative z-10 mx-auto max-w-7xl px-6 py-14 sm:px-12 sm:py-20 lg:px-20 lg:py-24">
           <div className="grid gap-10 lg:grid-cols-12 lg:gap-12">
