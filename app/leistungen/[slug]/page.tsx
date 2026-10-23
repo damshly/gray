@@ -153,7 +153,7 @@ export default async function ServicePage({ params }: Props) {
                     alt={service.imageAlt}
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-center"
+                    className="object-cover object-[center_-19px]"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/15 to-transparent" />
@@ -213,7 +213,7 @@ export default async function ServicePage({ params }: Props) {
                         alt={sub.imageAlt}
                         fill
                         sizes="(max-width: 768px) 100vw, (max-width: 1024px) 50vw, 33vw"
-                        className="object-cover object-center transition-transform duration-700 ease-out hover:scale-105"
+                        className="object-cover object-[center_-19px] transition-transform duration-700 ease-out hover:scale-105"
                       />
                       <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/55 via-transparent to-transparent" />
                     </div>

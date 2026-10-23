@@ -153,7 +153,7 @@ export default function UeberUnsPage() {
                     alt="Reinigungskraft bei der Bodenreinigung in einem modernen Bürogebäude"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"
-                    className="object-cover object-center"
+                    className="object-cover object-top"
                     priority
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/70 via-transparent to-transparent" />

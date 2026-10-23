@@ -42,11 +42,11 @@ export default function About() {
         <Reveal as="div" variant="plate" delay={160} className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/30 shadow-2xl lg:aspect-[4/5]">
             <Image
-              src="/about-team.jpg"
+              src="/about-team.png"
               alt="Reinigungskraft bei der Bodenreinigung in einem modernen Bürogebäude"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"
-              className="object-cover object-center"
+              className="object-cover object-top"
             />
             <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/70 via-transparent to-transparent" />
           </div>

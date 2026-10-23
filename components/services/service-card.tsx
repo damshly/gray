@@ -53,7 +53,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
           alt={service.imageAlt}
           fill
           sizes="(max-width: 1024px) 100vw, 50vw"
-          className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+          className="object-cover object-[center_-19px] transition-transform duration-700 ease-out group-hover:scale-105"
         />
         <div className="absolute inset-0 bg-gradient-to-t from-[#406D72]/50 via-transparent to-transparent opacity-60 group-hover:opacity-30 transition-opacity duration-500" />
       </div>
