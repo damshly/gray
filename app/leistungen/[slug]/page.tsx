@@ -99,9 +99,6 @@ export default async function ServicePage({ params }: Props) {
                   <Badge variant="glass" size="md">
                     {service.category}
                   </Badge>
-                  <span className="font-mono text-sm font-black tracking-widest text-white/90">
-                    {service.number}
-                  </span>
                 </div>
               </Reveal>
 
@@ -162,14 +159,9 @@ export default async function ServicePage({ params }: Props) {
                   <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/90 via-brand-ink/15 to-transparent" />
 
                   <div className="absolute inset-x-5 bottom-5 flex items-end justify-between gap-4">
-                    <div>
-                      <p className="text-[10px] font-extrabold uppercase tracking-widest text-white/75">
-                        Hauptleistung
-                      </p>
-                      <p className="mt-1 font-mono text-3xl font-black leading-none text-white">
-                        {service.number}
-                      </p>
-                    </div>
+                    <p className="text-[10px] font-extrabold uppercase tracking-widest text-white/75">
+                      Hauptleistung
+                    </p>
                     <p className="max-w-[11rem] text-right text-xs font-bold leading-snug text-white/90">
                       {service.subServices.length} Teilleistungen
                     </p>
@@ -207,8 +199,8 @@ export default async function ServicePage({ params }: Props) {
             </Reveal>
 
             <div className="grid gap-5 md:grid-cols-3">
-              {service.subServices.map((sub, index) => (
-                <Reveal key={sub.id} delay={100 + index * 110} className="h-full">
+              {service.subServices.map((sub) => (
+                <Reveal key={sub.id} delay={100} className="h-full">
                   <GlassCard
                     withShine
                     withSparkle={false}
@@ -216,9 +208,6 @@ export default async function ServicePage({ params }: Props) {
                     contentClassName="flex flex-1 flex-col"
                   >
                     <div className="flex items-center justify-between gap-4 border-b border-white/20 pb-3">
-                      <span className="font-mono text-xs font-black tracking-wider text-white/90">
-                        {service.number}.{index + 1}
-                      </span>
                       <ArrowRight
                         className="h-4 w-4 text-white/90"
                         aria-hidden="true"
