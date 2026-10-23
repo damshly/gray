@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { servicesData } from "@/config/services";
@@ -42,7 +43,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: sub.metaTitle,
       description: sub.metaDescription,
       url: `/leistungen/${slug}/${subSlug}`,
-      images: [{ url: service.imageSrc }],
+      images: [{ url: sub.imageSrc }],
     },
   };
 }
@@ -54,7 +55,6 @@ export default async function SubServicePage({ params }: Props) {
   if (!service || !sub) notFound();
 
   const otherSubs = service.subServices.filter((ss) => ss.slug !== subSlug);
-  const subIndex = service.subServices.findIndex((ss) => ss.id === sub.id);
 
   return (
     <main className="relative min-h-screen w-full bg-brand-deep text-white">
@@ -109,11 +109,26 @@ export default async function SubServicePage({ params }: Props) {
               <Reveal as="div" delay={80}>
                 <div className="flex flex-wrap items-center gap-3">
                   <Badge variant="glass" size="sm">
-                    {service.number}.{subIndex + 1}
-                  </Badge>
-                  <Badge variant="glass" size="sm">
                     {service.title}
                   </Badge>
+                </div>
+              </Reveal>
+
+              <Reveal
+                as="div"
+                delay={120}
+                className="overflow-hidden rounded-3xl border border-white/25 shadow-2xl"
+              >
+                <div className="relative aspect-[16/9] overflow-hidden">
+                  <Image
+                    src={sub.imageSrc}
+                    alt={sub.imageAlt}
+                    fill
+                    sizes="(max-width: 1024px) 100vw, 66vw"
+                    priority
+                    className="object-cover object-center transition-transform duration-700 ease-out"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-brand-teal/60 via-transparent to-transparent" />
                 </div>
               </Reveal>
 

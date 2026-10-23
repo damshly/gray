@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { servicesData } from "@/config/services";
@@ -129,9 +130,6 @@ export default function LeistungenPage() {
                   className="group flex h-full flex-col gap-3 py-6 transition-colors hover:bg-brand-ink/25 sm:px-6"
                 >
                   <span className="flex items-center justify-between gap-4">
-                    <span className="font-mono text-xs font-black tracking-wider text-white/90 transition-colors group-hover:text-white">
-                      {service.number}
-                    </span>
                     <ArrowUpRight
                       className="h-4 w-4 text-white/90 transition-all duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-white"
                       aria-hidden="true"
@@ -155,22 +153,10 @@ export default function LeistungenPage() {
                 id={service.slug}
                 className="relative scroll-mt-28 border-b border-white/15 py-16 sm:py-20 lg:py-24"
               >
-                <div
-                  aria-hidden="true"
-                  className="pointer-events-none absolute inset-0 overflow-hidden"
-                >
-                  <span className="absolute -right-4 -top-10 select-none font-mono text-[9rem] font-black leading-none text-white/[0.05] sm:text-[13rem]">
-                    {service.number}
-                  </span>
-                </div>
-
                 <div className="relative grid gap-10 lg:grid-cols-12 lg:gap-12">
                   <div className="lg:col-span-4">
                     <div className="lg:sticky lg:top-28">
                       <Reveal as="div" delay={0} className="flex items-center gap-3">
-                        <span className="font-mono text-sm font-black text-white/90">
-                          {service.number}
-                        </span>
                         <Rule tone="strong" width="w-10" delay={80} />
                         <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                           {service.category}
@@ -225,16 +211,12 @@ export default function LeistungenPage() {
                     </Reveal>
 
                     <div className="grid gap-3">
-                      {service.subServices.map((sub, index) => (
-                        <Reveal key={sub.id} delay={100 + index * 100}>
+                      {service.subServices.map((sub) => (
+                        <Reveal key={sub.id} delay={100}>
                           <Link
                             href={`/leistungen/${service.slug}/${sub.slug}`}
                             className="group grid h-full grid-cols-[auto_1fr_auto] items-start gap-4 rounded-2xl border border-white/20 bg-brand-ink/25 p-5 transition-colors hover:border-white/40 hover:bg-brand-ink/35 sm:gap-6 sm:p-6"
                           >
-                            <span className="mt-1 font-mono text-xs font-black tracking-wider text-white/90 transition-colors group-hover:text-white">
-                              {service.number}.{index + 1}
-                            </span>
-
                             <div className="min-w-0">
                               <h4 className="text-lg font-extrabold leading-snug tracking-tight text-white transition-transform duration-300 group-hover:translate-x-1 sm:text-xl">
                                 {sub.title}
@@ -285,9 +267,19 @@ export default function LeistungenPage() {
                   <Link
                     key={sub.id}
                     href={`/leistungen/${service.slug}/${sub.slug}`}
-                    className="group flex h-full min-h-[11rem] flex-col justify-between gap-4 rounded-2xl border border-white/20 bg-brand-ink/35 p-5 backdrop-blur-md transition-colors duration-300 hover:border-white/45 hover:bg-brand-ink/45"
+                    className="group flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-white/20 bg-brand-ink/35 backdrop-blur-md transition-colors duration-300 hover:border-white/45 hover:bg-brand-ink/45"
                   >
-                    <div className="flex flex-col gap-3">
+                    <div className="relative aspect-[16/10] overflow-hidden">
+                      <Image
+                        src={sub.imageSrc}
+                        alt={sub.imageAlt}
+                        fill
+                        sizes="(max-width: 768px) 100vw, 33vw"
+                        className="object-cover object-center transition-transform duration-700 ease-out group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-brand-ink/60 via-transparent to-transparent" />
+                    </div>
+                    <div className="flex flex-1 flex-col gap-3 p-5">
                       <span className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                         {service.title}
                       </span>
@@ -298,7 +290,8 @@ export default function LeistungenPage() {
                         {sub.shortDesc}
                       </span>
                     </div>
-                    <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/90 transition-colors group-hover:text-white">
+                    <div className="px-5 pb-5">
+                      <span className="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-white/90 transition-colors group-hover:text-white">
                       <span className="border-b border-white/40 pb-0.5 group-hover:border-white/80">
                         Teilleistung ansehen
                       </span>
@@ -307,6 +300,7 @@ export default function LeistungenPage() {
                         aria-hidden="true"
                       />
                     </span>
+                    </div>
                   </Link>
                 ))
               )}

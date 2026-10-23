@@ -47,7 +47,7 @@ export const homeServices: HomeServiceItem[] = [
     ],
     href: "/leistungen/unterhalts-gebaeudereinigung",
     linkLabel: "Unterhalts- & Gebäudereinigung entdecken",
-    imageSrc: "/service-unterhalt.jpg",
+    imageSrc: "/services/Unterhalts-Gebäudereinigung.jpeg",
     imageAlt: "Reinigung eines Büroarbeitsplatzes",
   },
   {
@@ -63,7 +63,7 @@ export const homeServices: HomeServiceItem[] = [
     ],
     href: "/leistungen/glas-fassadenreinigung",
     linkLabel: "Glas- & Fassadenreinigung entdecken",
-    imageSrc: "/service-glas.jpg",
+    imageSrc: "/services/Glas-Fassadenreinigung.jpeg",
     imageAlt: "Fensterreinigung in einem modernen Bürogebäude",
   },
   {
@@ -79,7 +79,7 @@ export const homeServices: HomeServiceItem[] = [
     ],
     href: "/leistungen/grund-spezialreinigung",
     linkLabel: "Grund- & Spezialreinigung entdecken",
-    imageSrc: "/services-3.jpg",
+    imageSrc: "/services/Grund-Spezialreinigung.jpeg",
     imageAlt: "Gründliche Reinigung eines Wohnraums",
   },
 ];

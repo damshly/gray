@@ -44,6 +44,8 @@ export interface SubService {
   slug: string;
   title: string;
   shortDesc: string;
+  imageSrc: string;
+  imageAlt: string;
   heroTitle: string;
   subtitle: string;
   intro: string[];

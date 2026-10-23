@@ -120,7 +120,7 @@ export const servicesData: ServiceItem[] = [
       ],
       note: "MK Reinigung – Ihre Reinigungslösung für Rottweil und Umgebung.",
     },
-    imageSrc: "/service-unterhalt.jpg",
+    imageSrc: "/services/Unterhalts-Gebäudereinigung.jpeg",
     imageAlt: "Unterhaltsreinigung eines Büroarbeitsplatzes",
     imagePosition: "right",
     metaTitle: "Unterhaltsreinigung Rottweil | MK Reinigung",
@@ -133,6 +133,8 @@ export const servicesData: ServiceItem[] = [
         title: "Büro- & Praxisreinigung",
         shortDesc:
           "Saubere Arbeitsbereiche, Besprechungsräume und vereinbarte Sanitärbereiche sorgen für einen gepflegten Eindruck. Wir stimmen die Reinigungsarbeiten auf die Nutzung Ihrer Räumlichkeiten ab.",
+          imageSrc: "/services/Büro-Praxisreinigung.jpeg",
+          imageAlt: "Büro- und Praxisreinigung",
         heroTitle: "Büro- & Praxisreinigung in Rottweil",
         subtitle: "Saubere Arbeitsräume für einen professionellen Eindruck",
         intro: [
@@ -209,6 +211,8 @@ export const servicesData: ServiceItem[] = [
         title: "Treppenhaus- & Gemeinschaftsreinigung",
         shortDesc:
           "Treppen, Eingangsbereiche und gemeinschaftlich genutzte Flächen werden täglich von unterschiedlichen Menschen genutzt. Eine regelmäßige Reinigung hilft dabei, diese Bereiche gepflegt zu halten.",
+          imageSrc: "/services/Treppenhaus-Gemeinschaftsreinigung.jpeg",
+          imageAlt: "Treppenhaus- und Gemeinschaftsreinigung",
         heroTitle: "Treppenhaus- & Gemeinschaftsreinigung in Rottweil",
         subtitle: "Gepflegte Eingänge und saubere Gemeinschaftsflächen",
         intro: [
@@ -286,6 +290,8 @@ export const servicesData: ServiceItem[] = [
         title: "Gewerbe- & Objektpflege",
         shortDesc:
           "Für Geschäftsflächen und weitere geeignete Gewerbeobjekte entwickeln wir eine bedarfsgerechte Reinigungslösung. Umfang und Intervalle richten sich nach der Nutzung und den vereinbarten Anforderungen.",
+          imageSrc: "/services/Gewerbe-Objektpflege.jpeg",
+          imageAlt: "Gewerbe- und Objektpflege",
         heroTitle: "Gewerbe- & Objektpflege in Rottweil",
         subtitle:
           "Professionelle Reinigung für gewerblich genutzte Flächen",
@@ -445,7 +451,7 @@ export const servicesData: ServiceItem[] = [
         "Kontaktieren Sie MK Reinigung für ein unverbindliches Angebot in Rottweil und Umgebung.",
       ],
     },
-    imageSrc: "/service-glas.jpg",
+    imageSrc: "/services/Glas-Fassadenreinigung.jpeg",
     imageAlt: "Glas- und Fensterreinigung an einem modernen Gebäude",
     imagePosition: "left",
     metaTitle: "Glas- & Fensterreinigung Rottweil | MK Reinigung",
@@ -461,6 +467,8 @@ export const servicesData: ServiceItem[] = [
         title: "Fenster- & Glasreinigung",
         shortDesc:
           "Wir reinigen vereinbarte Glasflächen an Fenstern und Glastüren. Ziel ist ein sauberes Ergebnis ohne vermeidbare Schlieren oder Rückstände.",
+          imageSrc: "/services/Fenster-Glasreinigung.jpeg",
+          imageAlt: "Fenster- und Glasreinigung",
         heroTitle: "Fenster- & Glasreinigung in Rottweil",
         subtitle:
           "Vereinbarte Glasflächen an Fenstern und Glastüren reinigen",
@@ -542,6 +550,8 @@ export const servicesData: ServiceItem[] = [
         title: "Schaufenster- & Glasfassadenreinigung",
         shortDesc:
           "Gepflegte Schaufenster unterstützen den professionellen Auftritt von Geschäften und Unternehmen. Glasfassaden können nach vorheriger Prüfung der Zugänglichkeit und technischen Anforderungen ebenfalls angefragt werden.",
+          imageSrc: "/services/Schaufenster-Glasfassadenreinigung.jpeg",
+          imageAlt: "Schaufenster- und Glasfassadenreinigung",
         heroTitle: "Schaufenster- & Glasfassadenreinigung in Rottweil",
         subtitle: "Ein gepflegter erster Eindruck beginnt mit sauberem Glas",
         intro: [
@@ -611,6 +621,8 @@ export const servicesData: ServiceItem[] = [
         title: "Wintergarten- & Rahmenreinigung",
         shortDesc:
           "Wintergärten und Fensterrahmen erfordern je nach Bauart und Material unterschiedliche Vorgehensweisen. Wir besprechen, welche Glas-, Rahmen- und angrenzenden Flächen in die Reinigung aufgenommen werden können.",
+          imageSrc: "/services/Wintergarten-Rahmenreinigung.jpeg",
+          imageAlt: "Wintergarten- und Rahmenreinigung",
         heroTitle: "Wintergarten- & Rahmenreinigung in Rottweil",
         subtitle:
           "Gepflegte Glasflächen für helle und freundliche Räume",
@@ -752,7 +764,7 @@ export const servicesData: ServiceItem[] = [
         "Kontaktieren Sie MK Reinigung. Wir besprechen die Ausgangssituation und prüfen, welche Reinigungslösung für Ihre Flächen geeignet ist.",
       ],
     },
-    imageSrc: "/services-3.jpg",
+    imageSrc: "/services/Grund-Spezialreinigung.jpeg",
     imageAlt: "Gründliche Grund- und Spezialreinigung eines Raumes",
     imagePosition: "right",
     metaTitle: "Grundreinigung & Baureinigung Rottweil | MK Reinigung",
@@ -765,6 +777,8 @@ export const servicesData: ServiceItem[] = [
         title: "Bau- & Bauendreinigung",
         shortDesc:
           "Nach Bau- und Renovierungsarbeiten bleiben häufig Staub, Materialrückstände und weitere Verschmutzungen zurück. Wir besprechen, welche Reinigungsarbeiten vor der Nutzung oder Übergabe erforderlich sind.",
+          imageSrc: "/services/Bau-Bauendreinigung.jpeg",
+          imageAlt: "Bau- und Bauendreinigung",
         heroTitle: "Bau- & Bauendreinigung in Rottweil",
         subtitle: "Sauberkeit nach Bauarbeiten und Renovierungen",
         intro: [
@@ -837,6 +851,8 @@ export const servicesData: ServiceItem[] = [
         title: "Grund- & Bodenreinigung",
         shortDesc:
           "Bodenflächen werden je nach Material und Beanspruchung unterschiedlich stark verschmutzt. Wir prüfen, welche intensive Reinigung für den jeweiligen Belag geeignet ist.",
+          imageSrc: "/services/Grund-Bodenreinigung.jpeg",
+          imageAlt: "Grund- und Bodenreinigung",
         heroTitle: "Grund- & Bodenreinigung in Rottweil",
         subtitle: "Intensive Pflege für beanspruchte Bodenflächen",
         intro: [
@@ -913,6 +929,8 @@ export const servicesData: ServiceItem[] = [
         title: "Sonder- & Intensivreinigung",
         shortDesc:
           "Wenn eine Fläche besondere Aufmerksamkeit benötigt, stimmen wir die Möglichkeiten individuell ab. Entscheidend sind die Art der Verschmutzung, die Materialverträglichkeit und der gewünschte Umfang.",
+          imageSrc: "/services/Sonder-Intensivreinigung.jpeg",
+          imageAlt: "Sonder- und Intensivreinigung",
         heroTitle: "Sonder- & Intensivreinigung in Rottweil",
         subtitle:
           "Individuelle Reinigung bei besonderen Anforderungen",
