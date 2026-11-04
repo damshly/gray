@@ -1,9 +1,9 @@
 "use client";
 
-import { FormEvent, useState } from "react";
 import Link from "next/link";
-import { CheckCircle2, ChevronDown } from "lucide-react";
+import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { Button, Reveal } from "@/components/ui";
+import { useContactForm } from "@damshly/next-php-mailer";
 
 const serviceOptions = [
   "Unterhalts- & Gebäudereinigung",
@@ -19,15 +19,46 @@ const labelClasses =
   "text-[12px] font-extrabold uppercase tracking-widest text-white/75";
 
 export default function ContactForm() {
-  const [submitted, setSubmitted] = useState(false);
-
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    setSubmitted(true);
-  }
+  const {
+    formData,
+    handleChange,
+    handleSubmit,
+    isSubmitting,
+    isSuccess,
+    isError,
+    errorMessage,
+  } = useContactForm(
+    {
+      name: "",
+      email: "",
+      phone: "",
+      service: "",
+      location: "",
+      message: "",
+      privacy: false,
+      _gotcha: "",
+      _subject: "Neue Kontaktanfrage - MK Reinigung",
+    },
+    {
+      apiEndpoint: "/api/send-email.php",
+      resetOnSuccess: true,
+    }
+  );
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">
+      {/* Honeypot spam trap - hidden from real users */}
+      <input
+        type="text"
+        name="_gotcha"
+        value={formData._gotcha}
+        onChange={handleChange}
+        style={{ display: "none" }}
+        tabIndex={-1}
+        autoComplete="off"
+        aria-hidden="true"
+      />
+
       <div className="grid gap-5 sm:grid-cols-2">
         <Reveal as="div" delay={80} className="flex flex-col gap-2">
           <label htmlFor="name" className={labelClasses}>
@@ -40,6 +71,8 @@ export default function ContactForm() {
             autoComplete="name"
             required
             placeholder="Ihr Name"
+            value={formData.name}
+            onChange={handleChange}
             className={fieldClasses}
           />
         </Reveal>
@@ -55,6 +88,8 @@ export default function ContactForm() {
             autoComplete="email"
             required
             placeholder="ihre@email.de"
+            value={formData.email}
+            onChange={handleChange}
             className={fieldClasses}
           />
         </Reveal>
@@ -69,6 +104,8 @@ export default function ContactForm() {
             type="tel"
             autoComplete="tel"
             placeholder="Ihre Telefonnummer"
+            value={formData.phone}
+            onChange={handleChange}
             className={fieldClasses}
           />
         </Reveal>
@@ -81,7 +118,8 @@ export default function ContactForm() {
             <select
               id="service"
               name="service"
-              defaultValue=""
+              value={formData.service}
+              onChange={handleChange}
               className={`${fieldClasses} appearance-none pr-10`}
             >
               <option value="" disabled className="bg-brand-deep text-white">
@@ -117,6 +155,8 @@ export default function ContactForm() {
             name="location"
             type="text"
             placeholder="Ort und Art des Objekts"
+            value={formData.location}
+            onChange={handleChange}
             className={fieldClasses}
           />
         </Reveal>
@@ -135,6 +175,8 @@ export default function ContactForm() {
             rows={6}
             required
             placeholder="Beschreiben Sie kurz Ihren Reinigungsbedarf."
+            value={formData.message}
+            onChange={handleChange}
             className={`${fieldClasses} resize-y`}
           />
         </Reveal>
@@ -146,6 +188,8 @@ export default function ContactForm() {
             type="checkbox"
             name="privacy"
             required
+            checked={formData.privacy}
+            onChange={handleChange}
             className="mt-0.5 h-6 w-6 shrink-0 rounded border-white/40 bg-brand-ink/40 accent-white"
           />
           <span>
@@ -167,16 +211,22 @@ export default function ContactForm() {
         className="flex flex-col gap-4 border-t border-white/20 pt-6 sm:flex-row sm:items-center sm:justify-between"
       >
         <p className="max-w-xl text-xs font-medium leading-relaxed text-white/90">
-          Pflichtfelder sind mit * markiert. Der Formularversand wird nach
-          Freigabe der Kontaktdaten aktiviert. In diesem Prototyp werden keine
-          Daten gespeichert oder versendet.
+          Pflichtfelder sind mit * markiert. Ihre Angaben werden per E-Mail an
+          uns übermittelt.
         </p>
-        <Button type="submit" variant="solid" size="lg" withArrow>
-          Anfrage senden
+        <Button type="submit" variant="solid" size="lg" withArrow disabled={isSubmitting}>
+          {isSubmitting ? (
+            <span className="inline-flex items-center gap-2">
+              <Loader2 className="h-4 w-4 animate-spin" aria-hidden="true" />
+              Wird gesendet…
+            </span>
+          ) : (
+            "Anfrage senden"
+          )}
         </Button>
       </Reveal>
 
-      {submitted && (
+      {isSuccess && (
         <Reveal as="div" delay={0}>
           <div
             role="status"
@@ -189,11 +239,28 @@ export default function ContactForm() {
             />
             <div>
               <p className="text-sm font-extrabold">
-                Vielen Dank für Ihre Angaben.
+                Vielen Dank für Ihre Anfrage.
               </p>
               <p className="mt-1 text-sm font-medium leading-relaxed text-white/90">
-                Der Formularversand ist in diesem Prototyp noch nicht aktiv. Es
-                wurden keine Daten gespeichert oder versendet.
+                Ihre Nachricht wurde erfolgreich übermittelt. Wir melden uns
+                persönlich bei Ihnen.
+              </p>
+            </div>
+          </div>
+        </Reveal>
+      )}
+
+      {isError && (
+        <Reveal as="div" delay={0}>
+          <div
+            role="alert"
+            aria-live="assertive"
+            className="flex items-start gap-3 rounded-2xl border border-red-300/40 bg-red-900/25 p-5 text-white"
+          >
+            <div>
+              <p className="text-sm font-extrabold">Versand fehlgeschlagen.</p>
+              <p className="mt-1 text-sm font-medium leading-relaxed text-white/90">
+                {errorMessage || "Bitte versuchen Sie es später erneut."}
               </p>
             </div>
           </div>

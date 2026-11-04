@@ -9,7 +9,7 @@ export const siteConfig: SiteConfig = {
   contact: {
     phone: "+491715137159",
     phoneDisplay: "+49 171 5137159",
-    email: "info@mkreinigungrottwei.com",
+    email: "info@mkreinigungrottweil.de",
     address: "Neckarstraße 02, 78628 Rottweil",
     city: "Rottweil",
     region: "Baden-Württemberg",

@@ -16,6 +16,7 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://mkreinigungrottweil.de"),
   title: "Reinigungsfirma Rottweil | MK Reinigung",
   description: siteConfig.description,
 };

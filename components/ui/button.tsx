@@ -14,6 +14,7 @@ interface ButtonProps {
   type?: "button" | "submit" | "reset";
   target?: string;
   rel?: string;
+  disabled?: boolean;
 }
 
 export function Button({
@@ -28,6 +29,7 @@ export function Button({
   type = "button",
   target,
   rel,
+  disabled = false,
 }: ButtonProps) {
   const baseStyles =
     "group inline-flex items-center justify-center font-bold transition-all duration-300 cursor-pointer";
@@ -90,7 +92,13 @@ export function Button({
   }
 
   return (
-    <button type={type} onClick={onClick} className={combinedClasses}>
+    <button
+      type={type}
+      onClick={onClick}
+      disabled={disabled}
+      aria-disabled={disabled}
+      className={`${combinedClasses} ${disabled ? "cursor-not-allowed opacity-60" : ""}`}
+    >
       {content}
     </button>
   );

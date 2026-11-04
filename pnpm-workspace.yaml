@@ -1,3 +1,4 @@
 allowBuilds:
+  '@damshly/next-php-mailer@file:../../../../tmp/opencode/next-php-mailer.tgz': true
   sharp: false
   unrs-resolver: false
