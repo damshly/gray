@@ -111,24 +111,30 @@ body {
 
 /*
   Motion: blocks mount once as they enter the viewport, keylines draw
-  themselves, and nothing loops. The hidden state is scoped to
-  html[data-motion="on"], which an inline script only sets when the visitor
-  has not asked for reduced motion. With JavaScript off, nothing is hidden.
+  themselves, and nothing loops.
+
+  The hidden state is opt-in: only elements that JS has flagged with
+  `data-pending` are hidden, and JS only flags elements that start below the
+  fold. Nothing above the fold, and nothing at all before hydration, is ever
+  transparent — so the largest contentful paint no longer waits for React.
 */
 html[data-motion="on"] [data-reveal] {
-  opacity: 0;
-  transform: translate3d(0, 24px, 0);
   transition:
     opacity var(--dur-mount) var(--ease-mount),
     transform var(--dur-mount) var(--ease-mount);
   transition-delay: var(--reveal-delay, 0ms);
 }
 
-html[data-motion="on"] [data-reveal="plate"] {
+html[data-motion="on"] [data-reveal][data-pending="true"] {
+  opacity: 0;
+  transform: translate3d(0, 24px, 0);
+}
+
+html[data-motion="on"] [data-reveal="plate"][data-pending="true"] {
   transform: translate3d(0, 36px, 0) scale(0.995);
 }
 
-html[data-motion="on"] [data-reveal="rule"] {
+html[data-motion="on"] [data-reveal="rule"][data-pending="true"] {
   opacity: 1;
   transform: scaleX(0);
   transform-origin: left center;
@@ -138,14 +144,14 @@ html[data-motion="on"] [data-reveal="rule"] {
   transition-delay: var(--reveal-delay, 120ms);
 }
 
-html[data-motion="on"] [data-revealed="true"] {
+html[data-motion="on"] [data-reveal][data-revealed="true"] {
   opacity: 1;
   transform: none;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html[data-motion="on"] [data-reveal],
-  html[data-motion="on"] [data-revealed="true"] {
+  html[data-motion="on"] [data-reveal][data-pending="true"] {
     opacity: 1 !important;
     transform: none !important;
     transition: none !important;

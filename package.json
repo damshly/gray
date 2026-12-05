@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "check:seo": "node scripts/check-seo.mjs",
+    "verify": "next build && node scripts/check-seo.mjs"
   },
   "dependencies": {
     "@damshly/next-php-mailer": "file:/tmp/opencode/next-php-mailer.tgz",

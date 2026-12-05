@@ -1,12 +1,12 @@
 "use client";
 
 import { useState, useEffect, useCallback, useRef } from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { Phone, Menu, X, ChevronDown, ChevronRight } from "lucide-react";
 import { mainNavLinks } from "@/config/navigation";
 import { siteConfig } from "@/config/site";
 import { NavDropdown } from "@/components/ui/nav-dropdown";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 const SERVICES_TOGGLE_ID = "desktop-services-toggle";
 const SERVICES_PANEL_ID = "desktop-services-panel";
@@ -67,7 +67,7 @@ export default function Navbar() {
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-8 lg:px-12 xl:px-16 flex items-center justify-between gap-4">
         <Link href="/" className="flex items-center gap-2 group shrink-0" aria-label={`${siteConfig.name} – Startseite`}>
-          <Image
+          <ResponsiveImage
             src={isScrolled ? "/logo2.png" : "/logo.png"}
             alt={siteConfig.name}
             width={220}
@@ -76,7 +76,6 @@ export default function Navbar() {
             className={`h-14 sm:h-[4.5rem] lg:h-20 w-auto max-w-[176px] sm:max-w-[200px] lg:max-w-[220px] object-contain transition-all duration-300 group-hover:scale-[1.02] ${
               !isScrolled ? "drop-shadow-md" : ""
             }`}
-            priority
           />
         </Link>
 

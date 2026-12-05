@@ -1,12 +1,15 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Badge, FloatingDecorations, GlassCard, Reveal, Rule } from "@/components/ui";
-import { siteConfig } from "@/config/site";
+import type { Metadata } from "next";
+import { pageMetadata } from "@/config/seo";
 
-export const metadata = {
-  title: `Datenschutzerklärung | ${siteConfig.name}`,
-  description: `Datenschutzerklärung der ${siteConfig.name}.`,
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Datenschutzerklärung & Ihre Rechte – Rottweil",
+  description:
+    "Datenschutzerklärung der MK Reinigung Rottweil: welche Daten wir verarbeiten, wie lange wir sie speichern und welche Rechte Sie haben.",
+  path: "/datenschutz",
+});
 
 export default function DatenschutzPage() {
   return (

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { servicesData } from "@/config/services";
+import { pageMetadata } from "@/config/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, graph, serviceSchema } from "@/lib/schema";
 import {
   Badge,
   Button,
@@ -16,6 +18,7 @@ import {
   ServiceFaqs,
   ServiceSections,
 } from "@/components/services/content";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 type Props = {
   params: Promise<{ slug: string; subSlug: string }>;
@@ -36,16 +39,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const sub = service?.subServices.find((ss) => ss.slug === subSlug);
   if (!service || !sub) return {};
 
-  return {
+  return pageMetadata({
     title: sub.metaTitle,
     description: sub.metaDescription,
-    openGraph: {
-      title: sub.metaTitle,
-      description: sub.metaDescription,
-      url: `/leistungen/${slug}/${subSlug}`,
-      images: [{ url: sub.imageSrc }],
-    },
-  };
+    path: `/leistungen/${slug}/${subSlug}`,
+    image: `/img/og/${sub.slug}.jpg`,
+    imageAlt: sub.subtitle,
+  });
 }
 
 export default async function SubServicePage({ params }: Props) {
@@ -56,8 +56,27 @@ export default async function SubServicePage({ params }: Props) {
 
   const otherSubs = service.subServices.filter((ss) => ss.slug !== subSlug);
 
+  const breadcrumbs = [
+    { name: "Start", path: "/" },
+    { name: "Leistungen", path: "/leistungen" },
+    { name: service.title, path: `/leistungen/${service.slug}` },
+    { name: sub.title, path: `/leistungen/${service.slug}/${sub.slug}` },
+  ];
+
   return (
     <main className="relative min-h-screen w-full bg-brand-deep text-white">
+      <JsonLd
+        id="page-schema"
+        data={graph([
+          breadcrumbSchema(breadcrumbs),
+          serviceSchema({
+            name: sub.title,
+            description: sub.metaDescription,
+            path: `/leistungen/${service.slug}/${sub.slug}`,
+            parentPath: `/leistungen/${service.slug}`,
+          }),
+        ])}
+      />
       {/* Band 1 — the opener sits on the darkest level. */}
       <section className="relative border-b border-white/15 bg-brand-ink pt-32 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
         <FloatingDecorations />
@@ -120,7 +139,7 @@ export default async function SubServicePage({ params }: Props) {
                 className="overflow-hidden rounded-3xl border border-white/25 shadow-2xl"
               >
                 <div className="relative aspect-[16/9] overflow-hidden">
-                  <Image
+                  <ResponsiveImage
                     src={sub.imageSrc}
                     alt={sub.imageAlt}
                     fill

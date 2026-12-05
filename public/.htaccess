@@ -1,0 +1,120 @@
+# MK Reinigung Rottweil — Apache / LiteSpeed configuration for the static export.
+#
+# Everything here is guarded with <IfModule> so an unsupported directive can
+# never take the site down with a 500. Deploy this file with the build output.
+
+# ---------------------------------------------------------------------------
+# Directory handling
+# ---------------------------------------------------------------------------
+Options -Indexes
+DirectoryIndex index.html
+
+# ---------------------------------------------------------------------------
+# Canonical host and protocol
+# ---------------------------------------------------------------------------
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+
+  # http → https (the CDN terminates TLS, so also honour the forwarded header)
+  RewriteCond %{HTTPS} !=on
+  RewriteCond %{HTTP:X-Forwarded-Proto} !https [NC]
+  RewriteRule ^ https://mkreinigungrottweil.de%{REQUEST_URI} [R=301,L]
+
+  # www → apex. The site's canonical URLs never carry www.
+  RewriteCond %{HTTP_HOST} ^www\.(.+)$ [NC]
+  RewriteRule ^ https://%1%{REQUEST_URI} [R=301,L]
+
+  # /path/index.html is the same document as /path/ — keep one URL per page.
+  RewriteCond %{REQUEST_URI} ^(.*/)index\.html$ [NC]
+  RewriteRule ^ %1 [R=301,L,NE]
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Errors
+# ---------------------------------------------------------------------------
+ErrorDocument 404 /404.html
+ErrorDocument 410 /404.html
+
+# ---------------------------------------------------------------------------
+# Never publish working material
+# ---------------------------------------------------------------------------
+# Client drafts, archives and notes must not be downloadable.
+<FilesMatch "\.(docx|doc|xlsx|pptx|zip|pdf|md|log|bak|sql|ini)$">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Environment and mailer configuration.
+<FilesMatch "(^\.env|^config\.php$|^composer\.(json|lock)$)">
+  <IfModule mod_authz_core.c>
+    Require all denied
+  </IfModule>
+  <IfModule !mod_authz_core.c>
+    Order allow,deny
+    Deny from all
+  </IfModule>
+</FilesMatch>
+
+# Note: Next 16 serves its router prefetch payloads as `__next.*.txt`. Those
+# files must stay reachable or client-side navigation loses its prefetch, so
+# they are excluded from indexing via robots.txt instead of being blocked here.
+
+# ---------------------------------------------------------------------------
+# Response headers
+# ---------------------------------------------------------------------------
+<IfModule mod_headers.c>
+  # One year. No includeSubDomains: mail and other subdomains are outside this
+  # site's control.
+  Header always set Strict-Transport-Security "max-age=31536000"
+  Header always set X-Content-Type-Options "nosniff"
+  Header always set Referrer-Policy "strict-origin-when-cross-origin"
+  Header always set Permissions-Policy "geolocation=(), microphone=(), camera=(), payment=(), usb=()"
+  Header always set X-Frame-Options "SAMEORIGIN"
+  # Ask browsers to keep the sender's origin on cross-origin navigations.
+  Header always set Cross-Origin-Opener-Policy "same-origin"
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# Caching
+# ---------------------------------------------------------------------------
+# Hashed build output can be cached forever; documents must revalidate.
+<IfModule mod_headers.c>
+  <FilesMatch "\.(css|js|woff2|woff|ttf)$">
+    Header set Cache-Control "public, max-age=31536000, immutable"
+  </FilesMatch>
+  <FilesMatch "\.(webp|avif|png|jpe?g|gif|svg|ico)$">
+    Header set Cache-Control "public, max-age=2592000"
+  </FilesMatch>
+  <FilesMatch "\.html$">
+    Header set Cache-Control "public, max-age=0, must-revalidate"
+  </FilesMatch>
+</IfModule>
+
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType text/html "access plus 0 seconds"
+  ExpiresByType text/css "access plus 1 year"
+  ExpiresByType application/javascript "access plus 1 year"
+  ExpiresByType font/woff2 "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 month"
+  ExpiresByType image/png "access plus 1 month"
+  ExpiresByType image/jpeg "access plus 1 month"
+  ExpiresByType image/x-icon "access plus 1 month"
+  ExpiresByType application/xml "access plus 1 hour"
+  ExpiresByType text/plain "access plus 1 hour"
+</IfModule>
+
+# ---------------------------------------------------------------------------
+# MIME types (older LiteSpeed builds)
+# ---------------------------------------------------------------------------
+<IfModule mod_mime.c>
+  AddType image/webp .webp
+  AddType image/avif .avif
+  AddType font/woff2 .woff2
+  AddType application/manifest+json .webmanifest
+</IfModule>

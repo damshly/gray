@@ -1,5 +1,5 @@
 import React from "react";
-import { Badge, Button, Reveal, Rule } from "@/components/ui";
+import { Badge, Button, ResponsiveImage, Reveal, Rule } from "@/components/ui";
 import { trustPoints } from "@/config/home";
 
 interface HeroProps {
@@ -9,17 +9,27 @@ interface HeroProps {
 export function Hero({ backgroundImage = "/hero.jpg" }: HeroProps) {
   return (
     <>
-      {/* Fixed Hero Background with Smooth Gradient Fade */}
+      {/* Fixed hero background with smooth gradient fade. Rendered as a real
+          <img> so the browser discovers it during parsing and gets the
+          responsive WebP set instead of one 4592px original. */}
       <div
-        className="fixed inset-0 h-screen w-full z-0 pointer-events-none bg-cover bg-center"
+        className="fixed inset-0 h-screen w-full z-0 pointer-events-none overflow-hidden bg-brand-ink"
         style={{
-          backgroundImage: `url('${backgroundImage}')`,
           maskImage:
             "linear-gradient(to bottom, black 40%, rgba(0,0,0,0.6) 70%, transparent 95%)",
           WebkitMaskImage:
             "linear-gradient(to bottom, black 40%, rgba(0,0,0,0.6) 70%, transparent 95%)",
         }}
-      />
+      >
+        <ResponsiveImage
+          src={backgroundImage}
+          alt=""
+          fill
+          priority
+          sizes="100vw"
+          className="object-center"
+        />
+      </div>
 
       {/* Hero Section */}
       <section

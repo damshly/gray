@@ -8,3 +8,4 @@ export * from "./section-header";
 export * from "./shine-effect";
 export * from "./sparkle-icon";
 export * from "./floating-decorations";
+export * from "./responsive-image";

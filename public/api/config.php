@@ -49,8 +49,15 @@ if (!function_exists('loadEnvFile')) {
     }
 }
 
-// Load .env file in the same directory if it exists
-loadEnvFile(__DIR__ . '/.env');
+// Prefer a file outside the document root, which is never published or served:
+// <account>/.env for the deployed layout, the repository root in local checkouts.
+// The in-directory file stays supported so existing installs keep working.
+foreach ([dirname(__DIR__, 2) . '/.env', __DIR__ . '/.env'] as $envFile) {
+    if (is_readable($envFile)) {
+        loadEnvFile($envFile);
+        break;
+    }
+}
 
 /**
  * Helper to fetch environment variable with fallback.

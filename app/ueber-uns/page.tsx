@@ -1,8 +1,7 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ChevronRight, MapPin } from "lucide-react";
-import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/config/seo";
 import {
   Badge,
   Button,
@@ -11,19 +10,15 @@ import {
   Reveal,
   Rule,
 } from "@/components/ui";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
-export const metadata: Metadata = {
-  title: "Über uns | MK Reinigung Rottweil",
+export const metadata: Metadata = pageMetadata({
+  title: "Über uns – Reinigungsfirma in Rottweil",
   description:
     "MK Reinigung in Rottweil und Umgebung: Umfang, Intervalle und Terminplanung stimmen wir mit Ihnen ab, für Gewerbe und Privatkunden.",
-  openGraph: {
-    title: "Über uns | MK Reinigung Rottweil",
-    description:
-      "MK Reinigung in Rottweil und Umgebung. Wir putzen so, wie Ihre Räume genutzt werden, und stimmen den Umfang mit Ihnen ab.",
-    url: "/ueber-uns",
-    siteName: siteConfig.name,
-  },
-};
+  path: "/ueber-uns",
+  imageAlt: "Das Team der MK Reinigung in Rottweil",
+});
 
 const principles = [
   {
@@ -148,8 +143,8 @@ export default function UeberUnsPage() {
             <div className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
               <Reveal variant="plate" delay={220}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/25 shadow-2xl lg:aspect-[4/5]">
-                  <Image
-                    src="/about-team.png"
+                  <ResponsiveImage
+                    src="/about-team.jpg"
                     alt="Reinigungskraft bei der Bodenreinigung in einem modernen Bürogebäude"
                     fill
                     sizes="(max-width: 1024px) 100vw, 40vw"

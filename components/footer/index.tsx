@@ -1,5 +1,4 @@
 import React from "react";
-import Image from "next/image";
 import Link from "next/link";
 import { MapPin, Phone, Mail } from "lucide-react";
 import { siteConfig } from "@/config/site";
@@ -9,6 +8,7 @@ import {
   legalLinks,
 } from "@/config/navigation";
 import { Badge } from "@/components/ui";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 export default function Footer() {
   return (
@@ -26,7 +26,7 @@ export default function Footer() {
           <div className="lg:col-span-5 flex flex-col gap-6">
             <Link href="/" className="inline-block group">
               <div className="inline-flex items-center gap-2 p-2.5 px-4 rounded-2xl bg-white/10 border border-white/30 backdrop-blur-md shadow-md transition-all duration-300 group-hover:scale-102 group-hover:bg-brand-ink/40">
-                <Image
+                <ResponsiveImage
                   src="/logo.png"
                   alt={siteConfig.name}
                   width={220}
@@ -50,9 +50,9 @@ export default function Footer() {
 
           {/* Navigation Links (2 cols) */}
           <div className="lg:col-span-2 flex flex-col gap-4">
-            <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/25 pb-2">
+            <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/25 pb-2">
               Navigation
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm text-white/90 font-semibold">
               {footerNavLinks.map((link) => (
                 <li key={link.name}>
@@ -70,9 +70,9 @@ export default function Footer() {
 
           {/* Services Links (2 cols) */}
           <div className="lg:col-span-2 flex flex-col gap-4">
-            <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/25 pb-2">
+            <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/25 pb-2">
               Leistungen
-            </h4>
+            </h2>
             <ul className="space-y-3 text-sm text-white/90 font-semibold">
               {footerServiceLinks.map((link) => (
                 <li key={link.name}>
@@ -90,9 +90,9 @@ export default function Footer() {
 
           {/* Contact Details Card (3 cols) */}
           <div className="lg:col-span-3 flex flex-col gap-4">
-            <h4 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/25 pb-2">
+            <h2 className="text-xs sm:text-sm font-extrabold uppercase tracking-widest text-white border-b border-white/25 pb-2">
               Kontakt
-            </h4>
+            </h2>
 
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-3 p-3 rounded-xl bg-brand-ink/35 border border-white/25 text-white">

@@ -1,9 +1,11 @@
 "use client";
 
+import { useEffect } from "react";
 import Link from "next/link";
 import { CheckCircle2, ChevronDown, Loader2 } from "lucide-react";
 import { Button, Reveal } from "@/components/ui";
 import { useContactForm } from "@damshly/next-php-mailer";
+import { trackEvent } from "@/lib/analytics";
 
 const serviceOptions = [
   "Unterhalts- & Gebäudereinigung",
@@ -44,6 +46,14 @@ export default function ContactForm() {
       resetOnSuccess: true,
     }
   );
+
+  useEffect(() => {
+    if (!isSuccess) return;
+    trackEvent("generate_lead", {
+      form_id: "kontakt",
+      page_path: window.location.pathname,
+    });
+  }, [isSuccess]);
 
   return (
     <form onSubmit={handleSubmit} className="flex flex-col gap-6">

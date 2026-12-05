@@ -126,9 +126,14 @@ export interface SiteContact {
   phone: string;
   phoneDisplay: string;
   email: string;
+  /** Structured parts for LocalBusiness structured data. */
+  street: string;
+  postalCode: string;
+  /** Single-line address rendered on the contact page. */
   address: string;
   city: string;
   region: string;
+  country: string;
 }
 
 export interface SiteConfig {

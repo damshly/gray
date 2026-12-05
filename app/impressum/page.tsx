@@ -1,12 +1,16 @@
 import Link from "next/link";
 import { ArrowLeft } from "lucide-react";
 import { Badge, FloatingDecorations, GlassCard, Reveal, Rule } from "@/components/ui";
+import type { Metadata } from "next";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/config/seo";
 
-export const metadata = {
-  title: `Impressum | ${siteConfig.name}`,
+export const metadata: Metadata = pageMetadata({
+  title: "Impressum & Anbieterangaben – Rottweil",
   description: `Impressum und rechtliche Angaben der ${siteConfig.name}.`,
-};
+  path: "/impressum",
+  noIndex: false,
+});
 
 export default function ImpressumPage() {
   return (

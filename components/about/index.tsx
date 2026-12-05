@@ -1,6 +1,6 @@
-import Image from "next/image";
 import { MapPin } from "lucide-react";
 import { FloatingDecorations, Reveal, SectionHeader } from "@/components/ui";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 export default function About() {
   return (
@@ -41,8 +41,8 @@ export default function About() {
 
         <Reveal as="div" variant="plate" delay={160} className="relative mx-auto w-full max-w-md lg:col-span-5 lg:max-w-none">
           <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/30 shadow-2xl lg:aspect-[4/5]">
-            <Image
-              src="/about-team.png"
+            <ResponsiveImage
+              src="/about-team.jpg"
               alt="Reinigungskraft bei der Bodenreinigung in einem modernen Bürogebäude"
               fill
               sizes="(max-width: 1024px) 100vw, 40vw"

@@ -35,7 +35,7 @@ The page this category always ships: a dark photo hero with a scrim headline, th
 ## Capabilities and Constraints
 
 - Content model and routing are stable and must be preserved: three service categories × three sub-services, services overview, service detail pages, sub-service pages, about, contact, Impressum, Datenschutz.
-- Service copy originates from the client documents `public/trello/New Service_1.docx`, `New Service-2.docx`, `New Service-3.docx` and is transcribed in `config/services.ts`. Approved client copy must not be rewritten without reason.
+- Service copy originates from the client documents `docs/client-sources/New Service_1.docx`, `New Service-2.docx`, `New Service-3.docx` and is transcribed in `config/services.ts`. Approved client copy must not be rewritten without reason. (They live outside `public/` on purpose: anything under `public/` is published with the build.)
 - Wording rule: **"unverbindlich"** (non-binding), never "kostenlos" (free).
 - Contact details, address, certifications, guarantees, testimonials and statistics are unconfirmed and must not be presented as real.
 - Impressum and Datenschutz are explicitly placeholders ("Inhalt folgt in Kürze") pending client legal text.
@@ -51,10 +51,10 @@ The page this category always ships: a dark photo hero with a scrim headline, th
 
 ## Evidence on Hand
 
-- Photography (tracked in `public/`): `hero.jpg`, `about-team.jpg`, `service-unterhalt.jpg`, `service-glas.jpg`, `services-3.jpg`, `services-1.jpg`, `services-2.jpg`, `MK.jpeg`. The client-supplied images in `public/trello/` are low-resolution (≈375×330) and not suitable as full-width plates.
-- Client service documents: `public/trello/New Service_1.docx`, `New Service_2.docx`, `New Service_3.docx`.
+- Photography published with the site: `public/hero.jpg`, `public/about-team.jpg`, `public/logo.png`, `public/logo2.png`, the twelve plates in `public/services/`, and the responsive variants in `public/img/`. Working images that are not part of the design were moved out of `public/` so they are no longer served.
+- Client service documents: `docs/client-sources/New Service_1.docx`, `New Service-2.docx`, `New Service-3.docx`.
 - Copy sources: `config/home.ts`, `config/services.ts`, `config/site.ts`, `config/navigation.ts`.
-- **Absent and not to be fabricated**: confirmed phone number, e-mail address, street address, testimonials, customer names, certifications, response-time or satisfaction statistics, guarantees, awards, team counts, or client approvals. `config/site.ts` holds placeholder values (`+491234567890`, `info@mk-reinigung.de`) that must not be presented as confirmed.
+- **Absent and not to be fabricated**: confirmed phone number, e-mail address, street address, testimonials, customer names, certifications, response-time or satisfaction statistics, guarantees, awards, team counts, or client approvals. `config/site.ts` now carries a phone number, e-mail, street address and structured address parts, but none of them has been confirmed against an authoritative client source; the structured data uses them only because the same values are already rendered on the contact page.
 
 ## Product Principles
 

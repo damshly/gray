@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import Link from "next/link";
-import Image from "next/image";
 import { ArrowRight, ChevronRight } from "lucide-react";
 import { servicesData } from "@/config/services";
+import { pageMetadata } from "@/config/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, graph, serviceSchema } from "@/lib/schema";
 import {
   Badge,
   Button,
@@ -17,6 +19,7 @@ import {
   ServiceFaqs,
   ServiceSections,
 } from "@/components/services/content";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 type Props = {
   params: Promise<{ slug: string }>;
@@ -33,16 +36,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   const service = servicesData.find((s) => s.slug === slug);
   if (!service) return {};
 
-  return {
+  return pageMetadata({
     title: service.metaTitle,
     description: service.metaDescription,
-    openGraph: {
-      title: service.metaTitle,
-      description: service.metaDescription,
-      url: `/leistungen/${slug}`,
-      images: [{ url: service.imageSrc }],
-    },
-  };
+    path: `/leistungen/${slug}`,
+    image: `/img/og/${service.slug}.jpg`,
+    imageAlt: service.subtitle,
+  });
 }
 
 export default async function ServicePage({ params }: Props) {
@@ -52,8 +52,25 @@ export default async function ServicePage({ params }: Props) {
 
   const imageFirst = service.imagePosition === "left";
 
+  const breadcrumbs = [
+    { name: "Start", path: "/" },
+    { name: "Leistungen", path: "/leistungen" },
+    { name: service.title, path: `/leistungen/${service.slug}` },
+  ];
+
   return (
     <main className="relative min-h-screen w-full bg-brand-deep text-white">
+      <JsonLd
+        id="page-schema"
+        data={graph([
+          breadcrumbSchema(breadcrumbs),
+          serviceSchema({
+            name: service.title,
+            description: service.metaDescription,
+            path: `/leistungen/${service.slug}`,
+          }),
+        ])}
+      />
       {/* Band 1 — the opener sits on the darkest level. */}
       <section className="relative border-b border-white/15 bg-brand-ink pt-32 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
         <FloatingDecorations />
@@ -148,7 +165,7 @@ export default async function ServicePage({ params }: Props) {
             >
               <Reveal variant="plate" delay={220}>
                 <div className="relative aspect-[4/3] overflow-hidden rounded-3xl border border-white/25 shadow-2xl">
-                  <Image
+                  <ResponsiveImage
                     src={service.imageSrc}
                     alt={service.imageAlt}
                     fill
@@ -208,7 +225,7 @@ export default async function ServicePage({ params }: Props) {
                     contentClassName="flex flex-1 flex-col"
                   >
                     <div className="relative aspect-[16/10] w-full overflow-hidden border-b border-white/20">
-                      <Image
+                      <ResponsiveImage
                         src={sub.imageSrc}
                         alt={sub.imageAlt}
                         fill

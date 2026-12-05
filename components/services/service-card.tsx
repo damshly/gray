@@ -1,8 +1,8 @@
 import React from "react";
-import Image from "next/image";
 import { ServiceItem } from "@/types";
 import { ServiceFeatures } from "./service-features";
 import { ServiceActionLink } from "./service-action-link";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
 interface ServiceCardProps {
   service: ServiceItem;
@@ -48,7 +48,7 @@ export default function ServiceCard({ service }: ServiceCardProps) {
         className={`relative group rounded-3xl overflow-hidden border border-white/30 shadow-xl transition-all duration-700 aspect-[4/3] lg:aspect-[5/4] ${isImageRight ? "lg:col-span-6 lg:order-2" : "lg:col-span-6 lg:order-1"
           }`}
       >
-        <Image
+        <ResponsiveImage
           src={service.imageSrc}
           alt={service.imageAlt}
           fill

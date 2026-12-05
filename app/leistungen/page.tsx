@@ -1,9 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowUpRight, ChevronRight } from "lucide-react";
 import { servicesData } from "@/config/services";
-import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/config/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, graph } from "@/lib/schema";
 import {
   Badge,
   Button,
@@ -12,23 +13,25 @@ import {
   Reveal,
   Rule,
 } from "@/components/ui";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
 
-export const metadata: Metadata = {
-  title: "Reinigungsleistungen Rottweil | MK Reinigung",
+export const metadata: Metadata = pageMetadata({
+  title: "Reinigungsleistungen Rottweil – alle Bereiche",
   description:
     "Unterhalts- & Gebäudereinigung, Glas- & Fassadenreinigung sowie Grund- & Spezialreinigung für Rottweil und Umgebung. Umfang und Intervalle stimmen wir mit Ihnen ab.",
-  openGraph: {
-    title: "Reinigungsleistungen Rottweil | MK Reinigung",
-    description:
-      "Drei Leistungsbereiche und neun Teilleistungen für Gewerbe, Immobilien und Privatkunden in Rottweil und Umgebung.",
-    url: "/leistungen",
-    siteName: siteConfig.name,
-  },
-};
+  path: "/leistungen",
+  imageAlt: "Leistungen der MK Reinigung in Rottweil",
+});
+
+const breadcrumbs = [
+  { name: "Start", path: "/" },
+  { name: "Leistungen", path: "/leistungen" },
+];
 
 export default function LeistungenPage() {
   return (
     <main className="relative min-h-screen w-full bg-brand-deep text-white">
+      <JsonLd id="breadcrumb" data={graph([breadcrumbSchema(breadcrumbs)])} />
       {/* Band 1 — the darkest level, the opener. */}
       <section className="relative border-b border-white/15 bg-brand-ink pt-32 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
         <FloatingDecorations />
@@ -202,9 +205,9 @@ export default function LeistungenPage() {
                       delay={0}
                       className="mb-4 flex items-center justify-between gap-6 border-b border-white/20 pb-4"
                     >
-                      <h3 className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
+                      <p className="text-[12px] font-extrabold uppercase tracking-widest text-white/90">
                         Leistungen im Überblick
-                      </h3>
+                      </p>
                       <span className="font-mono text-xs font-black text-white/90">
                         {service.subServices.length} Teilleistungen
                       </span>
@@ -218,9 +221,9 @@ export default function LeistungenPage() {
                             className="group grid h-full grid-cols-[auto_1fr_auto] items-start gap-4 rounded-2xl border border-white/20 bg-brand-deep/55 p-5 transition-colors hover:border-white/40 hover:bg-brand-deep/75 sm:gap-6 sm:p-6"
                           >
                             <div className="min-w-0">
-                              <h4 className="text-lg font-extrabold leading-snug tracking-tight text-white transition-transform duration-300 group-hover:translate-x-1 sm:text-xl">
+                              <h3 className="text-lg font-extrabold leading-snug tracking-tight text-white transition-transform duration-300 group-hover:translate-x-1 sm:text-xl">
                                 {sub.title}
-                              </h4>
+                              </h3>
                               <p className="mt-2 max-w-2xl text-sm font-medium leading-relaxed text-white/90">
                                 {sub.shortDesc}
                               </p>
@@ -270,7 +273,7 @@ export default function LeistungenPage() {
                     className="group flex h-full flex-col gap-4 overflow-hidden rounded-2xl border border-white/20 bg-brand-ink/35 backdrop-blur-md transition-colors duration-300 hover:border-white/45 hover:bg-brand-ink/45"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden">
-                      <Image
+                      <ResponsiveImage
                         src={sub.imageSrc}
                         alt={sub.imageAlt}
                         fill

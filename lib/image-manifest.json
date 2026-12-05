@@ -1,0 +1,323 @@
+{
+  "/hero.jpg": {
+    "width": 2400,
+    "height": 1597,
+    "variants": [
+      {
+        "width": 960,
+        "height": 639,
+        "url": "/img/hero-960.webp"
+      },
+      {
+        "width": 1440,
+        "height": 958,
+        "url": "/img/hero-1440.webp"
+      },
+      {
+        "width": 1920,
+        "height": 1278,
+        "url": "/img/hero-1920.webp"
+      }
+    ]
+  },
+  "/about-team.jpg": {
+    "width": 1536,
+    "height": 1024,
+    "variants": [
+      {
+        "width": 640,
+        "height": 427,
+        "url": "/img/about-team-640.webp"
+      },
+      {
+        "width": 960,
+        "height": 640,
+        "url": "/img/about-team-960.webp"
+      }
+    ]
+  },
+  "/logo.png": {
+    "width": 764,
+    "height": 327,
+    "variants": [
+      {
+        "width": 220,
+        "height": 94,
+        "url": "/img/logo-220.webp"
+      },
+      {
+        "width": 440,
+        "height": 188,
+        "url": "/img/logo-440.webp"
+      }
+    ]
+  },
+  "/logo2.png": {
+    "width": 764,
+    "height": 327,
+    "variants": [
+      {
+        "width": 220,
+        "height": 94,
+        "url": "/img/logo2-220.webp"
+      },
+      {
+        "width": 440,
+        "height": 188,
+        "url": "/img/logo2-440.webp"
+      }
+    ]
+  },
+  "/services/Bau-Bauendreinigung.jpeg": {
+    "width": 1200,
+    "height": 1096,
+    "variants": [
+      {
+        "width": 480,
+        "height": 438,
+        "url": "/img/bau-bauendreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 701,
+        "url": "/img/bau-bauendreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 1005,
+        "url": "/img/bau-bauendreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Büro-Praxisreinigung.jpeg": {
+    "width": 1200,
+    "height": 1050,
+    "variants": [
+      {
+        "width": 480,
+        "height": 420,
+        "url": "/img/buero-praxisreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 672,
+        "url": "/img/buero-praxisreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 963,
+        "url": "/img/buero-praxisreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Fenster-Glasreinigung.jpeg": {
+    "width": 1200,
+    "height": 1067,
+    "variants": [
+      {
+        "width": 480,
+        "height": 427,
+        "url": "/img/fenster-glasreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 683,
+        "url": "/img/fenster-glasreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 978,
+        "url": "/img/fenster-glasreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Gewerbe-Objektpflege.jpeg": {
+    "width": 1200,
+    "height": 1061,
+    "variants": [
+      {
+        "width": 480,
+        "height": 424,
+        "url": "/img/gewerbe-objektpflege-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 679,
+        "url": "/img/gewerbe-objektpflege-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 973,
+        "url": "/img/gewerbe-objektpflege-1100.webp"
+      }
+    ]
+  },
+  "/services/Glas-Fassadenreinigung.jpeg": {
+    "width": 1200,
+    "height": 1062,
+    "variants": [
+      {
+        "width": 480,
+        "height": 425,
+        "url": "/img/glas-fassadenreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 680,
+        "url": "/img/glas-fassadenreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 974,
+        "url": "/img/glas-fassadenreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Grund-Bodenreinigung.jpeg": {
+    "width": 1200,
+    "height": 1105,
+    "variants": [
+      {
+        "width": 480,
+        "height": 442,
+        "url": "/img/grund-bodenreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 707,
+        "url": "/img/grund-bodenreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 1013,
+        "url": "/img/grund-bodenreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Grund-Spezialreinigung.jpeg": {
+    "width": 1200,
+    "height": 1071,
+    "variants": [
+      {
+        "width": 480,
+        "height": 428,
+        "url": "/img/grund-spezialreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 685,
+        "url": "/img/grund-spezialreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 982,
+        "url": "/img/grund-spezialreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Schaufenster-Glasfassadenreinigung.jpeg": {
+    "width": 1200,
+    "height": 1039,
+    "variants": [
+      {
+        "width": 480,
+        "height": 416,
+        "url": "/img/schaufenster-glasfassadenreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 665,
+        "url": "/img/schaufenster-glasfassadenreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 952,
+        "url": "/img/schaufenster-glasfassadenreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Sonder-Intensivreinigung.jpeg": {
+    "width": 1200,
+    "height": 1076,
+    "variants": [
+      {
+        "width": 480,
+        "height": 430,
+        "url": "/img/sonder-intensivreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 689,
+        "url": "/img/sonder-intensivreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 986,
+        "url": "/img/sonder-intensivreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Treppenhaus-Gemeinschaftsreinigung.jpeg": {
+    "width": 1200,
+    "height": 1053,
+    "variants": [
+      {
+        "width": 480,
+        "height": 421,
+        "url": "/img/treppenhaus-gemeinschaftsreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 674,
+        "url": "/img/treppenhaus-gemeinschaftsreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 965,
+        "url": "/img/treppenhaus-gemeinschaftsreinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Unterhalts-Gebäudereinigung.jpeg": {
+    "width": 1200,
+    "height": 1059,
+    "variants": [
+      {
+        "width": 480,
+        "height": 424,
+        "url": "/img/unterhalts-gebaeudereinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 678,
+        "url": "/img/unterhalts-gebaeudereinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 971,
+        "url": "/img/unterhalts-gebaeudereinigung-1100.webp"
+      }
+    ]
+  },
+  "/services/Wintergarten-Rahmenreinigung.jpeg": {
+    "width": 1200,
+    "height": 1088,
+    "variants": [
+      {
+        "width": 480,
+        "height": 435,
+        "url": "/img/wintergarten-rahmenreinigung-480.webp"
+      },
+      {
+        "width": 768,
+        "height": 696,
+        "url": "/img/wintergarten-rahmenreinigung-768.webp"
+      },
+      {
+        "width": 1100,
+        "height": 997,
+        "url": "/img/wintergarten-rahmenreinigung-1100.webp"
+      }
+    ]
+  }
+}

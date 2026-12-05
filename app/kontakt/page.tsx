@@ -9,6 +9,9 @@ import {
   Phone,
 } from "lucide-react";
 import { siteConfig } from "@/config/site";
+import { pageMetadata } from "@/config/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema, graph } from "@/lib/schema";
 import {
   Badge,
   Button,
@@ -18,18 +21,18 @@ import {
 } from "@/components/ui";
 import ContactForm from "@/components/contact/contact-form";
 
-export const metadata: Metadata = {
-  title: "Kontakt | MK Reinigung Rottweil",
+export const metadata: Metadata = pageMetadata({
+  title: "Kontakt & unverbindliche Anfrage Rottweil",
   description:
     "Kontakt zu MK Reinigung in Rottweil und Umgebung. Stellen Sie Ihre Anfrage unverbindlich über das Kontaktformular.",
-  openGraph: {
-    title: "Kontakt | MK Reinigung Rottweil",
-    description:
-      "Kontakt zu MK Reinigung in Rottweil und Umgebung. Stellen Sie Ihre Anfrage unverbindlich über das Kontaktformular.",
-    url: "/kontakt",
-    siteName: siteConfig.name,
-  },
-};
+  path: "/kontakt",
+  imageAlt: "Kontakt zur MK Reinigung in Rottweil",
+});
+
+const breadcrumbs = [
+  { name: "Start", path: "/" },
+  { name: "Kontakt", path: "/kontakt" },
+];
 
 const mapSrc =
   "https://www.openstreetmap.org/export/embed.html?bbox=8.55%2C48.12%2C8.70%2C48.21&layer=mapnik&marker=48.167%2C8.627";
@@ -66,6 +69,7 @@ const contactRows = [
 export default function KontaktPage() {
   return (
     <main className="relative min-h-screen w-full bg-brand-deep text-white">
+      <JsonLd id="breadcrumb" data={graph([breadcrumbSchema(breadcrumbs)])} />
       {/* Band 1 — the opener sits on the darkest level. */}
       <section className="relative border-b border-white/15 bg-brand-ink pt-32 pb-14 sm:pt-36 sm:pb-20 lg:pt-40 lg:pb-24">
         <FloatingDecorations />

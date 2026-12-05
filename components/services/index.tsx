@@ -1,7 +1,7 @@
-import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Check } from "lucide-react";
 import { homeServices } from "@/config/home";
+import { servicesData } from "@/config/services";
 import {
   Badge,
   Button,
@@ -10,6 +10,17 @@ import {
   Reveal,
   SectionHeader,
 } from "@/components/ui";
+import { ResponsiveImage } from "@/components/ui/responsive-image";
+
+const subServicesByCategory = new Map(
+  servicesData.map((service) => [
+    `/leistungen/${service.slug}`,
+    service.subServices.map((sub) => ({
+      name: sub.title,
+      href: `/leistungen/${service.slug}/${sub.slug}`,
+    })),
+  ]),
+);
 
 export default function Services() {
   const [leadService, ...otherServices] = homeServices;
@@ -49,7 +60,7 @@ export default function Services() {
             >
               <div className="relative lg:col-span-5">
                 <div className="relative aspect-[16/10] overflow-hidden lg:aspect-auto lg:h-full">
-                  <Image
+                  <ResponsiveImage
                     src={leadService.imageSrc}
                     alt={leadService.imageAlt}
                     fill
@@ -79,15 +90,20 @@ export default function Services() {
                 </p>
 
                 <ul className="grid gap-2.5 sm:grid-cols-2">
-                  {leadService.items.map((item) => (
+                  {(subServicesByCategory.get(leadService.href) ?? []).map((item) => (
                     <li
-                      key={item}
+                      key={item.href}
                       className="flex items-start gap-2.5 text-sm font-semibold text-white"
                     >
                       <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/25">
                         <Check className="h-2.5 w-2.5" aria-hidden="true" />
                       </span>
-                      <span>{item}</span>
+                      <Link
+                        href={item.href}
+                        className="underline-offset-4 transition-colors hover:underline hover:decoration-white/60"
+                      >
+                        {item.name}
+                      </Link>
                     </li>
                   ))}
                 </ul>
@@ -120,7 +136,7 @@ export default function Services() {
                 contentClassName="flex flex-1 flex-col"
               >
                 <div className="relative aspect-[16/10] overflow-hidden">
-                  <Image
+                  <ResponsiveImage
                     src={service.imageSrc}
                     alt={service.imageAlt}
                     fill
@@ -144,15 +160,20 @@ export default function Services() {
                       Unter anderem
                     </p>
                     <ul className="space-y-2">
-                      {service.items.map((item) => (
+                      {(subServicesByCategory.get(service.href) ?? []).map((item) => (
                         <li
-                          key={item}
+                          key={item.href}
                           className="flex items-start gap-2.5 text-sm font-semibold text-white"
                         >
                           <span className="mt-0.5 flex h-4 w-4 shrink-0 items-center justify-center rounded-full border border-white/50 bg-white/25">
                             <Check className="h-2.5 w-2.5" aria-hidden="true" />
                           </span>
-                          <span>{item}</span>
+                          <Link
+                            href={item.href}
+                            className="underline-offset-4 transition-colors hover:underline hover:decoration-white/60"
+                          >
+                            {item.name}
+                          </Link>
                         </li>
                       ))}
                     </ul>
